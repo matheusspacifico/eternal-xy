@@ -1,0 +1,27 @@
+# The hack's original documents belong to its creator and are not redistributed here.
+# See README.md for how to regenerate the data from them.
+/sources/
+
+# dependencies
+/node_modules
+
+# next.js
+/.next/
+/out/
+next-env.d.ts
+
+# tests
+/coverage
+/test-results/
+/playwright-report/
+
+# env and deploy
+.env*
+.vercel
+
+# misc
+.DS_Store
+*.log
+*.tsbuildinfo
+/graphify-out/
+/.playwright-cli/
