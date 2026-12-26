@@ -19,7 +19,7 @@ export function getItem(id: string): Item {
   return item;
 }
 
-/** Items found, given or sold in a place, leaving out prizes from after the credits. */
+/** Items found, given or sold in a place. */
 export function itemsIn(place: string): { item: Item; detail: string; chapter: number | null }[] {
   return items.flatMap((item) =>
     item.sources

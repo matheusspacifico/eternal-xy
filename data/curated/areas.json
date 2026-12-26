@@ -3,7 +3,7 @@
   "santalune-forest": { "kind": "landmark", "chapter": 1 },
   "route-3": { "kind": "route", "chapter": 1 },
   "route-22": { "kind": "route", "chapter": 1 },
-  "route-4": { "kind": "route", "chapter": 2 },
+  "route-4": { "kind": "route", "chapter": 2, "subtitle": "Parterre Way" },
   "route-5": { "kind": "route", "chapter": 2 },
   "route-6": { "kind": "route", "chapter": 2 },
   "parfum-palace": { "kind": "landmark", "chapter": 2 },

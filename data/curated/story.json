@@ -11,7 +11,9 @@
         "place": "Aquacorde Town",
         "kind": "town",
         "note": "Buy a few Cherish Balls before you leave. The very first wild Pokémon on Route 2 is a one-time Torchic with Speed Boost, holding a Blazikenite.",
-        "gets": ["Chespin, Fennekin or Froakie, holding a Big Nugget that sells for ₽10,000"]
+        "gets": [
+          "Chespin, Fennekin or Froakie. Check what it holds: the hack's files give it a Big Nugget worth ₽10,000, though one player reported getting none"
+        ]
       },
       {
         "battle": "shauna-1"

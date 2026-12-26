@@ -10,7 +10,8 @@ import type { GameData, GameHorde, GameSlot, GameTableName } from "../lib/game.t
 import type { RawArea, RawMethod } from "../parsers/wild.ts";
 import { gameSpeciesId, speciesId } from "./species.ts";
 
-export type AreaInfo = Record<string, { kind: PlaceKind; chapter: number }>;
+/** `subtitle` is only for the one place name the PDF misspells. */
+export type AreaInfo = Record<string, { kind: PlaceKind; chapter: number; subtitle?: string }>;
 
 /** Ties one of the game's encounter tables to a place in the guide. */
 export interface ZoneInfo {
