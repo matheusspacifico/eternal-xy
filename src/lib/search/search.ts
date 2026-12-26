@@ -1,0 +1,77 @@
+import type { TypeName } from "../game/type-chart.ts";
+
+export type SearchKind = "Pokémon" | "Area" | "Battle" | "Move" | "Item";
+
+export interface SearchEntry {
+  kind: SearchKind;
+  name: string;
+  href: string;
+  detail?: string;
+  types?: TypeName[];
+  sprite?: number;
+}
+
+export function normalize(text: string): string {
+  return text
+    .normalize("NFD")
+    .replace(/[\u0300-\u036f'’.]/g, "")
+    .toLowerCase()
+    .replace(/[^a-z0-9♀♂]+/g, " ")
+    .trim();
+}
+
+/** Ties go to whatever people look up most in the middle of a playthrough. */
+const KIND_ORDER: SearchKind[] = ["Pokémon", "Area", "Battle", "Move", "Item"];
+
+/** 0 means no match. */
+export function score(query: string, name: string): number {
+  if (!query) return 0;
+  if (name === query) return 100;
+  if (name.startsWith(query)) return 80;
+  if (name.split(" ").some((word) => word.startsWith(query))) return 60;
+  if (name.includes(query)) return 40;
+  // Every typed word starts some word of the name, in any order: "x charizard".
+  const words = name.split(" ");
+  if (query.split(" ").every((part) => words.some((word) => word.startsWith(part)))) return 50;
+  return query.length >= 4 && isNearMiss(query, name) ? 15 : 0;
+}
+
+/** Forgives one wrong, missing, extra or swapped letter: "gyrados", "sceptlie". */
+function isNearMiss(query: string, name: string): boolean {
+  return name.split(" ").concat(name).some((word) => {
+    const target = word.slice(0, query.length + 1);
+    return [target, target.slice(0, -1), target.slice(0, -2)].some(
+      (candidate) => candidate.length >= 3 && withinOneEdit(query, candidate),
+    );
+  });
+}
+
+function withinOneEdit(a: string, b: string): boolean {
+  if (Math.abs(a.length - b.length) > 1) return false;
+  let i = 0;
+  while (i < a.length && i < b.length && a[i] === b[i]) i++;
+  const restA = a.slice(i);
+  const restB = b.slice(i);
+  return (
+    restA.slice(1) === restB.slice(1) ||
+    restA.slice(1) === restB ||
+    restA === restB.slice(1) ||
+    (restA[0] === restB[1] && restA[1] === restB[0] && restA.slice(2) === restB.slice(2))
+  );
+}
+
+export function search(entries: SearchEntry[], rawQuery: string, limit = 30): SearchEntry[] {
+  const query = normalize(rawQuery);
+  return entries
+    .map((entry) => ({ entry, points: score(query, normalize(entry.name)) }))
+    .filter(({ points }) => points > 0)
+    .sort(
+      (a, b) =>
+        b.points - a.points ||
+        KIND_ORDER.indexOf(a.entry.kind) - KIND_ORDER.indexOf(b.entry.kind) ||
+        a.entry.name.length - b.entry.name.length ||
+        a.entry.name.localeCompare(b.entry.name, "en"),
+    )
+    .slice(0, limit)
+    .map(({ entry }) => entry);
+}
