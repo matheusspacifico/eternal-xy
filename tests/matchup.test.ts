@@ -140,6 +140,7 @@ describe("moveMatchup", () => {
       moveMatchup(move("drain-punch"), { types: ["Ghost", "Dark"] }, "scrappy").multiplier,
     ).toBe(2);
     expect(moveMatchup(move("earthquake"), { types: ["Flying"] }, "scrappy").multiplier).toBe(0);
+    expect(moveMatchup(move("shadow-ball"), chandelure, "scrappy").multiplier).toBe(2);
   });
 
   it("doubles resisted hits through Tinted Lens, going by type alone", () => {

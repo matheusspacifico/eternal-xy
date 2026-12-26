@@ -102,8 +102,9 @@ describe("search index", async () => {
   });
 
   it.each(["Calem", "Serena", "rival"])("finds every battle against your rival by %s", (query) => {
+    const rivals = battles.filter(({ role }) => role === "Rival");
     const hrefs = found(query).map(({ href }) => href);
-    expect(hrefs.slice(0, 6).every((href) => href.startsWith("/battles/rival-"))).toBe(true);
+    expect(hrefs.slice(0, rivals.length)).toEqual(rivals.map(({ id }) => `/battles/${id}`));
   });
 
   it("finds battles by role and place", () => {

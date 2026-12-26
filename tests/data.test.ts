@@ -1,3 +1,4 @@
+import { Dex } from "@pkmn/dex";
 import { describe, expect, it } from "vitest";
 import game from "../data/extracted/game.json";
 import pdfChanges from "../data/extracted/pokemon-changes.json";
@@ -9,7 +10,6 @@ import {
   familyRoot,
   findMove,
   findSpecies,
-  getArea,
   getBattle,
   getLearnset,
   getSpecies,
@@ -49,15 +49,20 @@ describe("wild encounters", () => {
   });
 
   it("puts every legendary with a 1% rate above the rest of its table", () => {
-    const xerneas = getArea("route-21").sections[0]!.tables.find(
-      (t) => t.method === "Purple Flowers",
-    )!;
-    const highest = Math.max(
-      ...xerneas.encounters.filter((e) => e.rate > 1).map((e) => e.levels[1]),
+    const isLegendary = (id: string) =>
+      Dex.forGen(6)
+        .species.get(id)
+        .tags.some((tag) => /Legendary|Mythical/.test(tag));
+    const rare = tables.flatMap(({ name, table: { encounters } }) =>
+      encounters
+        .filter(({ species: [id], rate }) => rate === 1 && isLegendary(id!))
+        .map((legendary) => ({ name, legendary, rest: encounters.filter((e) => e !== legendary) })),
     );
-    expect(xerneas.encounters.find((e) => e.species[0] === "xerneas")!.levels[0]).toBeGreaterThan(
-      highest,
-    );
+    expect(rare.length).toBeGreaterThan(0);
+    for (const { name, legendary, rest } of rare) {
+      const highest = Math.max(...rest.map(({ levels }) => levels[1]));
+      expect(legendary.levels[0], `${name}: ${legendary.species[0]}`).toBeGreaterThan(highest);
+    }
   });
 });
 
@@ -133,8 +138,10 @@ describe("items", () => {
     for (const { id, name, category, sources } of items) {
       const price = prices[category === "machine" ? id.toUpperCase() : name];
       for (const { place, detail } of sources) {
-        const quoted = /Poké Mart/.test(place + detail) && /₽([\d,]+)/.exec(detail);
-        if (quoted) expect(Number(quoted[1]!.replaceAll(",", "")), `${name}, ${place}`).toBe(price);
+        // Details with two prices are about the Mega Stones that get cheaper with your style.
+        const [quoted, second] = [...detail.matchAll(/₽([\d,]+)/g)].map(([, digits]) => digits!);
+        if (!quoted || second) continue;
+        expect(Number(quoted.replaceAll(",", "")), `${name}, ${place}`).toBe(price);
       }
     }
   });

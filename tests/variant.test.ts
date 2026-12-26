@@ -41,6 +41,7 @@ describe("choosing your rival's team", () => {
 describe("journey anchors", () => {
   it("drops accents and punctuation", () => {
     expect(stopId("Lysandre Café")).toBe("lysandre-cafe");
+    expect(stopId("Pokémon Village")).toBe("pokemon-village");
     expect(stopId("Lumiose City, north half")).toBe("lumiose-city-north-half");
   });
 

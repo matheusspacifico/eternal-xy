@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { moves } from "../src/lib/data";
-import { isUsedByOpponent, learnersOf } from "../src/lib/data/learners";
+import { learnersOf } from "../src/lib/data/learners";
 
 const byLevel = (move: string) =>
   learnersOf(move).byLevel.map(({ species, level }) => `${species.id} ${level}`);
@@ -33,8 +33,11 @@ describe("learners of a move", () => {
     expect(users).toEqual([...users].sort((a, b) => a - b));
   });
 
-  it("knows whether an opponent uses a move", () => {
-    expect(isUsedByOpponent("freeze-shock")).toBe(false);
-    expect(isUsedByOpponent("close-combat")).toBe(true);
+  it("leaves no move without a learner", () => {
+    const orphans = moves.filter(({ id }) => {
+      const { byLevel, byReminder, byMachine } = learnersOf(id);
+      return byLevel.length + byReminder.length + byMachine.length === 0;
+    });
+    expect(orphans.map(({ id }) => id)).toEqual([]);
   });
 });

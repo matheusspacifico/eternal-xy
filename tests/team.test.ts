@@ -123,6 +123,8 @@ describe("team matchups", () => {
   it("finds weaknesses the team shares and nobody covers", () => {
     const team = [talonflame, fighter("Moltres", ["Fire", "Flying"], []), breloom];
     expect(sharedWeaknesses(team)[0]).toEqual({ type: "Rock", weak: [0, 1], resist: [2] });
+    const covered = sharedWeaknesses([...team, fighter("Machoke", ["Fighting"], [])]);
+    expect(covered.map(({ type }) => type)).not.toContain("Rock");
   });
 
   it("lists types the team can't hit hard", () => {

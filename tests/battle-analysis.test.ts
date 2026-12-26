@@ -82,6 +82,7 @@ describe("what to watch for", () => {
       "Ludicolo: Swift Swim",
     ]);
     expect(entries("korrina", "Can double its Speed")).toEqual(["Hawlucha: Unburden"]);
+    expect(entries("viola", "Can double its Speed")).toEqual([]); // Surskit's Swift Swim, no rain
   });
 });
 

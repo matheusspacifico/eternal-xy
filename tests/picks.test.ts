@@ -2,15 +2,16 @@ import { describe, expect, it } from "vitest";
 import picksJson from "../src/data/picks.json";
 import storyJson from "../src/data/story.json";
 import {
-  areas,
   evolutionInto,
   getBattle,
   getLearnset,
   getSpecies,
   machineByMove,
+  wildLocations,
 } from "../src/lib/data";
 import { getItem } from "../src/lib/data/items";
 import { specials } from "../src/lib/data/specials";
+import { gatesOn } from "../src/lib/game/access";
 import { evolutionNeed } from "../src/lib/game/evolution-need";
 import type { Pick, StoryChapter } from "../src/lib/game/model";
 
@@ -63,8 +64,14 @@ describe("suggested counters", () => {
 
   it("only suggests what you can catch on the road so far", () => {
     for (const { key, battle, pick } of picks) {
-      const area = areas.find(({ name }) => name === pick.place);
-      const wild = area && isBehindYou(area.name, area.chapter, battle.id);
+      const wild = wildLocations(pick.from).some(
+        ({ area, table }) =>
+          area.name === pick.place &&
+          isBehindYou(area.name, area.chapter, battle.id) &&
+          gatesOn(area, table).every(({ place, chapter }) =>
+            place ? isBehindYou(place, chapter, battle.id) : chapter <= battle.chapter,
+          ),
+      );
       const given = specials.some(
         (s) =>
           s.species === pick.from &&
@@ -114,6 +121,7 @@ describe("suggested counters", () => {
   it("starts with the starter you chose, using only what it knows", () => {
     for (const starter of ["chespin", "fennekin", "froakie"]) {
       const first = picks.filter(({ key }) => key === `shauna-1/${starter}`);
+      expect(first[0]?.pick.from).toBe(starter);
       for (const { pick } of first) {
         const known = getLearnset(pick.species).levelUp.filter(({ level }) => level <= 5);
         expect(known.map(({ move }) => move)).toEqual(expect.arrayContaining(pick.moves));
