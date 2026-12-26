@@ -1,0 +1,142 @@
+[
+  {
+    "from": "Eevee",
+    "to": "Glaceon",
+    "method": "use a Shiny Stone"
+  },
+  {
+    "from": "Eevee",
+    "to": "Leafeon",
+    "method": "use a Leaf Stone"
+  },
+  {
+    "from": "Graveler",
+    "to": "Golem",
+    "method": "Level up with high happiness"
+  },
+  {
+    "from": "Kadabra",
+    "to": "Alakazam",
+    "method": "Level up with high happiness"
+  },
+  {
+    "from": "Machoke",
+    "to": "Machamp",
+    "method": "Level up with high happiness"
+  },
+  {
+    "from": "Haunter",
+    "to": "Gengar",
+    "method": "Level up with high happiness"
+  },
+  {
+    "from": "Onix",
+    "to": "Steelix",
+    "method": "use a Metal Coat"
+  },
+  {
+    "from": "Scyther",
+    "to": "Scizor",
+    "method": "use a Metal Coat"
+  },
+  {
+    "from": "Seadra",
+    "to": "Kingdra",
+    "method": "use a Dragon Scale"
+  },
+  {
+    "from": "Poliwhirl",
+    "to": "Politoed",
+    "method": "use a King's Rock"
+  },
+  {
+    "from": "Slowpoke",
+    "to": "Slowking",
+    "method": "use a King's Rock"
+  },
+  {
+    "from": "Porygon",
+    "to": "Porygon2",
+    "method": "use an Up-Grade"
+  },
+  {
+    "from": "Porygon2",
+    "to": "Porygon-Z",
+    "method": "use a Dubious Disc"
+  },
+  {
+    "from": "Clamperl",
+    "to": "Huntail",
+    "method": "use a Deep Sea Tooth"
+  },
+  {
+    "from": "Clamperl",
+    "to": "Gorebyss",
+    "method": "use a Deep Sea Scale"
+  },
+  {
+    "from": "Dusclops",
+    "to": "Dusknoir",
+    "method": "use a Reaper Cloth"
+  },
+  {
+    "from": "Magmar",
+    "to": "Magmortar",
+    "method": "use a Magmarizer"
+  },
+  {
+    "from": "Electabuzz",
+    "to": "Electivire",
+    "method": "use an Electirizer"
+  },
+  {
+    "from": "Rhydon",
+    "to": "Rhyperior",
+    "method": "use a Protector"
+  },
+  {
+    "from": "Feebas",
+    "to": "Milotic",
+    "method": "use a Prism Scale"
+  },
+  {
+    "from": "Karrablast",
+    "to": "Escavalier",
+    "method": "level up with a Shelmet in the party"
+  },
+  {
+    "from": "Shelmet",
+    "to": "Accelgor",
+    "method": "level up with a Karrablast in the party"
+  },
+  {
+    "from": "Gurdurr",
+    "to": "Conkeldurr",
+    "method": "level up with high happiness"
+  },
+  {
+    "from": "Boldore",
+    "to": "Gigalith",
+    "method": "level up with high happiness"
+  },
+  {
+    "from": "Spritzee",
+    "to": "Aromatisse",
+    "method": "use a Sachet"
+  },
+  {
+    "from": "Swirlix",
+    "to": "Slurpuff",
+    "method": "use a Whipped Dream"
+  },
+  {
+    "from": "Phantump",
+    "to": "Trevenant",
+    "method": "Use a Dusk Stone"
+  },
+  {
+    "from": "Pumpkaboo",
+    "to": "Gourgeist",
+    "method": "Use a Dusk Stone"
+  }
+]

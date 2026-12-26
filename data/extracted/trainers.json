@@ -1,0 +1,2182 @@
+[
+  {
+    "title": "Leader Viola",
+    "place": null,
+    "page": 3,
+    "party": [
+      {
+        "name": "Surskit",
+        "level": 13,
+        "ability": "Swift Swim",
+        "ivs": 25,
+        "item": "Mystic Water",
+        "moves": [
+          "Bubble",
+          "Infestation",
+          "Icy Wind",
+          "Quick Attack"
+        ]
+      },
+      {
+        "name": "Dwebble",
+        "level": 13,
+        "ability": "Sturdy",
+        "ivs": 25,
+        "item": "Rock Gem",
+        "moves": [
+          "Smack Down",
+          "Fury Cutter",
+          "Sand Attack",
+          "Withdraw"
+        ]
+      },
+      {
+        "name": "Joltik",
+        "level": 13,
+        "ability": "Compound Eyes",
+        "ivs": 25,
+        "item": "Occa Berry",
+        "moves": [
+          "Electroweb",
+          "Infestation",
+          "Screech",
+          "Cross Poison"
+        ]
+      },
+      {
+        "name": "Dustox",
+        "level": 14,
+        "ability": "Compound Eyes",
+        "ivs": 25,
+        "item": "Binding Band",
+        "moves": [
+          "Infestation",
+          "Poison Powder",
+          "Confusion",
+          "Protect"
+        ]
+      },
+      {
+        "name": "Butterfree",
+        "level": 14,
+        "ability": "Compound Eyes",
+        "ivs": 25,
+        "item": "Cell Battery",
+        "moves": [
+          "Infestation",
+          "Confusion",
+          "Gust",
+          "Stun Spore"
+        ]
+      },
+      {
+        "name": "Vivillon",
+        "level": 16,
+        "ability": "Compound Eyes",
+        "ivs": 31,
+        "item": "Oran Berry",
+        "moves": [
+          "Infestation",
+          "Gust",
+          "Powder",
+          "Struggle Bug"
+        ]
+      }
+    ],
+    "notes": [
+      "Note that a nerf \"patch\" is available that will remove the Dustox and Butterfree, and change the levels of all the other Pokémon on Viola's team."
+    ]
+  },
+  {
+    "title": "Leader Grant",
+    "place": null,
+    "page": 4,
+    "party": [
+      {
+        "name": "Amaura",
+        "level": 30,
+        "ability": "Refrigerate",
+        "ivs": 31,
+        "item": "Focus Sash",
+        "moves": [
+          "Light Screen",
+          "Reflect",
+          "Round",
+          "Discharge"
+        ]
+      },
+      {
+        "name": "Anorith",
+        "level": 30,
+        "ability": "Swift Swim",
+        "ivs": 31,
+        "item": "Weakness Policy",
+        "moves": [
+          "Rock Tomb",
+          "X-scissor",
+          "Swords Dance",
+          "Aqua Jet"
+        ]
+      },
+      {
+        "name": "Lileep",
+        "level": 30,
+        "ability": "Storm Drain",
+        "ivs": 31,
+        "item": "Sitrus Berry",
+        "moves": [
+          "Giga Drain",
+          "Brine",
+          "Rock Tomb",
+          "Toxic"
+        ]
+      },
+      {
+        "name": "Aerodactyl",
+        "level": 30,
+        "ability": "Pressure",
+        "ivs": 31,
+        "item": "Yache Berry",
+        "moves": [
+          "Rock Tomb",
+          "Aerial Ace",
+          "Bulldoze",
+          "Bite"
+        ]
+      },
+      {
+        "name": "Tirtouga",
+        "level": 30,
+        "ability": "Solid Rock",
+        "ivs": 31,
+        "item": "Power Herb",
+        "moves": [
+          "Dive",
+          "Zen Headbutt",
+          "Rock Tomb",
+          "Knock Off"
+        ]
+      },
+      {
+        "name": "Tyrunt",
+        "level": 30,
+        "ability": "Strong Jaw",
+        "ivs": 31,
+        "item": "Eviolite",
+        "moves": [
+          "Fire Fang",
+          "Ice Fang",
+          "Dragon Dance",
+          "Rock Tomb"
+        ]
+      }
+    ],
+    "notes": []
+  },
+  {
+    "title": "Leader Korrina",
+    "place": null,
+    "page": 5,
+    "party": [
+      {
+        "name": "Breloom",
+        "level": 35,
+        "ability": "Technician",
+        "ivs": 31,
+        "item": "Focus Sash",
+        "moves": [
+          "Power-Up Punch",
+          "Spore",
+          "Seed Bomb",
+          "Rock Tomb"
+        ]
+      },
+      {
+        "name": "Machoke",
+        "level": 35,
+        "ability": "No Guard",
+        "ivs": 31,
+        "item": "Eviolite",
+        "moves": [
+          "Dynamic Punch",
+          "Poison Jab",
+          "Payback",
+          "Rock Slide"
+        ]
+      },
+      {
+        "name": "Pangoro",
+        "level": 35,
+        "ability": "Iron Fist",
+        "ivs": 31,
+        "item": "Assault Vest",
+        "moves": [
+          "Power-Up Punch",
+          "Sucker Punch",
+          "Ice Punch",
+          "Thunder Punch"
+        ]
+      },
+      {
+        "name": "Gallade",
+        "level": 35,
+        "ability": "Justified",
+        "ivs": 31,
+        "item": "Scope Lens",
+        "moves": [
+          "Power-Up Punch",
+          "Leaf Blade",
+          "Psycho Cut",
+          "Night Slash"
+        ]
+      },
+      {
+        "name": "Lucario",
+        "level": 36,
+        "ability": "Steadfast",
+        "ivs": 31,
+        "item": "Shuca Berry",
+        "moves": [
+          "Nasty Plot",
+          "Vacuum Wave",
+          "Flash Cannon",
+          "Dark Pulse"
+        ]
+      },
+      {
+        "name": "Hawlucha",
+        "level": 37,
+        "ability": "Unburden",
+        "ivs": 31,
+        "item": "Flying Gem",
+        "moves": [
+          "Acrobatics",
+          "Fire Punch",
+          "Flying Press",
+          "Power-Up Punch"
+        ]
+      }
+    ],
+    "notes": [
+      "Yes, I'm aware this isn't boosted by Iron Fist."
+    ]
+  },
+  {
+    "title": "Leader Ramos",
+    "place": null,
+    "page": 6,
+    "party": [
+      {
+        "name": "Whimsicott",
+        "level": 42,
+        "ability": "Prankster",
+        "ivs": 31,
+        "item": "Leftovers",
+        "moves": [
+          "Leech Seed",
+          "Tailwind",
+          "Toxic",
+          "U-turn"
+        ]
+      },
+      {
+        "name": "Venusaur",
+        "level": 42,
+        "ability": "Chlorophyll",
+        "ivs": 31,
+        "item": "Venusaurite",
+        "moves": [
+          "Sleep Powder",
+          "Giga Drain",
+          "Sludge Bomb",
+          "Earthquake"
+        ]
+      },
+      {
+        "name": "Ferrothorn",
+        "level": 42,
+        "ability": "Iron Barbs",
+        "ivs": 31,
+        "item": "Rocky Helmet",
+        "moves": [
+          "Power Whip",
+          "Thunder Wave",
+          "Iron Head",
+          "Leech Seed"
+        ]
+      },
+      {
+        "name": "Ludicolo",
+        "level": 42,
+        "ability": "Swift Swim",
+        "ivs": 31,
+        "item": "Focus Sash",
+        "moves": [
+          "Rain Dance",
+          "Giga Drain",
+          "Ice Beam",
+          "Hydro Pump"
+        ]
+      },
+      {
+        "name": "Torterra",
+        "level": 42,
+        "ability": "Shell Armor",
+        "ivs": 31,
+        "item": "Coba Berry",
+        "moves": [
+          "Stone Edge",
+          "Earthquake",
+          "Wood Hammer",
+          "Synthesis"
+        ]
+      },
+      {
+        "name": "Gogoat",
+        "level": 45,
+        "ability": "Sap Sipper",
+        "ivs": 31,
+        "item": "Sitrus Berry",
+        "moves": [
+          "Bulk Up",
+          "Horn Leech",
+          "Earthquake",
+          "Wild Charge"
+        ]
+      }
+    ],
+    "notes": []
+  },
+  {
+    "title": "Leader Clemont",
+    "place": null,
+    "page": 7,
+    "party": [
+      {
+        "name": "Rotom",
+        "level": 46,
+        "ability": "Levitate",
+        "ivs": 31,
+        "item": "Red Card",
+        "moves": [
+          "Volt Switch",
+          "Will-O-Wisp",
+          "Hydro Pump",
+          "Confuse Ray"
+        ]
+      },
+      {
+        "name": "Eelektross",
+        "level": 46,
+        "ability": "Levitate",
+        "ivs": 31,
+        "item": "Leftovers",
+        "moves": [
+          "Wild Charge",
+          "Aqua Tail",
+          "Fire Punch",
+          "Coil"
+        ]
+      },
+      {
+        "name": "Magnezone",
+        "level": 46,
+        "ability": "Sturdy",
+        "ivs": 31,
+        "item": "Air Balloon",
+        "moves": [
+          "Flash Cannon",
+          "Thunder Wave",
+          "Volt Switch",
+          "Signal Beam"
+        ]
+      },
+      {
+        "name": "Galvantula",
+        "level": 46,
+        "ability": "Compound Eyes",
+        "ivs": 31,
+        "item": "Assault Vest",
+        "moves": [
+          "Bug Buzz",
+          "Thunder",
+          "Energy Ball",
+          "Poison Jab"
+        ]
+      },
+      {
+        "name": "Ampharos",
+        "level": 46,
+        "ability": "Static",
+        "ivs": 31,
+        "item": "Ampharosite",
+        "moves": [
+          "Thunderbolt",
+          "Dragon Pulse",
+          "Focus Blast",
+          "Cotton Guard"
+        ]
+      },
+      {
+        "name": "Heliolisk",
+        "level": 47,
+        "ability": "Dry Skin",
+        "ivs": 31,
+        "item": "Life Orb",
+        "moves": [
+          "Thunderbolt",
+          "Surf",
+          "Focus Blast",
+          "Grass Knot"
+        ]
+      }
+    ],
+    "notes": []
+  },
+  {
+    "title": "Leader Valerie",
+    "place": null,
+    "page": 8,
+    "party": [
+      {
+        "name": "Klefki",
+        "level": 50,
+        "ability": "Prankster",
+        "ivs": 31,
+        "item": "Black Glasses",
+        "moves": [
+          "Swagger",
+          "Foul Play",
+          "Spikes",
+          "Dazzling Gleam"
+        ]
+      },
+      {
+        "name": "Granbull",
+        "level": 50,
+        "ability": "Quick Feet",
+        "ivs": 31,
+        "item": "Toxic Orb",
+        "moves": [
+          "Protect",
+          "Play Rough",
+          "Close Combat",
+          "Earthquake"
+        ]
+      },
+      {
+        "name": "Sylveon",
+        "level": 51,
+        "ability": "Pixilate",
+        "ivs": 31,
+        "item": "Leftovers",
+        "moves": [
+          "Hyper Voice",
+          "Psyshock",
+          "Yawn",
+          "Calm Mind"
+        ]
+      },
+      {
+        "name": "Azumarill",
+        "level": 50,
+        "ability": "Huge Power",
+        "ivs": 31,
+        "item": "Assault Vest",
+        "moves": [
+          "Waterfall",
+          "Aqua Jet",
+          "Play Rough",
+          "Bulldoze"
+        ]
+      },
+      {
+        "name": "Togekiss",
+        "level": 50,
+        "ability": "Serene Grace",
+        "ivs": 31,
+        "item": "Lum Berry",
+        "moves": [
+          "Air Slash",
+          "Flamethrower",
+          "Thunder Wave",
+          "Roost"
+        ]
+      },
+      {
+        "name": "Mawile",
+        "level": 52,
+        "ability": "Intimidate",
+        "ivs": 31,
+        "item": "Mawilite",
+        "moves": [
+          "Iron Head",
+          "Play Rough",
+          "Sucker Punch",
+          "Foul Play"
+        ]
+      }
+    ],
+    "notes": []
+  },
+  {
+    "title": "Leader Olympia",
+    "place": null,
+    "page": 9,
+    "party": [
+      {
+        "name": "Slowbro",
+        "level": 63,
+        "ability": "Oblivious",
+        "ivs": 31,
+        "item": "Leftovers",
+        "moves": [
+          "Scald",
+          "Calm Mind",
+          "Yawn",
+          "Ice Beam"
+        ]
+      },
+      {
+        "name": "Sigilyph",
+        "level": 63,
+        "ability": "Magic Guard",
+        "ivs": 31,
+        "item": "Flame Orb",
+        "moves": [
+          "Stored Power",
+          "Cosmic Power",
+          "Psycho Shift",
+          "Roost"
+        ]
+      },
+      {
+        "name": "Alakazam",
+        "level": 63,
+        "ability": "Magic Guard",
+        "ivs": 31,
+        "item": "Focus Sash",
+        "moves": [
+          "Psychic",
+          "Dazzling Gleam",
+          "Focus Blast",
+          "Shadow Ball"
+        ]
+      },
+      {
+        "name": "Delphox",
+        "level": 63,
+        "ability": "Magician",
+        "ivs": 31,
+        "item": "Power Herb",
+        "moves": [
+          "Calm Mind",
+          "Solar Beam",
+          "Psychic",
+          "Fire Blast"
+        ]
+      },
+      {
+        "name": "Metagross",
+        "level": 63,
+        "ability": "Clear Body",
+        "ivs": 31,
+        "item": "Life Orb",
+        "moves": [
+          "Meteor Mash",
+          "Earthquake",
+          "Ice Punch",
+          "Rock Polish"
+        ]
+      },
+      {
+        "name": "Medicham",
+        "level": 65,
+        "ability": "Pure Power",
+        "ivs": 31,
+        "item": "Medichamite",
+        "moves": [
+          "Drain Punch",
+          "Zen Headbutt",
+          "Ice Punch",
+          "Poison Jab"
+        ]
+      }
+    ],
+    "notes": []
+  },
+  {
+    "title": "Leader Wulfric",
+    "place": null,
+    "page": 10,
+    "party": [
+      {
+        "name": "Abomasnow",
+        "level": 75,
+        "ability": "Snow Warning",
+        "ivs": 31,
+        "item": "Icy Rock",
+        "moves": [
+          "Blizzard",
+          "Wood Hammer",
+          "Focus Blast",
+          "Earthquake"
+        ]
+      },
+      {
+        "name": "Jynx",
+        "level": 75,
+        "ability": "Dry Skin",
+        "ivs": 31,
+        "item": "Life Orb",
+        "moves": [
+          "Lovely Kiss",
+          "Psychic",
+          "Blizzard",
+          "Energy Ball"
+        ]
+      },
+      {
+        "name": "Mamoswine",
+        "level": 75,
+        "ability": "Thick Fat",
+        "ivs": 31,
+        "item": "Choice Scarf",
+        "moves": [
+          "Earthquake",
+          "Icicle Crash",
+          "Knock Off",
+          "Stone Edge"
+        ]
+      },
+      {
+        "name": "Cloyster",
+        "level": 75,
+        "ability": "Skill Link",
+        "ivs": 31,
+        "item": "Focus Sash",
+        "moves": [
+          "Shell Smash",
+          "Icicle Spear",
+          "Rock Blast",
+          "Surf"
+        ]
+      },
+      {
+        "name": "Avalugg",
+        "level": 77,
+        "ability": "Sturdy",
+        "ivs": 31,
+        "item": "Leftovers",
+        "moves": [
+          "Curse",
+          "Recover",
+          "Avalanche",
+          "Earthquake"
+        ]
+      },
+      {
+        "name": "Abomasnow",
+        "level": 78,
+        "ability": "Soundproof",
+        "ivs": 31,
+        "item": "Abomasite",
+        "moves": [
+          "Blizzard",
+          "Giga Drain",
+          "Earthquake",
+          "Ice Shard"
+        ]
+      }
+    ],
+    "notes": []
+  },
+  {
+    "title": "Team Flare Aliana 1",
+    "place": "Power Plant",
+    "page": 12,
+    "party": [
+      {
+        "name": "Mightyena",
+        "level": 45,
+        "ability": "Intimidate",
+        "ivs": 31,
+        "item": "Sitrus Berry",
+        "moves": [
+          "Swagger",
+          "Foul Play",
+          "Sucker Punch",
+          "Play Rough"
+        ]
+      },
+      {
+        "name": "Druddigon",
+        "level": 45,
+        "ability": "Sheer Force",
+        "ivs": 31,
+        "item": "Life Orb",
+        "moves": [
+          "Fire Punch",
+          "Dragon Claw",
+          "Superpower",
+          "Iron Head"
+        ]
+      },
+      {
+        "name": "Diggersby",
+        "level": 45,
+        "ability": "Huge Power",
+        "ivs": 31,
+        "item": "Normal Gem",
+        "moves": [
+          "Swords Dance",
+          "Giga Impact",
+          "Earthquake",
+          "Quick Attack"
+        ]
+      },
+      {
+        "name": "Pyroar",
+        "level": 45,
+        "ability": "Unnerve",
+        "ivs": 31,
+        "item": "Chople Berry",
+        "moves": [
+          "Flamethrower",
+          "Endeavor",
+          "Crunch",
+          "Will-O-Wisp"
+        ]
+      },
+      {
+        "name": "Heracross",
+        "level": 46,
+        "ability": "Moxie",
+        "ivs": 31,
+        "item": "Heracronite",
+        "moves": [
+          "Close Combat",
+          "Pin Missile",
+          "Night Slash",
+          "Bullet Seed"
+        ]
+      }
+    ],
+    "notes": []
+  },
+  {
+    "title": "Team Flare Bryony 1",
+    "place": "Poké Ball Factory",
+    "page": 13,
+    "party": [
+      {
+        "name": "Liepard",
+        "level": 51,
+        "ability": "Prankster",
+        "ivs": 31,
+        "item": "Focus Sash",
+        "moves": [
+          "Fake Out",
+          "Assurance",
+          "Psych Up",
+          "Swagger"
+        ]
+      },
+      {
+        "name": "Bisharp",
+        "level": 51,
+        "ability": "Defiant",
+        "ivs": 31,
+        "item": "Air Balloon",
+        "moves": [
+          "Sucker Punch",
+          "Iron Head",
+          "Low Kick",
+          "Protect"
+        ]
+      },
+      {
+        "name": "Chandelure",
+        "level": 51,
+        "ability": "Flash Fire",
+        "ivs": 31,
+        "item": "Sitrus Berry",
+        "moves": [
+          "Shadow Ball",
+          "Heat Wave",
+          "Protect",
+          "Energy Ball"
+        ]
+      },
+      {
+        "name": "Haxorus",
+        "level": 51,
+        "ability": "Mold Breaker",
+        "ivs": 31,
+        "item": "Life Orb",
+        "moves": [
+          "Dragon Claw",
+          "Low Kick",
+          "Rock Slide",
+          "Poison Jab"
+        ]
+      },
+      {
+        "name": "Luxray",
+        "level": 51,
+        "ability": "Intimidate",
+        "ivs": 31,
+        "item": "Shuca Berry",
+        "moves": [
+          "Super Fang",
+          "Thunder Wave",
+          "Wild Charge",
+          "Ice Fang"
+        ]
+      },
+      {
+        "name": "Pinsir",
+        "level": 53,
+        "ability": "Moxie",
+        "ivs": 31,
+        "item": "Pinsirite",
+        "moves": [
+          "Quick Attack",
+          "Double-Edge",
+          "Close Combat",
+          "Rock Slide"
+        ]
+      }
+    ],
+    "notes": [
+      "This is a 12 v 12 multi battle with Celosia and Serena/Calem."
+    ]
+  },
+  {
+    "title": "Team Flare Celosia 1",
+    "place": "Poké Ball Factory",
+    "page": 14,
+    "party": [
+      {
+        "name": "Doublade",
+        "level": 51,
+        "ability": "No Guard",
+        "ivs": 31,
+        "item": "Eviolite",
+        "moves": [
+          "Wide Guard",
+          "Sacred Sword",
+          "Shadow Claw",
+          "Gyro Ball"
+        ]
+      },
+      {
+        "name": "Drapion",
+        "level": 51,
+        "ability": "Sniper",
+        "ivs": 31,
+        "item": "Scope Lens",
+        "moves": [
+          "Aqua Tail",
+          "Night Slash",
+          "Cross Poison",
+          "Rock Slide"
+        ]
+      },
+      {
+        "name": "Hydreigon",
+        "level": 51,
+        "ability": "Levitate",
+        "ivs": 31,
+        "item": "Roseli Berry",
+        "moves": [
+          "Dark Pulse",
+          "Flamethrower",
+          "Dragon Pulse",
+          "Flash Cannon"
+        ]
+      },
+      {
+        "name": "Magmortar",
+        "level": 51,
+        "ability": "Flame Body",
+        "ivs": 31,
+        "item": "Air Balloon",
+        "moves": [
+          "Heat Wave",
+          "Thunderbolt",
+          "Psychic",
+          "Will-O-Wisp"
+        ]
+      },
+      {
+        "name": "Toxicroak",
+        "level": 51,
+        "ability": "Poison Touch",
+        "ivs": 31,
+        "item": "Life Orb",
+        "moves": [
+          "Fake Out",
+          "Quick Guard",
+          "Gunk Shot",
+          "Drain Punch"
+        ]
+      },
+      {
+        "name": "Manectric",
+        "level": 53,
+        "ability": "Lightning Rod",
+        "ivs": 31,
+        "item": "Manectite",
+        "moves": [
+          "Thunderbolt",
+          "Flamethrower",
+          "Ice Fang",
+          "Light Screen"
+        ]
+      }
+    ],
+    "notes": [
+      "This is a 12 v 12 multi battle with Bryony and Serena/Calem."
+    ]
+  },
+  {
+    "title": "Team Flare Mable 1",
+    "place": "Frost Cavern",
+    "page": 15,
+    "party": [
+      {
+        "name": "Weavile",
+        "level": 58,
+        "ability": "Pressure",
+        "ivs": 31,
+        "item": "Life Orb",
+        "moves": [
+          "Icicle Crash",
+          "Knock Off",
+          "Low Kick",
+          "Poison Jab"
+        ]
+      },
+      {
+        "name": "Electivire",
+        "level": 58,
+        "ability": "Motor Drive",
+        "ivs": 31,
+        "item": "Expert Belt",
+        "moves": [
+          "Wild Charge",
+          "Earthquake",
+          "Ice Punch",
+          "Flamethrower"
+        ]
+      },
+      {
+        "name": "Mandibuzz",
+        "level": 58,
+        "ability": "Overcoat",
+        "ivs": 31,
+        "item": "Leftovers",
+        "moves": [
+          "Brave Bird",
+          "Foul Play",
+          "Roost",
+          "Toxic"
+        ]
+      },
+      {
+        "name": "Infernape",
+        "level": 58,
+        "ability": "Iron Fist",
+        "ivs": 31,
+        "item": "Passho Berry",
+        "moves": [
+          "Close Combat",
+          "Fire Blast",
+          "Stone Edge",
+          "Thunder Punch"
+        ]
+      },
+      {
+        "name": "Dugtrio",
+        "level": 58,
+        "ability": "Arena Trap",
+        "ivs": 31,
+        "item": "Heat Rock",
+        "moves": [
+          "Sunny Day",
+          "Memento"
+        ]
+      },
+      {
+        "name": "Houndoom",
+        "level": 60,
+        "ability": "Flash Fire",
+        "ivs": 31,
+        "item": "Houndoominite",
+        "moves": [
+          "Flamethrower",
+          "Dark Pulse",
+          "Hidden Power",
+          "Sludge Bomb"
+        ]
+      }
+    ],
+    "notes": [
+      "Dugtrio only has two moves here for A.I. abuse purposes. They'll always send out a Pokémon holding a mega stone last, unless it's forced out. Other party Pokémon are sent out if they have a move that is super effective against whatever the opponent has on the field, and are sent out in order otherwise. Because Dugtrio has no damaging moves, it will almost always be sent out immediately before the Houndoom, allowing it to set up Sunny Day and faint itself (unless you KO it first)."
+    ]
+  },
+  {
+    "title": "Team Flare Lysandre 1",
+    "place": "Lysandre Labs",
+    "page": 16,
+    "party": [
+      {
+        "name": "Mienshao",
+        "level": 63,
+        "ability": "Regenerator",
+        "ivs": 31,
+        "item": null,
+        "moves": [
+          "Swords Dance",
+          "High Jump Kick",
+          "Acrobatics",
+          "Baton Pass"
+        ]
+      },
+      {
+        "name": "Honchkrow",
+        "level": 63,
+        "ability": "Moxie",
+        "ivs": 31,
+        "item": null,
+        "moves": [
+          "Sucker Punch",
+          "Brave Bird",
+          "Roost",
+          "Substitute"
+        ]
+      },
+      {
+        "name": "Pyroar",
+        "level": 64,
+        "ability": "Rivalry",
+        "ivs": 31,
+        "item": null,
+        "moves": [
+          "Hyper Voice",
+          "Fire Blast",
+          "Dark Pulse",
+          "Will-O-Wisp"
+        ]
+      },
+      {
+        "name": "Gyarados",
+        "level": 65,
+        "ability": "Intimidate",
+        "ivs": 31,
+        "item": null,
+        "moves": [
+          "Aqua Tail",
+          "Earthquake",
+          "Iron Head",
+          "Crunch"
+        ]
+      }
+    ],
+    "notes": []
+  },
+  {
+    "title": "Team Flare Aliana 2",
+    "place": "Lysandre Labs",
+    "page": 17,
+    "party": [
+      {
+        "name": "Mightyena",
+        "level": 63,
+        "ability": "Intimidate",
+        "ivs": 31,
+        "item": "Black Glasses",
+        "moves": [
+          "Swagger",
+          "Foul Play",
+          "Sucker Punch",
+          "Play Rough"
+        ]
+      },
+      {
+        "name": "Druddigon",
+        "level": 63,
+        "ability": "Sheer Force",
+        "ivs": 31,
+        "item": "Life Orb",
+        "moves": [
+          "Outrage",
+          "Fire Punch",
+          "Gunk Shot",
+          "Rock Slide"
+        ]
+      },
+      {
+        "name": "Diggersby",
+        "level": 63,
+        "ability": "Huge Power",
+        "ivs": 31,
+        "item": "Choice Scarf",
+        "moves": [
+          "Earthquake",
+          "Wild Charge",
+          "Ice Punch",
+          "Knock Off"
+        ]
+      },
+      {
+        "name": "Pyroar",
+        "level": 63,
+        "ability": "Unnerve",
+        "ivs": 31,
+        "item": "Power Herb",
+        "moves": [
+          "Solar Beam",
+          "Hyper Voice",
+          "Dark Pulse",
+          "Flamethrower"
+        ]
+      },
+      {
+        "name": "Magnezone",
+        "level": 63,
+        "ability": "Sturdy",
+        "ivs": 31,
+        "item": "Air Balloon",
+        "moves": [
+          "Flash Cannon",
+          "Lock-On",
+          "Zap Cannon",
+          "Signal Beam"
+        ]
+      },
+      {
+        "name": "Heracross",
+        "level": 65,
+        "ability": "Moxie",
+        "ivs": 31,
+        "item": "Heracronite",
+        "moves": [
+          "Close Combat",
+          "Pin Missile",
+          "Night Slash",
+          "Bullet Seed"
+        ]
+      }
+    ],
+    "notes": []
+  },
+  {
+    "title": "Team Flare Bryony 2",
+    "place": "Lysandre Labs",
+    "page": 18,
+    "party": [
+      {
+        "name": "Liepard",
+        "level": 63,
+        "ability": "Prankster",
+        "ivs": 31,
+        "item": "Focus Sash",
+        "moves": [
+          "Nasty Plot",
+          "Dark Pulse",
+          "Copycat"
+        ]
+      },
+      {
+        "name": "Bisharp",
+        "level": 63,
+        "ability": "Defiant",
+        "ivs": 31,
+        "item": "Choice Scarf",
+        "moves": [
+          "Knock Off",
+          "Iron Head",
+          "Low Kick",
+          "Stone Edge"
+        ]
+      },
+      {
+        "name": "Chandelure",
+        "level": 63,
+        "ability": "Flash Fire",
+        "ivs": 31,
+        "item": "Salac Berry",
+        "moves": [
+          "Fire Blast",
+          "Shadow Ball",
+          "Energy Ball",
+          "Endure"
+        ]
+      },
+      {
+        "name": "Haxorus",
+        "level": 63,
+        "ability": "Mold Breaker",
+        "ivs": 31,
+        "item": "Life Orb",
+        "moves": [
+          "Dragon Dance",
+          "Earthquake",
+          "Iron Tail",
+          "Outrage"
+        ]
+      },
+      {
+        "name": "Luxray",
+        "level": 63,
+        "ability": "Intimidate",
+        "ivs": 31,
+        "item": "Sitrus Berry",
+        "moves": [
+          "Super Fang",
+          "Toxic",
+          "Wild Charge",
+          "Protect"
+        ]
+      },
+      {
+        "name": "Pinsir",
+        "level": 65,
+        "ability": "Moxie",
+        "ivs": 31,
+        "item": "Pinsirite",
+        "moves": [
+          "Earthquake",
+          "Quick Attack",
+          "Double-Edge",
+          "Stone Edge"
+        ]
+      }
+    ],
+    "notes": []
+  },
+  {
+    "title": "Team Flare Celosia 2",
+    "place": "Lysandre Labs",
+    "page": 19,
+    "party": [
+      {
+        "name": "Aegislash",
+        "level": 63,
+        "ability": "Stance Change",
+        "ivs": 31,
+        "item": "Weakness Policy",
+        "moves": [
+          "Shadow Sneak",
+          "Shadow Ball",
+          "Flash Cannon",
+          "King's Shield"
+        ]
+      },
+      {
+        "name": "Drapion",
+        "level": 63,
+        "ability": "Sniper",
+        "ivs": 31,
+        "item": "Scope Lens",
+        "moves": [
+          "Aqua Tail",
+          "Night Slash",
+          "Cross Poison",
+          "Swords Dance"
+        ]
+      },
+      {
+        "name": "Hydreigon",
+        "level": 63,
+        "ability": "Levitate",
+        "ivs": 31,
+        "item": "Life Orb",
+        "moves": [
+          "U-turn",
+          "Fire Blast",
+          "Surf",
+          "Dragon Pulse"
+        ]
+      },
+      {
+        "name": "Magmortar",
+        "level": 63,
+        "ability": "Vital Spirit",
+        "ivs": 31,
+        "item": "Air Balloon",
+        "moves": [
+          "Fire Blast",
+          "Thunderbolt",
+          "Psychic",
+          "Focus Blast"
+        ]
+      },
+      {
+        "name": "Toxicroak",
+        "level": 63,
+        "ability": "Poison Touch",
+        "ivs": 31,
+        "item": "Wide Lens",
+        "moves": [
+          "Sucker Punch",
+          "Ice Punch",
+          "Gunk Shot",
+          "Cross Chop"
+        ]
+      },
+      {
+        "name": "Manectric",
+        "level": 65,
+        "ability": "Lightning Rod",
+        "ivs": 31,
+        "item": "Manectite",
+        "moves": [
+          "Thunderbolt",
+          "Flamethrower",
+          "Signal Beam",
+          "Charge Beam"
+        ]
+      }
+    ],
+    "notes": []
+  },
+  {
+    "title": "Team Flare Mable 2",
+    "place": "Lysandre Labs",
+    "page": 20,
+    "party": [
+      {
+        "name": "Infernape",
+        "level": 63,
+        "ability": "Iron Fist",
+        "ivs": 31,
+        "item": "Life Orb",
+        "moves": [
+          "U-turn",
+          "Overheat",
+          "Close Combat",
+          "Thunder Punch"
+        ]
+      },
+      {
+        "name": "Electivire",
+        "level": 63,
+        "ability": "Motor Drive",
+        "ivs": 31,
+        "item": "Expert Belt",
+        "moves": [
+          "Wild Charge",
+          "Earthquake",
+          "Ice Punch",
+          "Focus Blast"
+        ]
+      },
+      {
+        "name": "Mandibuzz",
+        "level": 63,
+        "ability": "Weak Armor",
+        "ivs": 31,
+        "item": "Weakness Policy",
+        "moves": [
+          "Nasty Plot",
+          "Roost",
+          "Air Slash",
+          "Dark Pulse"
+        ]
+      },
+      {
+        "name": "Weavile",
+        "level": 63,
+        "ability": "Pressure",
+        "ivs": 31,
+        "item": "Focus Sash",
+        "moves": [
+          "Counter",
+          "Knock Off",
+          "Icicle Crash",
+          "Low Kick"
+        ]
+      },
+      {
+        "name": "Dugtrio",
+        "level": 63,
+        "ability": "Arena Trap",
+        "ivs": 31,
+        "item": "Heat Rock",
+        "moves": [
+          "Sunny Day",
+          "Memento"
+        ]
+      },
+      {
+        "name": "Houndoom",
+        "level": 65,
+        "ability": "Flash Fire",
+        "ivs": 31,
+        "item": "Houndoominite",
+        "moves": [
+          "Dark Pulse",
+          "Sludge Bomb",
+          "Fire Blast",
+          "Nasty Plot"
+        ]
+      }
+    ],
+    "notes": []
+  },
+  {
+    "title": "Team Flare Xerosic",
+    "place": "Lysandre Labs",
+    "page": 21,
+    "party": [
+      {
+        "name": "Crobat",
+        "level": 64,
+        "ability": "Infiltrator",
+        "ivs": 31,
+        "item": "Life Orb",
+        "moves": [
+          "Brave Bird",
+          "U-turn",
+          "Heat Wave",
+          "Cross Poison"
+        ]
+      },
+      {
+        "name": "Eelektross",
+        "level": 64,
+        "ability": "Levitate",
+        "ivs": 31,
+        "item": "Assault Vest",
+        "moves": [
+          "Volt Switch",
+          "Giga Drain",
+          "Flamethrower",
+          "Dragon Pulse"
+        ]
+      },
+      {
+        "name": "Darmanitan",
+        "level": 64,
+        "ability": "Sheer Force",
+        "ivs": 31,
+        "item": "Choice Scarf",
+        "moves": [
+          "Flare Blitz",
+          "Earthquake",
+          "Rock Slide",
+          "U-turn"
+        ]
+      },
+      {
+        "name": "Gengar",
+        "level": 64,
+        "ability": "Levitate",
+        "ivs": 31,
+        "item": "Black Sludge",
+        "moves": [
+          "Shadow Ball",
+          "Sludge Wave",
+          "Hypnosis",
+          "Focus Blast"
+        ]
+      },
+      {
+        "name": "Malamar",
+        "level": 64,
+        "ability": "Contrary",
+        "ivs": 31,
+        "item": "Leftovers",
+        "moves": [
+          "Superpower",
+          "Psycho Cut",
+          "Knock Off",
+          "Sucker Punch"
+        ]
+      },
+      {
+        "name": "Scizor",
+        "level": 66,
+        "ability": "Technician",
+        "ivs": 31,
+        "item": "Scizorite",
+        "moves": [
+          "Iron Head",
+          "Bug Bite",
+          "Knock Off",
+          "Agility"
+        ]
+      }
+    ],
+    "notes": []
+  },
+  {
+    "title": "Team Flare Lysandre 2",
+    "place": "Team Flare HQ",
+    "page": 22,
+    "party": [
+      {
+        "name": "Mienshao",
+        "level": 65,
+        "ability": "Regenerator",
+        "ivs": 31,
+        "item": null,
+        "moves": [
+          "Swords Dance",
+          "High Jump Kick",
+          "Acrobatics",
+          "Baton Pass"
+        ]
+      },
+      {
+        "name": "Honchkrow",
+        "level": 65,
+        "ability": "Moxie",
+        "ivs": 31,
+        "item": null,
+        "moves": [
+          "Sucker Punch",
+          "Brave Bird",
+          "Roost",
+          "Superpower"
+        ]
+      },
+      {
+        "name": "Garchomp",
+        "level": 65,
+        "ability": "Rough Skin",
+        "ivs": 31,
+        "item": null,
+        "moves": [
+          "Earthquake",
+          "Poison Jab",
+          "Fire Blast",
+          "Dragon Rush"
+        ]
+      },
+      {
+        "name": "Pyroar",
+        "level": 65,
+        "ability": "Rivalry",
+        "ivs": 31,
+        "item": null,
+        "moves": [
+          "Hyper Voice",
+          "Fire Blast",
+          "Dark Pulse",
+          "Wild Charge"
+        ]
+      },
+      {
+        "name": "Gyarados",
+        "level": 67,
+        "ability": "Intimidate",
+        "ivs": 31,
+        "item": null,
+        "moves": [
+          "Aqua Tail",
+          "Earthquake",
+          "Iron Head",
+          "Crunch"
+        ]
+      }
+    ],
+    "notes": []
+  },
+  {
+    "title": "Team Flare Boss Lysandre",
+    "place": "Team Flare HQ",
+    "page": 23,
+    "party": [
+      {
+        "name": "Mienshao",
+        "level": 67,
+        "ability": "Regenerator",
+        "ivs": 31,
+        "item": "Focus Sash",
+        "moves": [
+          "Swords Dance",
+          "High Jump Kick",
+          "Poison Jab",
+          "Baton Pass"
+        ]
+      },
+      {
+        "name": "Honchkrow",
+        "level": 67,
+        "ability": "Moxie",
+        "ivs": 31,
+        "item": "Choice Scarf",
+        "moves": [
+          "Brave Bird",
+          "Night Slash",
+          "Heat Wave",
+          "Superpower"
+        ]
+      },
+      {
+        "name": "Garchomp",
+        "level": 67,
+        "ability": "Rough Skin",
+        "ivs": 31,
+        "item": "Rocky Helmet",
+        "moves": [
+          "Earthquake",
+          "Stone Edge",
+          "Fire Blast",
+          "Dragon Rush"
+        ]
+      },
+      {
+        "name": "Pyroar",
+        "level": 68,
+        "ability": "Rivalry",
+        "ivs": 31,
+        "item": "Life Orb",
+        "moves": [
+          "Hyper Voice",
+          "Fire Blast",
+          "Sunny Day",
+          "Solar Beam"
+        ]
+      },
+      {
+        "name": "Volcarona",
+        "level": 67,
+        "ability": "Flame Body",
+        "ivs": 31,
+        "item": "Leftovers",
+        "moves": [
+          "Fiery Dance",
+          "Bug Buzz",
+          "Quiver Dance",
+          "Psychic"
+        ]
+      },
+      {
+        "name": "Gyarados",
+        "level": 68,
+        "ability": "Intimidate",
+        "ivs": 31,
+        "item": "Gyaradosite",
+        "moves": [
+          "Waterfall",
+          "Earthquake",
+          "Crunch",
+          "Dragon Dance"
+        ]
+      }
+    ],
+    "notes": []
+  },
+  {
+    "title": "Elite Four Malva",
+    "place": null,
+    "page": 25,
+    "party": [
+      {
+        "name": "Ninetales",
+        "level": 80,
+        "ability": "Drought",
+        "ivs": 31,
+        "item": "Heat Rock",
+        "moves": [
+          "Heat Wave",
+          "Solar Beam",
+          "Will-O-Wisp",
+          "Dark Pulse"
+        ]
+      },
+      {
+        "name": "Typhlosion",
+        "level": 80,
+        "ability": "Flash Fire",
+        "ivs": 31,
+        "item": "Choice Scarf",
+        "moves": [
+          "Eruption",
+          "Focus Blast"
+        ]
+      },
+      {
+        "name": "Chandelure",
+        "level": 80,
+        "ability": "Flame Body",
+        "ivs": 31,
+        "item": "Air Balloon",
+        "moves": [
+          "Heat Wave",
+          "Shadow Ball",
+          "Solar Beam",
+          "Protect"
+        ]
+      },
+      {
+        "name": "Talonflame",
+        "level": 80,
+        "ability": "Gale Wings",
+        "ivs": 31,
+        "item": "White Herb",
+        "moves": [
+          "Brave Bird",
+          "Overheat",
+          "Roost",
+          "Will-O-Wisp"
+        ]
+      },
+      {
+        "name": "Heatran",
+        "level": 80,
+        "ability": "Flash Fire",
+        "ivs": 31,
+        "item": "Life Orb",
+        "moves": [
+          "Heat Wave",
+          "Rock Slide",
+          "Dragon Pulse",
+          "Earth Power"
+        ]
+      },
+      {
+        "name": "Charizard",
+        "level": 82,
+        "ability": "Blaze",
+        "ivs": 31,
+        "item": "Charizardite Y",
+        "moves": [
+          "Heat Wave",
+          "Solar Beam",
+          "Air Slash",
+          "Dragon Pulse"
+        ]
+      }
+    ],
+    "notes": [
+      "This is a Double Battle."
+    ]
+  },
+  {
+    "title": "Elite Four Siebold",
+    "place": null,
+    "page": 26,
+    "party": [
+      {
+        "name": "Kingdra",
+        "level": 80,
+        "ability": "Swift Swim",
+        "ivs": 31,
+        "item": "Life Orb",
+        "moves": [
+          "Muddy Water",
+          "Ice Beam",
+          "Dragon Pulse",
+          "Flash Cannon"
+        ]
+      },
+      {
+        "name": "Politoed",
+        "level": 80,
+        "ability": "Drizzle",
+        "ivs": 31,
+        "item": "Damp Rock",
+        "moves": [
+          "Surf",
+          "Psychic",
+          "Rain Dance",
+          "Protect"
+        ]
+      },
+      {
+        "name": "Ludicolo",
+        "level": 80,
+        "ability": "Swift Swim",
+        "ivs": 31,
+        "item": "Absorb Bulb",
+        "moves": [
+          "Surf",
+          "Energy Ball",
+          "Focus Blast",
+          "Ice Beam"
+        ]
+      },
+      {
+        "name": "Barbaracle",
+        "level": 82,
+        "ability": "Tough Claws",
+        "ivs": 31,
+        "item": "White Herb",
+        "moves": [
+          "Shell Smash",
+          "Rock Slide",
+          "Razor Shell",
+          "Poison Jab"
+        ]
+      },
+      {
+        "name": "Gyarados",
+        "level": 80,
+        "ability": "Intimidate",
+        "ivs": 31,
+        "item": "Wacan Berry",
+        "moves": [
+          "Waterfall",
+          "Bounce",
+          "Dragon Dance",
+          "Protect"
+        ]
+      },
+      {
+        "name": "Blastoise",
+        "level": 82,
+        "ability": "Rain Dish",
+        "ivs": 31,
+        "item": "Blastoisinite",
+        "moves": [
+          "Dark Pulse",
+          "Aura Sphere",
+          "Dragon Pulse",
+          "Muddy Water"
+        ]
+      }
+    ],
+    "notes": [
+      "This is a Triple Battle."
+    ]
+  },
+  {
+    "title": "Elite Four Drasna",
+    "place": null,
+    "page": 27,
+    "party": [
+      {
+        "name": "Hydreigon",
+        "level": 80,
+        "ability": "Levitate",
+        "ivs": 31,
+        "item": "Choice Scarf",
+        "moves": [
+          "Dragon Pulse",
+          "Dark Pulse",
+          "Fire Blast",
+          "U-turn"
+        ]
+      },
+      {
+        "name": "Salamence",
+        "level": 80,
+        "ability": "Moxie",
+        "ivs": 31,
+        "item": "Roseli Berry",
+        "moves": [
+          "Outrage",
+          "Earthquake",
+          "Iron Tail",
+          "Fire Blast"
+        ]
+      },
+      {
+        "name": "Latias",
+        "level": 80,
+        "ability": "Levitate",
+        "ivs": 31,
+        "item": "Leftovers",
+        "moves": [
+          "Calm Mind",
+          "Roost",
+          "Dragon Pulse",
+          "Psyshock"
+        ]
+      },
+      {
+        "name": "Noivern",
+        "level": 82,
+        "ability": "Infiltrator",
+        "ivs": 31,
+        "item": "Life Orb",
+        "moves": [
+          "Hurricane",
+          "Dragon Pulse",
+          "Flamethrower",
+          "Shadow Ball"
+        ]
+      },
+      {
+        "name": "Dragalge",
+        "level": 80,
+        "ability": "Adaptability",
+        "ivs": 31,
+        "item": "Assault Vest",
+        "moves": [
+          "Gunk Shot",
+          "Draco Meteor",
+          "Focus Blast",
+          "Scald"
+        ]
+      },
+      {
+        "name": "Charizard",
+        "level": 82,
+        "ability": "Blaze",
+        "ivs": 31,
+        "item": "Charizardite X",
+        "moves": [
+          "Dragon Dance",
+          "Dragon Claw",
+          "Flare Blitz",
+          "Brick Break"
+        ]
+      }
+    ],
+    "notes": []
+  },
+  {
+    "title": "Elite Four Wikstrom",
+    "place": null,
+    "page": 28,
+    "party": [
+      {
+        "name": "Klefki",
+        "level": 80,
+        "ability": "Prankster",
+        "ivs": 31,
+        "item": "Air Balloon",
+        "moves": [
+          "Dazzling Gleam",
+          "Foul Play",
+          "Swagger",
+          "Thunder Wave"
+        ]
+      },
+      {
+        "name": "Empoleon",
+        "level": 80,
+        "ability": "Torrent",
+        "ivs": 31,
+        "item": "Petaya Berry",
+        "moves": [
+          "Agility",
+          "Surf",
+          "Ice Beam",
+          "Grass Knot"
+        ]
+      },
+      {
+        "name": "Ferrothorn",
+        "level": 80,
+        "ability": "Iron Barbs",
+        "ivs": 31,
+        "item": "Rocky Helmet",
+        "moves": [
+          "Power Whip",
+          "Bulldoze",
+          "Leech Seed",
+          "Protect"
+        ]
+      },
+      {
+        "name": "Aegislash",
+        "level": 82,
+        "ability": "Stance Change",
+        "ivs": 31,
+        "item": "Weakness Policy",
+        "moves": [
+          "King's Shield",
+          "Sacred Sword",
+          "Shadow Ball",
+          "Flash Cannon"
+        ]
+      },
+      {
+        "name": "Escavalier",
+        "level": 80,
+        "ability": "Overcoat",
+        "ivs": 31,
+        "item": "Leftovers",
+        "moves": [
+          "Swords Dance",
+          "Megahorn",
+          "Iron Head",
+          "Drill Run"
+        ]
+      },
+      {
+        "name": "Aggron",
+        "level": 82,
+        "ability": "Sturdy",
+        "ivs": 31,
+        "item": "Aggronite",
+        "moves": [
+          "Earthquake",
+          "Stone Edge",
+          "Ice Punch",
+          "Heavy Slam"
+        ]
+      }
+    ],
+    "notes": [
+      "This is a Rotation Battle."
+    ]
+  },
+  {
+    "title": "Champion Diantha",
+    "place": null,
+    "page": 29,
+    "party": [
+      {
+        "name": "Galvantula",
+        "level": 85,
+        "ability": "Compound Eyes",
+        "ivs": 31,
+        "item": "Focus Sash",
+        "moves": [
+          "Sticky Web",
+          "Thunder",
+          "Bug Buzz",
+          "Thunder Wave"
+        ]
+      },
+      {
+        "name": "Blaziken",
+        "level": 85,
+        "ability": "Speed Boost",
+        "ivs": 31,
+        "item": "Life Orb",
+        "moves": [
+          "High Jump Kick",
+          "Fire Blast",
+          "Stone Edge",
+          "Work Up"
+        ]
+      },
+      {
+        "name": "Suicune",
+        "level": 85,
+        "ability": "Reckless",
+        "ivs": 31,
+        "item": "Sitrus Berry",
+        "moves": [
+          "Scald",
+          "Ice Beam",
+          "Calm Mind",
+          "Tailwind"
+        ]
+      },
+      {
+        "name": "Porygon-Z",
+        "level": 85,
+        "ability": "Adaptability",
+        "ivs": 31,
+        "item": "Life Orb",
+        "moves": [
+          "Tri Attack",
+          "Dark Pulse",
+          "Nasty Plot",
+          "Thunderbolt"
+        ]
+      },
+      {
+        "name": "Tyranitar",
+        "level": 86,
+        "ability": "Sand Stream",
+        "ivs": 31,
+        "item": "Chople Berry",
+        "moves": [
+          "Stone Edge",
+          "Crunch",
+          "Earthquake",
+          "Dragon Dance"
+        ]
+      },
+      {
+        "name": "Gardevoir",
+        "level": 87,
+        "ability": "Trace",
+        "ivs": 31,
+        "item": "Gardevoirite",
+        "moves": [
+          "Hyper Voice",
+          "Psyshock",
+          "Shadow Ball",
+          "Focus Blast"
+        ]
+      }
+    ],
+    "notes": []
+  },
+  {
+    "title": "Pokémon Trainer AZ",
+    "place": null,
+    "page": 30,
+    "party": [
+      {
+        "name": "Bronzong",
+        "level": 85,
+        "ability": "Heatproof",
+        "ivs": 31,
+        "item": "Iron Ball",
+        "moves": [
+          "Gyro Ball",
+          "Grass Knot",
+          "Earthquake",
+          "Trick Room"
+        ]
+      },
+      {
+        "name": "Torkoal",
+        "level": 85,
+        "ability": "Shell Armor",
+        "ivs": 31,
+        "item": "Life Orb",
+        "moves": [
+          "Overheat",
+          "Stone Edge",
+          "Earthquake",
+          "Return"
+        ]
+      },
+      {
+        "name": "Golurk",
+        "level": 85,
+        "ability": "Iron Fist",
+        "ivs": 31,
+        "item": "Assault Vest",
+        "moves": [
+          "Drain Punch",
+          "Shadow Punch",
+          "Earthquake",
+          "Return"
+        ]
+      },
+      {
+        "name": "Sigilyph",
+        "level": 85,
+        "ability": "Magic Guard",
+        "ivs": 31,
+        "item": "Leftovers",
+        "moves": [
+          "Air Slash",
+          "Heat Wave",
+          "Cosmic Power",
+          "Roost"
+        ]
+      },
+      {
+        "name": "Aerodactyl",
+        "level": 86,
+        "ability": "Pressure",
+        "ivs": 31,
+        "item": "Aerodactylite",
+        "moves": [
+          "Aerial Ace",
+          "Return",
+          "Strength",
+          "Earthquake"
+        ]
+      }
+    ],
+    "notes": []
+  }
+]

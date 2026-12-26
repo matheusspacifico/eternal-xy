@@ -1,0 +1,360 @@
+{
+  "tmChanges": [
+    {
+      "from": "TM48 Round",
+      "to": "Ice Punch"
+    },
+    {
+      "from": "TM60 Quash",
+      "to": "Fire Punch"
+    },
+    {
+      "from": "TM49 Echoed Voice",
+      "to": "Drain Punch"
+    },
+    {
+      "from": "TM58 Sky Drop",
+      "to": "Thunder Punch"
+    },
+    {
+      "from": "TM100 Confide",
+      "to": "Giga Drain"
+    },
+    {
+      "from": "TM51 Steel Wing",
+      "to": "Sucker Punch"
+    },
+    {
+      "from": "TM79 Frost Breath",
+      "to": "Freeze Dry"
+    }
+  ],
+  "shops": [
+    {
+      "shop": "All Marts (Five badges onwards)",
+      "swaps": [
+        {
+          "from": "Potion",
+          "to": "Gardevoirite"
+        },
+        {
+          "from": "Super Potion",
+          "to": "Garchompite"
+        },
+        {
+          "from": "Antidote",
+          "to": "Scizorite"
+        },
+        {
+          "from": "Paralyze Heal",
+          "to": "Kangaskhanite"
+        },
+        {
+          "from": "Awakening",
+          "to": "Heracronite"
+        },
+        {
+          "from": "Burn Heal",
+          "to": "Gyaradosite"
+        },
+        {
+          "from": "Ice Heal",
+          "to": "Tyranitarite"
+        },
+        {
+          "from": "Repel",
+          "to": "Pinsirite"
+        }
+      ]
+    },
+    {
+      "shop": "Incense Stand (Coumarine City)",
+      "swaps": [
+        {
+          "from": "Sea Incense",
+          "to": "Manectite"
+        },
+        {
+          "from": "Lax Incense",
+          "to": "Houndoominite"
+        },
+        {
+          "from": "Rose Incense",
+          "to": "Mawilite"
+        },
+        {
+          "from": "Pure Incense",
+          "to": "Banettite"
+        },
+        {
+          "from": "Rock Incense",
+          "to": "Charizardite Y (X)/Charizardite X (Y)"
+        },
+        {
+          "from": "Odd Incense",
+          "to": "Aggronite"
+        },
+        {
+          "from": "Luck Incense",
+          "to": "Absolite"
+        },
+        {
+          "from": "Full Incense",
+          "to": "Medichamite"
+        },
+        {
+          "from": "Wave Incense",
+          "to": "Alakazite"
+        }
+      ]
+    },
+    {
+      "shop": "Stone Emporium",
+      "swaps": [
+        {
+          "from": "Fire Stone",
+          "to": "Dawn Stone"
+        },
+        {
+          "from": "Water Stone",
+          "to": "Dusk Stone"
+        },
+        {
+          "from": "Leaf Stone",
+          "to": "Shiny Stone"
+        }
+      ]
+    },
+    {
+      "shop": "Aquacorde Town Poké Ball Store",
+      "swaps": [
+        {
+          "from": "Poké Balls",
+          "to": "Cherish Balls"
+        }
+      ]
+    },
+    {
+      "shop": "Santalune City Mart",
+      "swaps": [
+        {
+          "from": "X Speed",
+          "to": "TM48 Ice Punch"
+        },
+        {
+          "from": "X Attack",
+          "to": "TM60 Fire Punch"
+        },
+        {
+          "from": "X Defense",
+          "to": "TM58 Thunder Punch"
+        },
+        {
+          "from": "Guard Spec.",
+          "to": "TM23 Smack Down"
+        },
+        {
+          "from": "Dire Hit",
+          "to": "TM59 Incinerate"
+        },
+        {
+          "from": "X Accuracy",
+          "to": "TM05 Roar"
+        },
+        {
+          "from": "X Sp. Attack",
+          "to": "TM16 Light Screen"
+        },
+        {
+          "from": "X Sp. Def",
+          "to": "TM33 Reflect"
+        }
+      ]
+    },
+    {
+      "shop": "Lumiose City, North Boulevard Poké Center",
+      "swaps": [
+        {
+          "from": "Heal Ball",
+          "to": "TM72 Volt Switch"
+        },
+        {
+          "from": "Net Ball",
+          "to": "TM87 Swagger"
+        },
+        {
+          "from": "Nest Ball",
+          "to": "TM51 Sucker Punch"
+        }
+      ]
+    },
+    {
+      "shop": "Cyllage City",
+      "swaps": [
+        {
+          "from": "Nest Ball",
+          "to": "Flying Gem"
+        }
+      ]
+    },
+    {
+      "shop": "Laverre City Mart",
+      "swaps": [
+        {
+          "from": "Protein",
+          "to": "TM14 Blizzard"
+        },
+        {
+          "from": "Iron",
+          "to": "TM25 Thunder"
+        },
+        {
+          "from": "Calcium",
+          "to": "TM38 Fire Blast"
+        },
+        {
+          "from": "Zinc",
+          "to": "TM52 Focus Blast"
+        },
+        {
+          "from": "Carbos",
+          "to": "TM15 Hyper Beam"
+        },
+        {
+          "from": "HP Up",
+          "to": "TM68 Giga Impact"
+        }
+      ]
+    },
+    {
+      "shop": "Anistar City Mart",
+      "swaps": [
+        {
+          "from": "Blizzard",
+          "to": "TM93 Wild Charge"
+        },
+        {
+          "from": "Thunder",
+          "to": "TM91 Flash Cannon"
+        },
+        {
+          "from": "Fire Blast",
+          "to": "TM34 Sludge Wave"
+        },
+        {
+          "from": "Focus Blast",
+          "to": "TM50 Overheat"
+        },
+        {
+          "from": "Hyper Beam",
+          "to": "TM64 Explosion"
+        }
+      ]
+    },
+    {
+      "shop": "Coumarine City Mart",
+      "swaps": [
+        {
+          "from": "Quick Ball",
+          "to": "Razor Claw"
+        },
+        {
+          "from": "Timer Ball",
+          "to": "Razor Fang"
+        },
+        {
+          "from": "Repeat Ball",
+          "to": "Dubious Disc"
+        }
+      ]
+    },
+    {
+      "shop": "Snowbelle City Mart",
+      "swaps": [
+        {
+          "from": "Heal Ball",
+          "to": "Assault Vest"
+        },
+        {
+          "from": "Net Ball",
+          "to": "Life Orb"
+        },
+        {
+          "from": "Nest Ball",
+          "to": "Flame Orb"
+        },
+        {
+          "from": "Dusk Ball",
+          "to": "Toxic Orb"
+        },
+        {
+          "from": "Quick Ball",
+          "to": "Choice Band"
+        },
+        {
+          "from": "Timer Ball",
+          "to": "Choice Scarf"
+        },
+        {
+          "from": "Repeat Ball",
+          "to": "Choice Specs"
+        }
+      ]
+    }
+  ],
+  "general": [
+    "All Mega Stones except Mewtwonite X and Y are now available before the Elite Four.",
+    "All TMs except Dream Eater and Retaliate are also available before the Elite Four.",
+    "The following less useful TMs have been changed to teach different moves, as follows:",
+    "As of version 2.4, the Big Root item boosts HP recovered by 100% instead of 30%.",
+    "TM49 and TM100 are found in their usual locations.",
+    "Item locations have been changed as follows:",
+    "Vitamins are now post-game only; you can use Super Training if you're desperate for extra EVs",
+    "These balls are now exclusive to the Poké Ball Emporium"
+  ],
+  "heldItems": [
+    "In addition to the usual items (which are now much more common), the following items can also be found on wild Pokémon:",
+    "Flame Orb: sometimes held by wild Drifloon (5%) and Slugma (50%)",
+    "Toxic Orb: sometimes held by wild Zangoose (5%) and Muk (50%)",
+    "Life Orb:sometimes held by wild Absol (5%)",
+    "Fire, Water and Leaf Stones: always held by wild Pansear, Panpour and Pansage respectively",
+    "Sun and Moon Stones: always held by wild Solrock and Lunatone",
+    "Blazikenite: sometimes held by wild Torchic (50%). Always held by the one-time Torchic encounter on Route 2.",
+    "Latiosite: always held by wild Latias",
+    "Latiasite: always held by wild Latios",
+    "Lucky Egg: sometimes held by wild Pelipper (5%)",
+    "Leftovers: always held by wild Munchlax (same as the vanilla games)",
+    "Held items added in ORAS are also present, usually at a 50% rate (e.g. Power Herbs may be held by wild Seedot).",
+    "All trade evolution inducing items will sometimes be held by the Pokémon lines that require them to evolve (except for Metal Coats, which are held by certain Steel-type Pokémon):",
+    "King's Rock: sometimes held by wild Slowpoke and Poliwag (5%), wild Poliwhirl, Poliwrath and Politoed (50%)",
+    "Metal Coat: always held by wild Bronzor and Beldum",
+    "Dragon Scale: sometimes held by wild Horsea and Seadra (50%)",
+    "Up-Grade: sometimes held by wild Porygon (50%)",
+    "Deep Sea Tooth: always held by wild Carvanha",
+    "Deep Sea Scale: always held by wild Chinchou",
+    "Protector: sometimes held by wild Rhyhorn (50%)",
+    "Electirizer: sometimes held by wild Elekid (50%)",
+    "Magmarizer: sometimes held by wild Magby (50%)",
+    "Reaper Cloth: sometimes held by wild Duskull (50%)",
+    "Whipped Dream: sometimes held by wild Swirlix (50%)",
+    "Sachet: sometimes held by wild Spritzee (50%)",
+    "Some incense items are held by the lines that use them in the wild:",
+    "Lax Incense: always held by wild Wobbuffet",
+    "Odd Incense: always held by wild Mr. Mime",
+    "Rock Incense: always held by wild Sudowoodo",
+    "Rose Incense: sometimes held by wild Roselia (50%)",
+    "Sea Incense: Always held by wild Marill and Azumarill",
+    "Wave Incense: Always held by wild Mantyke",
+    "Fossils are sometimes held by the following Pokémon, which are all found in or near Glittering Cave:",
+    "Helix Fossil: Krabby (50%)",
+    "Dome Fossil: Onix (50%)",
+    "Root Fossil: Relicanth (100%)",
+    "Claw Fossil: Kangaskhan (50%)",
+    "Armor Fossil: Helioptile (50%)",
+    "Skull Fossil: Hippopotas (50%)",
+    "Plume Fossil: Dwebble (50%)",
+    "Cover Fossil: Sandile (50%)",
+    "Sail Fossil: Binacle (50%)",
+    "Jaw Fossil: Mawile (50%)"
+  ]
+}

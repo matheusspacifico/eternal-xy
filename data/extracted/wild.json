@@ -1,0 +1,6774 @@
+[
+  {
+    "title": "Route 2: Avance Trail",
+    "page": 2,
+    "sections": [
+      {
+        "name": null,
+        "methods": [
+          {
+            "method": "Grass",
+            "levels": "2-3",
+            "requirement": null,
+            "encounters": [
+              {
+                "names": [
+                  "Bunnelby"
+                ],
+                "rate": 10
+              },
+              {
+                "names": [
+                  "Fletchling"
+                ],
+                "rate": 10
+              },
+              {
+                "names": [
+                  "Pidgey"
+                ],
+                "rate": 10
+              },
+              {
+                "names": [
+                  "Zigzagoon"
+                ],
+                "rate": 10
+              },
+              {
+                "names": [
+                  "Kricketot"
+                ],
+                "rate": 10
+              },
+              {
+                "names": [
+                  "Poochyena"
+                ],
+                "rate": 10
+              },
+              {
+                "names": [
+                  "Patrat"
+                ],
+                "rate": 10
+              },
+              {
+                "names": [
+                  "Purrloin"
+                ],
+                "rate": 10
+              },
+              {
+                "names": [
+                  "Weedle"
+                ],
+                "rate": 10
+              },
+              {
+                "names": [
+                  "Bonsly"
+                ],
+                "rate": 5
+              },
+              {
+                "names": [
+                  "Surskit"
+                ],
+                "rate": 5
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "notes": []
+  },
+  {
+    "title": "Santalune Forest",
+    "page": 2,
+    "sections": [
+      {
+        "name": null,
+        "methods": [
+          {
+            "method": "Grass",
+            "levels": "3-5",
+            "requirement": null,
+            "encounters": [
+              {
+                "names": [
+                  "Wurmple"
+                ],
+                "rate": 10
+              },
+              {
+                "names": [
+                  "Scatterbug"
+                ],
+                "rate": 10
+              },
+              {
+                "names": [
+                  "Cottonee"
+                ],
+                "rate": 10
+              },
+              {
+                "names": [
+                  "Petilil"
+                ],
+                "rate": 10
+              },
+              {
+                "names": [
+                  "Shroomish"
+                ],
+                "rate": 10
+              },
+              {
+                "names": [
+                  "Pansage"
+                ],
+                "rate": 10
+              },
+              {
+                "names": [
+                  "Pansear"
+                ],
+                "rate": 10
+              },
+              {
+                "names": [
+                  "Panpour"
+                ],
+                "rate": 10
+              },
+              {
+                "names": [
+                  "Sewaddle"
+                ],
+                "rate": 10
+              },
+              {
+                "names": [
+                  "Pikachu"
+                ],
+                "rate": 5
+              },
+              {
+                "names": [
+                  "Slakoth"
+                ],
+                "rate": 5
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "notes": []
+  },
+  {
+    "title": "Route 3: Ouvert Way",
+    "page": 3,
+    "sections": [
+      {
+        "name": null,
+        "methods": [
+          {
+            "method": "Grass",
+            "levels": "6-7",
+            "requirement": null,
+            "encounters": [
+              {
+                "names": [
+                  "Rattata"
+                ],
+                "rate": 10
+              },
+              {
+                "names": [
+                  "Shinx"
+                ],
+                "rate": 10
+              },
+              {
+                "names": [
+                  "Bidoof"
+                ],
+                "rate": 10
+              },
+              {
+                "names": [
+                  "Caterpie"
+                ],
+                "rate": 10
+              },
+              {
+                "names": [
+                  "Pidove"
+                ],
+                "rate": 10
+              },
+              {
+                "names": [
+                  "Tympole"
+                ],
+                "rate": 10
+              },
+              {
+                "names": [
+                  "Lillipup"
+                ],
+                "rate": 10
+              },
+              {
+                "names": [
+                  "Hoothoot"
+                ],
+                "rate": 10
+              },
+              {
+                "names": [
+                  "Jigglypuff"
+                ],
+                "rate": 10
+              },
+              {
+                "names": [
+                  "Smoochum"
+                ],
+                "rate": 5
+              },
+              {
+                "names": [
+                  "Zorua"
+                ],
+                "rate": 5
+              }
+            ]
+          },
+          {
+            "method": "Old Rod",
+            "levels": "19-24",
+            "requirement": null,
+            "encounters": [
+              {
+                "names": [
+                  "Magikarp"
+                ],
+                "rate": 60
+              },
+              {
+                "names": [
+                  "Corphish"
+                ],
+                "rate": 35
+              },
+              {
+                "names": [
+                  "Goldeen"
+                ],
+                "rate": 5
+              }
+            ]
+          },
+          {
+            "method": "Good Rod",
+            "levels": "35",
+            "requirement": null,
+            "encounters": [
+              {
+                "names": [
+                  "Goldeen"
+                ],
+                "rate": 60
+              },
+              {
+                "names": [
+                  "Corphish"
+                ],
+                "rate": 35
+              },
+              {
+                "names": [
+                  "Goldeen"
+                ],
+                "rate": 35
+              }
+            ]
+          },
+          {
+            "method": "Super Rod",
+            "levels": "45",
+            "requirement": null,
+            "encounters": [
+              {
+                "names": [
+                  "Gyarados"
+                ],
+                "rate": 60
+              },
+              {
+                "names": [
+                  "Seaking"
+                ],
+                "rate": 35
+              },
+              {
+                "names": [
+                  "Crawdaunt"
+                ],
+                "rate": 5
+              }
+            ]
+          },
+          {
+            "method": "Surf",
+            "levels": "32-35",
+            "requirement": null,
+            "encounters": [
+              {
+                "names": [
+                  "Masquerain"
+                ],
+                "rate": 50
+              },
+              {
+                "names": [
+                  "Marill"
+                ],
+                "rate": 30
+              },
+              {
+                "names": [
+                  "Azumarill"
+                ],
+                "rate": 20
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "notes": []
+  },
+  {
+    "title": "Route 22: Détourner Way",
+    "page": 4,
+    "sections": [
+      {
+        "name": null,
+        "methods": [
+          {
+            "method": "Grass",
+            "levels": "9-10",
+            "requirement": null,
+            "encounters": [
+              {
+                "names": [
+                  "Spearow"
+                ],
+                "rate": 10
+              },
+              {
+                "names": [
+                  "Mankey"
+                ],
+                "rate": 10
+              },
+              {
+                "names": [
+                  "Litleo"
+                ],
+                "rate": 10
+              },
+              {
+                "names": [
+                  "Starly"
+                ],
+                "rate": 10
+              },
+              {
+                "names": [
+                  "Psyduck"
+                ],
+                "rate": 10
+              },
+              {
+                "names": [
+                  "Lotad"
+                ],
+                "rate": 10
+              },
+              {
+                "names": [
+                  "Seedot"
+                ],
+                "rate": 10
+              },
+              {
+                "names": [
+                  "Azurill"
+                ],
+                "rate": 10
+              },
+              {
+                "names": [
+                  "Farfetch'd"
+                ],
+                "rate": 10
+              },
+              {
+                "names": [
+                  "Dunsparce"
+                ],
+                "rate": 5
+              },
+              {
+                "names": [
+                  "Riolu"
+                ],
+                "rate": 5
+              }
+            ]
+          },
+          {
+            "method": "Yellow Flowers",
+            "levels": "70-72",
+            "requirement": "requires Waterfall",
+            "encounters": [
+              {
+                "names": [
+                  "Bibarel"
+                ],
+                "rate": 20
+              },
+              {
+                "names": [
+                  "Golduck"
+                ],
+                "rate": 20
+              },
+              {
+                "names": [
+                  "Azumarill"
+                ],
+                "rate": 20
+              },
+              {
+                "names": [
+                  "Pyroar"
+                ],
+                "rate": 10
+              },
+              {
+                "names": [
+                  "Diggersby"
+                ],
+                "rate": 10
+              },
+              {
+                "names": [
+                  "Farfetch'd"
+                ],
+                "rate": 10
+              },
+              {
+                "names": [
+                  "Dunsparce"
+                ],
+                "rate": 5
+              },
+              {
+                "names": [
+                  "Lucario"
+                ],
+                "rate": 4
+              },
+              {
+                "names": [
+                  "Deoxys"
+                ],
+                "rate": 1
+              }
+            ]
+          },
+          {
+            "method": "Old Rod",
+            "levels": "19-24",
+            "requirement": null,
+            "encounters": [
+              {
+                "names": [
+                  "Magikarp"
+                ],
+                "rate": 60
+              },
+              {
+                "names": [
+                  "Carvanha"
+                ],
+                "rate": 40
+              }
+            ]
+          },
+          {
+            "method": "Good Rod",
+            "levels": "35",
+            "requirement": null,
+            "encounters": [
+              {
+                "names": [
+                  "Goldeen"
+                ],
+                "rate": 60
+              },
+              {
+                "names": [
+                  "Carvanha"
+                ],
+                "rate": 40
+              }
+            ]
+          },
+          {
+            "method": "Super Rod",
+            "levels": "45",
+            "requirement": null,
+            "encounters": [
+              {
+                "names": [
+                  "Gyarados"
+                ],
+                "rate": 60
+              },
+              {
+                "names": [
+                  "Seaking"
+                ],
+                "rate": 35
+              },
+              {
+                "names": [
+                  "Sharpedo"
+                ],
+                "rate": 5
+              }
+            ]
+          },
+          {
+            "method": "Surf",
+            "levels": "40-42",
+            "requirement": null,
+            "encounters": [
+              {
+                "names": [
+                  "Psyduck"
+                ],
+                "rate": 95
+              },
+              {
+                "names": [
+                  "Azumarill"
+                ],
+                "rate": 5
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "notes": []
+  },
+  {
+    "title": "Route 4: Paterre Way",
+    "page": 5,
+    "sections": [
+      {
+        "name": null,
+        "methods": [
+          {
+            "method": "Yellow Flowers",
+            "levels": "11-13",
+            "requirement": null,
+            "encounters": [
+              {
+                "names": [
+                  "Flabébé"
+                ],
+                "rate": 20
+              },
+              {
+                "names": [
+                  "Sunkern"
+                ],
+                "rate": 10
+              },
+              {
+                "names": [
+                  "Togepi"
+                ],
+                "rate": 10
+              },
+              {
+                "names": [
+                  "Combee"
+                ],
+                "rate": 20
+              },
+              {
+                "names": [
+                  "Munna"
+                ],
+                "rate": 10
+              },
+              {
+                "names": [
+                  "Skitty"
+                ],
+                "rate": 10
+              },
+              {
+                "names": [
+                  "Ralts"
+                ],
+                "rate": 15
+              },
+              {
+                "names": [
+                  "Flabébé"
+                ],
+                "rate": 4
+              },
+              {
+                "names": [
+                  "Flabébé"
+                ],
+                "rate": 1
+              }
+            ]
+          },
+          {
+            "method": "Red Flowers",
+            "levels": "11-13",
+            "requirement": null,
+            "encounters": [
+              {
+                "names": [
+                  "Flabébé"
+                ],
+                "rate": 20
+              },
+              {
+                "names": [
+                  "Natu"
+                ],
+                "rate": 10
+              },
+              {
+                "names": [
+                  "Buneary"
+                ],
+                "rate": 10
+              },
+              {
+                "names": [
+                  "Spinda"
+                ],
+                "rate": 10
+              },
+              {
+                "names": [
+                  "Ledyba"
+                ],
+                "rate": 10
+              },
+              {
+                "names": [
+                  "Budew"
+                ],
+                "rate": 15
+              },
+              {
+                "names": [
+                  "Happiny"
+                ],
+                "rate": 10
+              },
+              {
+                "names": [
+                  "Glameow"
+                ],
+                "rate": 10
+              },
+              {
+                "names": [
+                  "Flabébé"
+                ],
+                "rate": 4
+              },
+              {
+                "names": [
+                  "Flabébé"
+                ],
+                "rate": 1
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "notes": [
+      "Different Flabébé colours are listed as separate encounters."
+    ]
+  },
+  {
+    "title": "Route 5: Versant Road",
+    "page": 5,
+    "sections": [
+      {
+        "name": null,
+        "methods": [
+          {
+            "method": "Grass",
+            "levels": "14-16",
+            "requirement": null,
+            "encounters": [
+              {
+                "names": [
+                  "Meowth"
+                ],
+                "rate": 10
+              },
+              {
+                "names": [
+                  "Blitzle"
+                ],
+                "rate": 10
+              },
+              {
+                "names": [
+                  "Skiddo"
+                ],
+                "rate": 10
+              },
+              {
+                "names": [
+                  "Furfrou"
+                ],
+                "rate": 20
+              },
+              {
+                "names": [
+                  "Pancham"
+                ],
+                "rate": 10
+              },
+              {
+                "names": [
+                  "Skiddo"
+                ],
+                "rate": 10
+              },
+              {
+                "names": [
+                  "Doduo"
+                ],
+                "rate": 10
+              },
+              {
+                "names": [
+                  "Phanpy"
+                ],
+                "rate": 10
+              },
+              {
+                "names": [
+                  "Abra"
+                ],
+                "rate": 5
+              },
+              {
+                "names": [
+                  "Plusle"
+                ],
+                "rate": 4
+              },
+              {
+                "names": [
+                  "Minun"
+                ],
+                "rate": 1
+              }
+            ]
+          },
+          {
+            "method": "Purple Flowers",
+            "levels": "14-16",
+            "requirement": null,
+            "encounters": [
+              {
+                "names": [
+                  "Gulpin"
+                ],
+                "rate": 20
+              },
+              {
+                "names": [
+                  "Pancham"
+                ],
+                "rate": 20
+              },
+              {
+                "names": [
+                  "Skiddo"
+                ],
+                "rate": 10
+              },
+              {
+                "names": [
+                  "Blitzle"
+                ],
+                "rate": 10
+              },
+              {
+                "names": [
+                  "Elekid"
+                ],
+                "rate": 10
+              },
+              {
+                "names": [
+                  "Magby"
+                ],
+                "rate": 10
+              },
+              {
+                "names": [
+                  "Doduo"
+                ],
+                "rate": 10
+              },
+              {
+                "names": [
+                  "Abra"
+                ],
+                "rate": 5
+              },
+              {
+                "names": [
+                  "Minun"
+                ],
+                "rate": 4
+              },
+              {
+                "names": [
+                  "Plusle"
+                ],
+                "rate": 1
+              }
+            ]
+          },
+          {
+            "method": "Hordes",
+            "levels": null,
+            "requirement": null,
+            "encounters": [
+              {
+                "names": [
+                  "Cyndaquil"
+                ],
+                "rate": 60
+              },
+              {
+                "names": [
+                  "Scraggy"
+                ],
+                "rate": 35
+              },
+              {
+                "names": [
+                  "Plusle",
+                  "Minun"
+                ],
+                "rate": 5
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "notes": []
+  },
+  {
+    "title": "Route 6: Palais Lane",
+    "page": 6,
+    "sections": [
+      {
+        "name": null,
+        "methods": [
+          {
+            "method": "Tall Grass",
+            "levels": "17-19",
+            "requirement": null,
+            "encounters": [
+              {
+                "names": [
+                  "Espurr"
+                ],
+                "rate": 15
+              },
+              {
+                "names": [
+                  "Oddish"
+                ],
+                "rate": 10
+              },
+              {
+                "names": [
+                  "Aipom"
+                ],
+                "rate": 10
+              },
+              {
+                "names": [
+                  "Tangela"
+                ],
+                "rate": 10
+              },
+              {
+                "names": [
+                  "Sentret"
+                ],
+                "rate": 10
+              },
+              {
+                "names": [
+                  "Venonat"
+                ],
+                "rate": 10
+              },
+              {
+                "names": [
+                  "Nincada"
+                ],
+                "rate": 10
+              },
+              {
+                "names": [
+                  "Ekans"
+                ],
+                "rate": 10
+              },
+              {
+                "names": [
+                  "Honedge"
+                ],
+                "rate": 10
+              },
+              {
+                "names": [
+                  "Kecleon"
+                ],
+                "rate": 5
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "notes": []
+  },
+  {
+    "title": "Parfum Palace",
+    "page": 6,
+    "sections": [
+      {
+        "name": null,
+        "methods": [
+          {
+            "method": "Old Rod",
+            "levels": "19-24",
+            "requirement": null,
+            "encounters": [
+              {
+                "names": [
+                  "Feebas"
+                ],
+                "rate": 60
+              },
+              {
+                "names": [
+                  "Dratini"
+                ],
+                "rate": 35
+              },
+              {
+                "names": [
+                  "Magikarp"
+                ],
+                "rate": 5
+              }
+            ]
+          },
+          {
+            "method": "Good Rod",
+            "levels": "35",
+            "requirement": null,
+            "encounters": [
+              {
+                "names": [
+                  "Feebas"
+                ],
+                "rate": 60
+              },
+              {
+                "names": [
+                  "Corphish"
+                ],
+                "rate": 35
+              },
+              {
+                "names": [
+                  "Dragonair"
+                ],
+                "rate": 5
+              }
+            ]
+          },
+          {
+            "method": "Super Rod",
+            "levels": "45",
+            "requirement": null,
+            "encounters": [
+              {
+                "names": [
+                  "Gyarados"
+                ],
+                "rate": 60
+              },
+              {
+                "names": [
+                  "Crawdaunt"
+                ],
+                "rate": 35
+              },
+              {
+                "names": [
+                  "Milotic"
+                ],
+                "rate": 5
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "notes": []
+  },
+  {
+    "title": "Route 7: Rivière Walk",
+    "page": 7,
+    "sections": [
+      {
+        "name": null,
+        "methods": [
+          {
+            "method": "Grass",
+            "levels": "19-21",
+            "requirement": null,
+            "encounters": [
+              {
+                "names": [
+                  "Croagunk"
+                ],
+                "rate": 20
+              },
+              {
+                "names": [
+                  "Smeargle"
+                ],
+                "rate": 20
+              },
+              {
+                "names": [
+                  "Buizel"
+                ],
+                "rate": 15
+              },
+              {
+                "names": [
+                  "Hoppip"
+                ],
+                "rate": 10
+              },
+              {
+                "names": [
+                  "Volbeat"
+                ],
+                "rate": 10
+              },
+              {
+                "names": [
+                  "Illumise"
+                ],
+                "rate": 10
+              },
+              {
+                "names": [
+                  "Ducklett"
+                ],
+                "rate": 10
+              },
+              {
+                "names": [
+                  "Flabébé"
+                ],
+                "rate": 5
+              }
+            ]
+          },
+          {
+            "method": "Yellow Flowers",
+            "levels": "19-21",
+            "requirement": null,
+            "encounters": [
+              {
+                "names": [
+                  "Shellos"
+                ],
+                "rate": 20
+              },
+              {
+                "names": [
+                  "Swirlix"
+                ],
+                "rate": 20
+              },
+              {
+                "names": [
+                  "Flabébé"
+                ],
+                "rate": 15
+              },
+              {
+                "names": [
+                  "Volbeat"
+                ],
+                "rate": 10
+              },
+              {
+                "names": [
+                  "Minccino"
+                ],
+                "rate": 10
+              },
+              {
+                "names": [
+                  "Swablu"
+                ],
+                "rate": 10
+              },
+              {
+                "names": [
+                  "Roselia"
+                ],
+                "rate": 10
+              },
+              {
+                "names": [
+                  "Croagunk"
+                ],
+                "rate": 5
+              }
+            ]
+          },
+          {
+            "method": "Purple Flowers",
+            "levels": "19-21",
+            "requirement": null,
+            "encounters": [
+              {
+                "names": [
+                  "Shellos"
+                ],
+                "rate": 20
+              },
+              {
+                "names": [
+                  "Spritzee"
+                ],
+                "rate": 20
+              },
+              {
+                "names": [
+                  "Flabébé"
+                ],
+                "rate": 10
+              },
+              {
+                "names": [
+                  "Minccino"
+                ],
+                "rate": 10
+              },
+              {
+                "names": [
+                  "Illumise"
+                ],
+                "rate": 10
+              },
+              {
+                "names": [
+                  "Ducklett"
+                ],
+                "rate": 10
+              },
+              {
+                "names": [
+                  "Roselia"
+                ],
+                "rate": 10
+              },
+              {
+                "names": [
+                  "Croagunk"
+                ],
+                "rate": 5
+              },
+              {
+                "names": [
+                  "Munchlax"
+                ],
+                "rate": 5
+              }
+            ]
+          },
+          {
+            "method": "Hordes",
+            "levels": null,
+            "requirement": null,
+            "encounters": [
+              {
+                "names": [
+                  "Turtwig"
+                ],
+                "rate": 60
+              },
+              {
+                "names": [
+                  "Piplup"
+                ],
+                "rate": 35
+              },
+              {
+                "names": [
+                  "Roselia"
+                ],
+                "rate": 5
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "notes": []
+  },
+  {
+    "title": "Connecting Cave: Zubat Roost",
+    "page": 7,
+    "sections": [
+      {
+        "name": null,
+        "methods": [
+          {
+            "method": "Cave",
+            "levels": "18-20",
+            "requirement": null,
+            "encounters": [
+              {
+                "names": [
+                  "Zubat"
+                ],
+                "rate": 20
+              },
+              {
+                "names": [
+                  "Meditite"
+                ],
+                "rate": 20
+              },
+              {
+                "names": [
+                  "Whismur"
+                ],
+                "rate": 10
+              },
+              {
+                "names": [
+                  "Teddiursa"
+                ],
+                "rate": 10
+              },
+              {
+                "names": [
+                  "Lickitung"
+                ],
+                "rate": 10
+              },
+              {
+                "names": [
+                  "Aron"
+                ],
+                "rate": 10
+              },
+              {
+                "names": [
+                  "Axew"
+                ],
+                "rate": 10
+              },
+              {
+                "names": [
+                  "Larvitar"
+                ],
+                "rate": 10
+              }
+            ]
+          },
+          {
+            "method": "Hordes",
+            "levels": null,
+            "requirement": null,
+            "encounters": [
+              {
+                "names": [
+                  "Charmander"
+                ],
+                "rate": 60
+              },
+              {
+                "names": [
+                  "Drilbur"
+                ],
+                "rate": 35
+              },
+              {
+                "names": [
+                  "Axew"
+                ],
+                "rate": 5
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "notes": []
+  },
+  {
+    "title": "Route 8: Muraille Coast",
+    "page": 8,
+    "sections": [
+      {
+        "name": null,
+        "methods": [
+          {
+            "method": "Grass",
+            "levels": "20-22",
+            "requirement": null,
+            "encounters": [
+              {
+                "names": [
+                  "Drifloon"
+                ],
+                "rate": 20
+              },
+              {
+                "names": [
+                  "Spoink"
+                ],
+                "rate": 20
+              },
+              {
+                "names": [
+                  "Inkay"
+                ],
+                "rate": 15
+              },
+              {
+                "names": [
+                  "Taillow"
+                ],
+                "rate": 10
+              },
+              {
+                "names": [
+                  "Absol"
+                ],
+                "rate": 10
+              },
+              {
+                "names": [
+                  "Sneasel"
+                ],
+                "rate": 10
+              },
+              {
+                "names": [
+                  "Seviper"
+                ],
+                "rate": 10
+              },
+              {
+                "names": [
+                  "Bagon"
+                ],
+                "rate": 5
+              }
+            ]
+          },
+          {
+            "method": "Yellow Flowers",
+            "levels": "19-22",
+            "requirement": null,
+            "encounters": [
+              {
+                "names": [
+                  "Mienfoo"
+                ],
+                "rate": 20
+              },
+              {
+                "names": [
+                  "Absol"
+                ],
+                "rate": 20
+              },
+              {
+                "names": [
+                  "Inkay"
+                ],
+                "rate": 15
+              },
+              {
+                "names": [
+                  "Taillow"
+                ],
+                "rate": 10
+              },
+              {
+                "names": [
+                  "Spoink"
+                ],
+                "rate": 10
+              },
+              {
+                "names": [
+                  "Gligar"
+                ],
+                "rate": 10
+              },
+              {
+                "names": [
+                  "Zangoose"
+                ],
+                "rate": 10
+              },
+              {
+                "names": [
+                  "Skarmory"
+                ],
+                "rate": 5
+              }
+            ]
+          },
+          {
+            "method": "Rock Smash",
+            "levels": "20-23",
+            "requirement": null,
+            "encounters": [
+              {
+                "names": [
+                  "Dwebble"
+                ],
+                "rate": 50
+              },
+              {
+                "names": [
+                  "Binacle"
+                ],
+                "rate": 50
+              }
+            ]
+          },
+          {
+            "method": "Old Rod",
+            "levels": "24",
+            "requirement": null,
+            "encounters": [
+              {
+                "names": [
+                  "Clauncher"
+                ],
+                "rate": 60
+              },
+              {
+                "names": [
+                  "Skrelp"
+                ],
+                "rate": 40
+              }
+            ]
+          },
+          {
+            "method": "Good Rod",
+            "levels": "35",
+            "requirement": null,
+            "encounters": [
+              {
+                "names": [
+                  "Skrelp"
+                ],
+                "rate": 60
+              },
+              {
+                "names": [
+                  "Clauncher"
+                ],
+                "rate": 40
+              }
+            ]
+          },
+          {
+            "method": "Super Rod",
+            "levels": "45",
+            "requirement": null,
+            "encounters": [
+              {
+                "names": [
+                  "Qwilfish"
+                ],
+                "rate": 60
+              },
+              {
+                "names": [
+                  "Clawitzer"
+                ],
+                "rate": 35
+              },
+              {
+                "names": [
+                  "Dragalge"
+                ],
+                "rate": 5
+              }
+            ]
+          },
+          {
+            "method": "Surf",
+            "levels": "32-34",
+            "requirement": null,
+            "encounters": [
+              {
+                "names": [
+                  "Frillish"
+                ],
+                "rate": 50
+              },
+              {
+                "names": [
+                  "Wailmer"
+                ],
+                "rate": 31
+              },
+              {
+                "names": [
+                  "Tentacool"
+                ],
+                "rate": 19
+              }
+            ]
+          },
+          {
+            "method": "Hordes",
+            "levels": null,
+            "requirement": null,
+            "encounters": [
+              {
+                "names": [
+                  "Chimchar"
+                ],
+                "rate": 60
+              },
+              {
+                "names": [
+                  "Zangoose",
+                  "Seviper"
+                ],
+                "rate": 35
+              },
+              {
+                "names": [
+                  "Rufflet",
+                  "Vullaby"
+                ],
+                "rate": 5
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "notes": []
+  },
+  {
+    "title": "Ambrette Town",
+    "page": 9,
+    "sections": [
+      {
+        "name": null,
+        "methods": [
+          {
+            "method": "Rock Smash",
+            "levels": "18-20",
+            "requirement": null,
+            "encounters": [
+              {
+                "names": [
+                  "Dwebble"
+                ],
+                "rate": 66
+              },
+              {
+                "names": [
+                  "Binacle"
+                ],
+                "rate": 34
+              }
+            ]
+          },
+          {
+            "method": "Old Rod",
+            "levels": "21-22",
+            "requirement": null,
+            "encounters": [
+              {
+                "names": [
+                  "Luvdisc"
+                ],
+                "rate": 95
+              },
+              {
+                "names": [
+                  "Relicanth"
+                ],
+                "rate": 5
+              }
+            ]
+          },
+          {
+            "method": "Good Rod",
+            "levels": "35",
+            "requirement": null,
+            "encounters": [
+              {
+                "names": [
+                  "Horsea"
+                ],
+                "rate": 60
+              },
+              {
+                "names": [
+                  "Relicanth"
+                ],
+                "rate": 40
+              }
+            ]
+          },
+          {
+            "method": "Super Rod",
+            "levels": "45",
+            "requirement": null,
+            "encounters": [
+              {
+                "names": [
+                  "Relicanth"
+                ],
+                "rate": 60
+              },
+              {
+                "names": [
+                  "Clawitzer"
+                ],
+                "rate": 35
+              },
+              {
+                "names": [
+                  "Seadra"
+                ],
+                "rate": 5
+              }
+            ]
+          },
+          {
+            "method": "Surf",
+            "levels": "32-34",
+            "requirement": null,
+            "encounters": [
+              {
+                "names": [
+                  "Tentacool"
+                ],
+                "rate": 69
+              },
+              {
+                "names": [
+                  "Wailmer"
+                ],
+                "rate": 31
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "notes": []
+  },
+  {
+    "title": "Route 9: Spikes Passage",
+    "page": 9,
+    "sections": [
+      {
+        "name": null,
+        "methods": [
+          {
+            "method": "Rough Terrain",
+            "levels": "21-23",
+            "requirement": null,
+            "encounters": [
+              {
+                "names": [
+                  "Sandile"
+                ],
+                "rate": 20
+              },
+              {
+                "names": [
+                  "Hippopotas"
+                ],
+                "rate": 20
+              },
+              {
+                "names": [
+                  "Helioptile"
+                ],
+                "rate": 15
+              },
+              {
+                "names": [
+                  "Maractus"
+                ],
+                "rate": 10
+              },
+              {
+                "names": [
+                  "Cacnea"
+                ],
+                "rate": 10
+              },
+              {
+                "names": [
+                  "Torkoal"
+                ],
+                "rate": 10
+              },
+              {
+                "names": [
+                  "Numel"
+                ],
+                "rate": 10
+              },
+              {
+                "names": [
+                  "Larvesta"
+                ],
+                "rate": 5
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "notes": []
+  },
+  {
+    "title": "Glittering Cave",
+    "page": 10,
+    "sections": [
+      {
+        "name": null,
+        "methods": [
+          {
+            "method": "Cave",
+            "levels": "22-24",
+            "requirement": null,
+            "encounters": [
+              {
+                "names": [
+                  "Machop"
+                ],
+                "rate": 15
+              },
+              {
+                "names": [
+                  "Paras"
+                ],
+                "rate": 10
+              },
+              {
+                "names": [
+                  "Rhyhorn"
+                ],
+                "rate": 10
+              },
+              {
+                "names": [
+                  "Kangaskhan"
+                ],
+                "rate": 10
+              },
+              {
+                "names": [
+                  "Cubone"
+                ],
+                "rate": 10
+              },
+              {
+                "names": [
+                  "Spinarak"
+                ],
+                "rate": 10
+              },
+              {
+                "names": [
+                  "Solrock"
+                ],
+                "rate": 10
+              },
+              {
+                "names": [
+                  "Lunatone"
+                ],
+                "rate": 10
+              },
+              {
+                "names": [
+                  "Mawile"
+                ],
+                "rate": 10
+              },
+              {
+                "names": [
+                  "Druddigon"
+                ],
+                "rate": 5
+              }
+            ]
+          },
+          {
+            "method": "Rock Smash",
+            "levels": "23-25",
+            "requirement": null,
+            "encounters": [
+              {
+                "names": [
+                  "Dwebble"
+                ],
+                "rate": 65
+              },
+              {
+                "names": [
+                  "Onix"
+                ],
+                "rate": 35
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "notes": []
+  },
+  {
+    "title": "Cyllage City",
+    "page": 10,
+    "sections": [
+      {
+        "name": null,
+        "methods": [
+          {
+            "method": "Rock Smash",
+            "levels": "24-26",
+            "requirement": null,
+            "encounters": [
+              {
+                "names": [
+                  "Krabby"
+                ],
+                "rate": 50
+              },
+              {
+                "names": [
+                  "Onix"
+                ],
+                "rate": 35
+              },
+              {
+                "names": [
+                  "Dwebble"
+                ],
+                "rate": 15
+              }
+            ]
+          },
+          {
+            "method": "Old Rod",
+            "levels": "26",
+            "requirement": null,
+            "encounters": [
+              {
+                "names": [
+                  "Staryu"
+                ],
+                "rate": 60
+              },
+              {
+                "names": [
+                  "Shellder"
+                ],
+                "rate": 40
+              }
+            ]
+          },
+          {
+            "method": "Good Rod",
+            "levels": "35",
+            "requirement": null,
+            "encounters": [
+              {
+                "names": [
+                  "Horsea"
+                ],
+                "rate": 60
+              },
+              {
+                "names": [
+                  "Finneon"
+                ],
+                "rate": 35
+              },
+              {
+                "names": [
+                  "Relicanth"
+                ],
+                "rate": 5
+              }
+            ]
+          },
+          {
+            "method": "Super Rod",
+            "levels": "45",
+            "requirement": null,
+            "encounters": [
+              {
+                "names": [
+                  "Relicanth"
+                ],
+                "rate": 60
+              },
+              {
+                "names": [
+                  "Clawitzer"
+                ],
+                "rate": 35
+              },
+              {
+                "names": [
+                  "Seadra"
+                ],
+                "rate": 5
+              }
+            ]
+          },
+          {
+            "method": "Surf",
+            "levels": "32-34",
+            "requirement": null,
+            "encounters": [
+              {
+                "names": [
+                  "Tentacool"
+                ],
+                "rate": 50
+              },
+              {
+                "names": [
+                  "Wailmer"
+                ],
+                "rate": 35
+              },
+              {
+                "names": [
+                  "Wingull"
+                ],
+                "rate": 15
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "notes": []
+  },
+  {
+    "title": "Route 10: Menhir Trail",
+    "page": 11,
+    "sections": [
+      {
+        "name": null,
+        "methods": [
+          {
+            "method": "Grass",
+            "levels": "24-26",
+            "requirement": null,
+            "encounters": [
+              {
+                "names": [
+                  "Hawlucha"
+                ],
+                "rate": 20
+              },
+              {
+                "names": [
+                  "Golett"
+                ],
+                "rate": 10
+              },
+              {
+                "names": [
+                  "Baltoy"
+                ],
+                "rate": 10
+              },
+              {
+                "names": [
+                  "Growlithe"
+                ],
+                "rate": 10
+              },
+              {
+                "names": [
+                  "Vulpix"
+                ],
+                "rate": 10
+              },
+              {
+                "names": [
+                  "Sigilyph"
+                ],
+                "rate": 10
+              },
+              {
+                "names": [
+                  "Nosepass"
+                ],
+                "rate": 10
+              },
+              {
+                "names": [
+                  "Elgyem"
+                ],
+                "rate": 10
+              },
+              {
+                "names": [
+                  "Emolga"
+                ],
+                "rate": 10
+              }
+            ]
+          },
+          {
+            "method": "Yellow Flowers",
+            "levels": "24-26",
+            "requirement": null,
+            "encounters": [
+              {
+                "names": [
+                  "Electrike"
+                ],
+                "rate": 20
+              },
+              {
+                "names": [
+                  "Houndour"
+                ],
+                "rate": 20
+              },
+              {
+                "names": [
+                  "Eevee"
+                ],
+                "rate": 20
+              },
+              {
+                "names": [
+                  "Yanma"
+                ],
+                "rate": 20
+              },
+              {
+                "names": [
+                  "Snubbull"
+                ],
+                "rate": 10
+              },
+              {
+                "names": [
+                  "Darumaka"
+                ],
+                "rate": 10
+              }
+            ]
+          },
+          {
+            "method": "Hordes",
+            "levels": null,
+            "requirement": null,
+            "encounters": [
+              {
+                "names": [
+                  "Tepig"
+                ],
+                "rate": 60
+              },
+              {
+                "names": [
+                  "Snivy"
+                ],
+                "rate": 35
+              },
+              {
+                "names": [
+                  "Tyrogue"
+                ],
+                "rate": 5
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "notes": []
+  },
+  {
+    "title": "Route 11: Miroir Way",
+    "page": 11,
+    "sections": [
+      {
+        "name": null,
+        "methods": [
+          {
+            "method": "Grass",
+            "levels": "26-28",
+            "requirement": null,
+            "encounters": [
+              {
+                "names": [
+                  "Hariyama"
+                ],
+                "rate": 10
+              },
+              {
+                "names": [
+                  "Joltik"
+                ],
+                "rate": 10
+              },
+              {
+                "names": [
+                  "Sawk"
+                ],
+                "rate": 10
+              },
+              {
+                "names": [
+                  "Throh"
+                ],
+                "rate": 10
+              },
+              {
+                "names": [
+                  "Staravia"
+                ],
+                "rate": 10
+              },
+              {
+                "names": [
+                  "Cherubi"
+                ],
+                "rate": 10
+              },
+              {
+                "names": [
+                  "Drowzee"
+                ],
+                "rate": 10
+              },
+              {
+                "names": [
+                  "Stunky"
+                ],
+                "rate": 10
+              },
+              {
+                "names": [
+                  "Nidorino"
+                ],
+                "rate": 10
+              },
+              {
+                "names": [
+                  "Nidorina"
+                ],
+                "rate": 5
+              },
+              {
+                "names": [
+                  "Dedenne"
+                ],
+                "rate": 5
+              }
+            ]
+          },
+          {
+            "method": "Hordes",
+            "levels": null,
+            "requirement": null,
+            "encounters": [
+              {
+                "names": [
+                  "Torchic"
+                ],
+                "rate": 60
+              },
+              {
+                "names": [
+                  "Nidoran (both)"
+                ],
+                "rate": 35
+              },
+              {
+                "names": [
+                  "Timburr"
+                ],
+                "rate": 5
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "notes": []
+  },
+  {
+    "title": "Reflection Cave",
+    "page": 12,
+    "sections": [
+      {
+        "name": "1F",
+        "methods": [
+          {
+            "method": "Cave",
+            "levels": "29-31",
+            "requirement": null,
+            "encounters": [
+              {
+                "names": [
+                  "Mr. Mime"
+                ],
+                "rate": 20
+              },
+              {
+                "names": [
+                  "Solosis"
+                ],
+                "rate": 20
+              },
+              {
+                "names": [
+                  "Roggenrola"
+                ],
+                "rate": 20
+              },
+              {
+                "names": [
+                  "Chingling"
+                ],
+                "rate": 15
+              },
+              {
+                "names": [
+                  "Carbink"
+                ],
+                "rate": 10
+              },
+              {
+                "names": [
+                  "Wobbuffet"
+                ],
+                "rate": 10
+              },
+              {
+                "names": [
+                  "Sableye"
+                ],
+                "rate": 10
+              }
+            ]
+          },
+          {
+            "method": "Hordes",
+            "levels": null,
+            "requirement": null,
+            "encounters": [
+              {
+                "names": [
+                  "Mime Jr."
+                ],
+                "rate": 60
+              },
+              {
+                "names": [
+                  "Clefairy"
+                ],
+                "rate": 35
+              },
+              {
+                "names": [
+                  "Roggenrola",
+                  "Carbink"
+                ],
+                "rate": 5
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "name": "B1F",
+        "methods": [
+          {
+            "method": "Cave",
+            "levels": "29-31",
+            "requirement": null,
+            "encounters": [
+              {
+                "names": [
+                  "Gastly"
+                ],
+                "rate": 20
+              },
+              {
+                "names": [
+                  "Klink"
+                ],
+                "rate": 20
+              },
+              {
+                "names": [
+                  "Misdreavus"
+                ],
+                "rate": 20
+              },
+              {
+                "names": [
+                  "Solosis"
+                ],
+                "rate": 10
+              },
+              {
+                "names": [
+                  "Roggenrola"
+                ],
+                "rate": 10
+              },
+              {
+                "names": [
+                  "Wobbuffet"
+                ],
+                "rate": 10
+              },
+              {
+                "names": [
+                  "Sableye"
+                ],
+                "rate": 4
+              },
+              {
+                "names": [
+                  "Meloetta"
+                ],
+                "rate": 1
+              }
+            ]
+          },
+          {
+            "method": "Hordes",
+            "levels": null,
+            "requirement": null,
+            "encounters": [
+              {
+                "names": [
+                  "Mime Jr."
+                ],
+                "rate": 60
+              },
+              {
+                "names": [
+                  "Clefairy"
+                ],
+                "rate": 35
+              },
+              {
+                "names": [
+                  "Roggenrola",
+                  "Carbink"
+                ],
+                "rate": 5
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "name": "B2F",
+        "methods": [
+          {
+            "method": "Cave",
+            "levels": "29-31",
+            "requirement": null,
+            "encounters": [
+              {
+                "names": [
+                  "Mr. Mime"
+                ],
+                "rate": 20
+              },
+              {
+                "names": [
+                  "Bronzor"
+                ],
+                "rate": 20
+              },
+              {
+                "names": [
+                  "Solosis"
+                ],
+                "rate": 10
+              },
+              {
+                "names": [
+                  "Roggenrola"
+                ],
+                "rate": 10
+              },
+              {
+                "names": [
+                  "Carbink"
+                ],
+                "rate": 10
+              },
+              {
+                "names": [
+                  "Chingling"
+                ],
+                "rate": 10
+              },
+              {
+                "names": [
+                  "Wobbuffet"
+                ],
+                "rate": 10
+              },
+              {
+                "names": [
+                  "Chingling"
+                ],
+                "rate": 10
+              },
+              {
+                "names": [
+                  "Sableye"
+                ],
+                "rate": 4
+              },
+              {
+                "names": [
+                  "Diancie"
+                ],
+                "rate": 1
+              }
+            ]
+          },
+          {
+            "method": "Hordes",
+            "levels": null,
+            "requirement": null,
+            "encounters": [
+              {
+                "names": [
+                  "Tynamo"
+                ],
+                "rate": 60
+              },
+              {
+                "names": [
+                  "Clefairy"
+                ],
+                "rate": 35
+              },
+              {
+                "names": [
+                  "Roggenrola",
+                  "Carbink"
+                ],
+                "rate": 5
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "name": "B2F - Alakazite Room",
+        "methods": [
+          {
+            "method": "Cave",
+            "levels": "29-31",
+            "requirement": null,
+            "encounters": [
+              {
+                "names": [
+                  "Gothita"
+                ],
+                "rate": 20
+              },
+              {
+                "names": [
+                  "Noibat"
+                ],
+                "rate": 15
+              },
+              {
+                "names": [
+                  "Mr. Mime"
+                ],
+                "rate": 10
+              },
+              {
+                "names": [
+                  "Roggenrola"
+                ],
+                "rate": 10
+              },
+              {
+                "names": [
+                  "Sableye"
+                ],
+                "rate": 20
+              },
+              {
+                "names": [
+                  "Carbink"
+                ],
+                "rate": 10
+              },
+              {
+                "names": [
+                  "Wobbuffet"
+                ],
+                "rate": 10
+              },
+              {
+                "names": [
+                  "Beldum"
+                ],
+                "rate": 5
+              }
+            ]
+          },
+          {
+            "method": "Hordes",
+            "levels": null,
+            "requirement": null,
+            "encounters": [
+              {
+                "names": [
+                  "Tynamo"
+                ],
+                "rate": 60
+              },
+              {
+                "names": [
+                  "Clefairy"
+                ],
+                "rate": 35
+              },
+              {
+                "names": [
+                  "Roggenrola",
+                  "Carbink"
+                ],
+                "rate": 5
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "notes": []
+  },
+  {
+    "title": "Shalour City",
+    "page": 13,
+    "sections": [
+      {
+        "name": null,
+        "methods": [
+          {
+            "method": "Old Rod",
+            "levels": "30",
+            "requirement": null,
+            "encounters": [
+              {
+                "names": [
+                  "Shellder"
+                ],
+                "rate": 60
+              },
+              {
+                "names": [
+                  "Staryu"
+                ],
+                "rate": 40
+              }
+            ]
+          },
+          {
+            "method": "Good Rod",
+            "levels": "35",
+            "requirement": null,
+            "encounters": [
+              {
+                "names": [
+                  "Remoraid"
+                ],
+                "rate": 60
+              },
+              {
+                "names": [
+                  "Chinchou"
+                ],
+                "rate": 40
+              }
+            ]
+          },
+          {
+            "method": "Super Rod",
+            "levels": "45",
+            "requirement": null,
+            "encounters": [
+              {
+                "names": [
+                  "Alomomola"
+                ],
+                "rate": 60
+              },
+              {
+                "names": [
+                  "Octillery"
+                ],
+                "rate": 35
+              },
+              {
+                "names": [
+                  "Lanturn"
+                ],
+                "rate": 5
+              }
+            ]
+          },
+          {
+            "method": "Surf",
+            "levels": "32-34",
+            "requirement": null,
+            "encounters": [
+              {
+                "names": [
+                  "Tentacool"
+                ],
+                "rate": 50
+              },
+              {
+                "names": [
+                  "Frillish"
+                ],
+                "rate": 30
+              },
+              {
+                "names": [
+                  "Mantyke"
+                ],
+                "rate": 20
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "notes": []
+  },
+  {
+    "title": "Route 12: Fourrage Road",
+    "page": 14,
+    "sections": [
+      {
+        "name": null,
+        "methods": [
+          {
+            "method": "Grass",
+            "levels": "30-32",
+            "requirement": null,
+            "encounters": [
+              {
+                "names": [
+                  "Slowpoke"
+                ],
+                "rate": 20
+              },
+              {
+                "names": [
+                  "Pachirisu"
+                ],
+                "rate": 20
+              },
+              {
+                "names": [
+                  "Scyther"
+                ],
+                "rate": 10
+              },
+              {
+                "names": [
+                  "Chatot"
+                ],
+                "rate": 10
+              },
+              {
+                "names": [
+                  "Ponyta"
+                ],
+                "rate": 10
+              },
+              {
+                "names": [
+                  "Miltank"
+                ],
+                "rate": 10
+              },
+              {
+                "names": [
+                  "Tauros"
+                ],
+                "rate": 10
+              },
+              {
+                "names": [
+                  "Exeggcute"
+                ],
+                "rate": 10
+              }
+            ]
+          },
+          {
+            "method": "Yellow Flowers",
+            "levels": "30-32",
+            "requirement": null,
+            "encounters": [
+              {
+                "names": [
+                  "Tauros"
+                ],
+                "rate": 20
+              },
+              {
+                "names": [
+                  "Miltank"
+                ],
+                "rate": 20
+              },
+              {
+                "names": [
+                  "Pinsir"
+                ],
+                "rate": 15
+              },
+              {
+                "names": [
+                  "Heracross"
+                ],
+                "rate": 15
+              },
+              {
+                "names": [
+                  "Chatot"
+                ],
+                "rate": 10
+              },
+              {
+                "names": [
+                  "Slowpoke"
+                ],
+                "rate": 10
+              },
+              {
+                "names": [
+                  "Exeggcute"
+                ],
+                "rate": 10
+              }
+            ]
+          },
+          {
+            "method": "Rock Smash",
+            "levels": "30-32",
+            "requirement": null,
+            "encounters": [
+              {
+                "names": [
+                  "Dwebble"
+                ],
+                "rate": 50
+              },
+              {
+                "names": [
+                  "Binacle"
+                ],
+                "rate": 50
+              }
+            ]
+          },
+          {
+            "method": "Old Rod",
+            "levels": "30",
+            "requirement": null,
+            "encounters": [
+              {
+                "names": [
+                  "Remoraid"
+                ],
+                "rate": 60
+              },
+              {
+                "names": [
+                  "Clamperl"
+                ],
+                "rate": 40
+              }
+            ]
+          },
+          {
+            "method": "Good Rod",
+            "levels": "35",
+            "requirement": null,
+            "encounters": [
+              {
+                "names": [
+                  "Remoraid"
+                ],
+                "rate": 60
+              },
+              {
+                "names": [
+                  "Clamperl"
+                ],
+                "rate": 40
+              }
+            ]
+          },
+          {
+            "method": "Super Rod",
+            "levels": "45",
+            "requirement": null,
+            "encounters": [
+              {
+                "names": [
+                  "Corsola"
+                ],
+                "rate": 60
+              },
+              {
+                "names": [
+                  "Octillery"
+                ],
+                "rate": 35
+              },
+              {
+                "names": [
+                  "Huntail"
+                ],
+                "rate": 5
+              }
+            ]
+          },
+          {
+            "method": "Surf",
+            "levels": "30-32",
+            "requirement": null,
+            "encounters": [
+              {
+                "names": [
+                  "Tentacool"
+                ],
+                "rate": 50
+              },
+              {
+                "names": [
+                  "Frillish"
+                ],
+                "rate": 30
+              },
+              {
+                "names": [
+                  "Mantyke"
+                ],
+                "rate": 15
+              },
+              {
+                "names": [
+                  "Tentacool"
+                ],
+                "rate": 10
+              },
+              {
+                "names": [
+                  "Lapras"
+                ],
+                "rate": 5
+              }
+            ]
+          },
+          {
+            "method": "Hordes",
+            "levels": null,
+            "requirement": null,
+            "encounters": [
+              {
+                "names": [
+                  "Mareep"
+                ],
+                "rate": 60
+              },
+              {
+                "names": [
+                  "Chikorita"
+                ],
+                "rate": 35
+              },
+              {
+                "names": [
+                  "Tauros",
+                  "Miltank"
+                ],
+                "rate": 5
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "notes": []
+  },
+  {
+    "title": "Azure Bay",
+    "page": 15,
+    "sections": [
+      {
+        "name": null,
+        "methods": [
+          {
+            "method": "Grass",
+            "levels": "31-33",
+            "requirement": null,
+            "encounters": [
+              {
+                "names": [
+                  "Chatot"
+                ],
+                "rate": 20
+              },
+              {
+                "names": [
+                  "Slowpoke"
+                ],
+                "rate": 10
+              },
+              {
+                "names": [
+                  "Inkay"
+                ],
+                "rate": 15
+              },
+              {
+                "names": [
+                  "Exeggcute"
+                ],
+                "rate": 15
+              },
+              {
+                "names": [
+                  "Gastrodon"
+                ],
+                "rate": 10
+              },
+              {
+                "names": [
+                  "Gastrodon"
+                ],
+                "rate": 10
+              },
+              {
+                "names": [
+                  "Spheal"
+                ],
+                "rate": 10
+              },
+              {
+                "names": [
+                  "Seel"
+                ],
+                "rate": 10
+              }
+            ]
+          },
+          {
+            "method": "Rock Smash",
+            "levels": null,
+            "requirement": null,
+            "encounters": [
+              {
+                "names": [
+                  "Dwebble"
+                ],
+                "rate": 50
+              },
+              {
+                "names": [
+                  "Binacle"
+                ],
+                "rate": 30
+              },
+              {
+                "names": [
+                  "Krabby"
+                ],
+                "rate": 20
+              }
+            ]
+          },
+          {
+            "method": "Old Rod",
+            "levels": "30",
+            "requirement": null,
+            "encounters": [
+              {
+                "names": [
+                  "Chinchou"
+                ],
+                "rate": 60
+              },
+              {
+                "names": [
+                  "Finneon"
+                ],
+                "rate": 40
+              }
+            ]
+          },
+          {
+            "method": "Good Rod",
+            "levels": "35",
+            "requirement": null,
+            "encounters": [
+              {
+                "names": [
+                  "Lumineon"
+                ],
+                "rate": 60
+              },
+              {
+                "names": [
+                  "Lanturn"
+                ],
+                "rate": 35
+              },
+              {
+                "names": [
+                  "Alomomola"
+                ],
+                "rate": 5
+              }
+            ]
+          },
+          {
+            "method": "Super Rod",
+            "levels": "45",
+            "requirement": null,
+            "encounters": [
+              {
+                "names": [
+                  "Alomomola"
+                ],
+                "rate": 60
+              },
+              {
+                "names": [
+                  "Octillery"
+                ],
+                "rate": 35
+              },
+              {
+                "names": [
+                  "Lanturn"
+                ],
+                "rate": 5
+              }
+            ]
+          },
+          {
+            "method": "Surf",
+            "levels": "30-33",
+            "requirement": null,
+            "encounters": [
+              {
+                "names": [
+                  "Pelipper"
+                ],
+                "rate": 50
+              },
+              {
+                "names": [
+                  "Frillish"
+                ],
+                "rate": 30
+              },
+              {
+                "names": [
+                  "Mantyke"
+                ],
+                "rate": 15
+              },
+              {
+                "names": [
+                  "Lapras"
+                ],
+                "rate": 4
+              },
+              {
+                "names": [
+                  "Manaphy"
+                ],
+                "rate": 1
+              }
+            ]
+          },
+          {
+            "method": "Hordes",
+            "levels": null,
+            "requirement": null,
+            "encounters": [
+              {
+                "names": [
+                  "Oshawott"
+                ],
+                "rate": 60
+              },
+              {
+                "names": [
+                  "Slowpoke"
+                ],
+                "rate": 35
+              },
+              {
+                "names": [
+                  "Exeggcute"
+                ],
+                "rate": 5
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "notes": []
+  },
+  {
+    "title": "Route 13: Lumiose Badlands",
+    "page": 16,
+    "sections": [
+      {
+        "name": null,
+        "methods": [
+          {
+            "method": "Rough Terrain",
+            "levels": "34-36",
+            "requirement": null,
+            "encounters": [
+              {
+                "names": [
+                  "Dugtrio"
+                ],
+                "rate": 20
+              },
+              {
+                "names": [
+                  "Sandslash"
+                ],
+                "rate": 20
+              },
+              {
+                "names": [
+                  "Trapinch"
+                ],
+                "rate": 20
+              },
+              {
+                "names": [
+                  "Gible"
+                ],
+                "rate": 20
+              },
+              {
+                "names": [
+                  "Drilbur"
+                ],
+                "rate": 10
+              },
+              {
+                "names": [
+                  "Durant"
+                ],
+                "rate": 10
+              }
+            ]
+          },
+          {
+            "method": "Rock Smash",
+            "levels": null,
+            "requirement": null,
+            "encounters": [
+              {
+                "names": [
+                  "Graveler"
+                ],
+                "rate": 66
+              },
+              {
+                "names": [
+                  "Slugma"
+                ],
+                "rate": 34
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "notes": []
+  },
+  {
+    "title": "Route 14: Laverre Nature Trail",
+    "page": 17,
+    "sections": [
+      {
+        "name": null,
+        "methods": [
+          {
+            "method": "Grass",
+            "levels": "42-44",
+            "requirement": null,
+            "encounters": [
+              {
+                "names": [
+                  "Skorupi"
+                ],
+                "rate": 10
+              },
+              {
+                "names": [
+                  "Arbok"
+                ],
+                "rate": 10
+              },
+              {
+                "names": [
+                  "Weepinbell"
+                ],
+                "rate": 10
+              },
+              {
+                "names": [
+                  "Pineco"
+                ],
+                "rate": 10
+              },
+              {
+                "names": [
+                  "Quagsire"
+                ],
+                "rate": 10
+              },
+              {
+                "names": [
+                  "Weezing"
+                ],
+                "rate": 10
+              },
+              {
+                "names": [
+                  "Karrablast"
+                ],
+                "rate": 10
+              },
+              {
+                "names": [
+                  "Shelmet"
+                ],
+                "rate": 10
+              },
+              {
+                "names": [
+                  "Carnivine"
+                ],
+                "rate": 10
+              },
+              {
+                "names": [
+                  "Haunter"
+                ],
+                "rate": 5
+              },
+              {
+                "names": [
+                  "Misdreavus"
+                ],
+                "rate": 5
+              }
+            ]
+          },
+          {
+            "method": "Shallow Water",
+            "levels": "42-44",
+            "requirement": null,
+            "encounters": [
+              {
+                "names": [
+                  "Quagsire"
+                ],
+                "rate": 20
+              },
+              {
+                "names": [
+                  "Goomy"
+                ],
+                "rate": 20
+              },
+              {
+                "names": [
+                  "Stunfisk"
+                ],
+                "rate": 20
+              },
+              {
+                "names": [
+                  "Muk"
+                ],
+                "rate": 10
+              },
+              {
+                "names": [
+                  "Karrablast"
+                ],
+                "rate": 10
+              },
+              {
+                "names": [
+                  "Shelmet"
+                ],
+                "rate": 10
+              },
+              {
+                "names": [
+                  "Haunter"
+                ],
+                "rate": 10
+              }
+            ]
+          },
+          {
+            "method": "Old Rod",
+            "levels": "35",
+            "requirement": null,
+            "encounters": [
+              {
+                "names": [
+                  "Poliwag"
+                ],
+                "rate": 60
+              },
+              {
+                "names": [
+                  "Barboach"
+                ],
+                "rate": 40
+              }
+            ]
+          },
+          {
+            "method": "Good Rod",
+            "levels": "42",
+            "requirement": null,
+            "encounters": [
+              {
+                "names": [
+                  "Barboach"
+                ],
+                "rate": 60
+              },
+              {
+                "names": [
+                  "Poliwhirl"
+                ],
+                "rate": 35
+              },
+              {
+                "names": [
+                  "Whiscash"
+                ],
+                "rate": 5
+              }
+            ]
+          },
+          {
+            "method": "Super Rod",
+            "levels": "45",
+            "requirement": null,
+            "encounters": [
+              {
+                "names": [
+                  "Poliwhirl"
+                ],
+                "rate": 60
+              },
+              {
+                "names": [
+                  "Whiscash"
+                ],
+                "rate": 35
+              },
+              {
+                "names": [
+                  "Poliwrath"
+                ],
+                "rate": 5
+              }
+            ]
+          },
+          {
+            "method": "Surf",
+            "levels": "43-45",
+            "requirement": null,
+            "encounters": [
+              {
+                "names": [
+                  "Quagsire"
+                ],
+                "rate": 50
+              },
+              {
+                "names": [
+                  "Stunfisk"
+                ],
+                "rate": 35
+              },
+              {
+                "names": [
+                  "Goomy"
+                ],
+                "rate": 15
+              }
+            ]
+          },
+          {
+            "method": "Hordes",
+            "levels": null,
+            "requirement": null,
+            "encounters": [
+              {
+                "names": [
+                  "Totodile"
+                ],
+                "rate": 60
+              },
+              {
+                "names": [
+                  "Mudkip"
+                ],
+                "rate": 35
+              },
+              {
+                "names": [
+                  "Goomy"
+                ],
+                "rate": 5
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "notes": []
+  },
+  {
+    "title": "Laverre City",
+    "page": 18,
+    "sections": [
+      {
+        "name": null,
+        "methods": [
+          {
+            "method": "Old Rod",
+            "levels": "30",
+            "requirement": null,
+            "encounters": [
+              {
+                "names": [
+                  "Poliwag"
+                ],
+                "rate": 100
+              }
+            ]
+          },
+          {
+            "method": "Good Rod",
+            "levels": "35",
+            "requirement": null,
+            "encounters": [
+              {
+                "names": [
+                  "Basculin"
+                ],
+                "rate": 65
+              },
+              {
+                "names": [
+                  "Poliwhirl"
+                ],
+                "rate": 35
+              }
+            ]
+          },
+          {
+            "method": "Super Rod",
+            "levels": "50",
+            "requirement": null,
+            "encounters": [
+              {
+                "names": [
+                  "Poliwhirl"
+                ],
+                "rate": 60
+              },
+              {
+                "names": [
+                  "Basculin"
+                ],
+                "rate": 35
+              },
+              {
+                "names": [
+                  "Poliwrath"
+                ],
+                "rate": 5
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "notes": []
+  },
+  {
+    "title": "Route 15: Brun Way",
+    "page": 19,
+    "sections": [
+      {
+        "name": null,
+        "methods": [
+          {
+            "method": "Grass",
+            "levels": "45-47",
+            "requirement": null,
+            "encounters": [
+              {
+                "names": [
+                  "Mightyena"
+                ],
+                "rate": 10
+              },
+              {
+                "names": [
+                  "Liepard"
+                ],
+                "rate": 10
+              },
+              {
+                "names": [
+                  "Castform"
+                ],
+                "rate": 10
+              },
+              {
+                "names": [
+                  "Stantler"
+                ],
+                "rate": 10
+              },
+              {
+                "names": [
+                  "Deerling"
+                ],
+                "rate": 10
+              },
+              {
+                "names": [
+                  "Pawniard"
+                ],
+                "rate": 10
+              },
+              {
+                "names": [
+                  "Watchog"
+                ],
+                "rate": 10
+              },
+              {
+                "names": [
+                  "Foongus"
+                ],
+                "rate": 10
+              },
+              {
+                "names": [
+                  "Girafarig"
+                ],
+                "rate": 10
+              },
+              {
+                "names": [
+                  "Klefki"
+                ],
+                "rate": 10
+              }
+            ]
+          },
+          {
+            "method": "Red Flowers",
+            "levels": "45-47",
+            "requirement": null,
+            "encounters": [
+              {
+                "names": [
+                  "Pawniard"
+                ],
+                "rate": 20
+              },
+              {
+                "names": [
+                  "Watchog"
+                ],
+                "rate": 10
+              },
+              {
+                "names": [
+                  "Liepard"
+                ],
+                "rate": 10
+              },
+              {
+                "names": [
+                  "Deino"
+                ],
+                "rate": 10
+              },
+              {
+                "names": [
+                  "Skorupi"
+                ],
+                "rate": 10
+              },
+              {
+                "names": [
+                  "Mightyena"
+                ],
+                "rate": 10
+              },
+              {
+                "names": [
+                  "Duskull"
+                ],
+                "rate": 10
+              },
+              {
+                "names": [
+                  "Shuppet"
+                ],
+                "rate": 10
+              },
+              {
+                "names": [
+                  "Klefki"
+                ],
+                "rate": 10
+              }
+            ]
+          },
+          {
+            "method": "Old Rod",
+            "levels": "35",
+            "requirement": null,
+            "encounters": [
+              {
+                "names": [
+                  "Poliwag"
+                ],
+                "rate": 100
+              }
+            ]
+          },
+          {
+            "method": "Good Rod",
+            "levels": "40",
+            "requirement": null,
+            "encounters": [
+              {
+                "names": [
+                  "Basculin"
+                ],
+                "rate": 60
+              },
+              {
+                "names": [
+                  "Poliwhirl"
+                ],
+                "rate": 35
+              },
+              {
+                "names": [
+                  "Basculin"
+                ],
+                "rate": 5
+              }
+            ]
+          },
+          {
+            "method": "Super Rod",
+            "levels": "45",
+            "requirement": null,
+            "encounters": [
+              {
+                "names": [
+                  "Poliwhirl"
+                ],
+                "rate": 60
+              },
+              {
+                "names": [
+                  "Basculin"
+                ],
+                "rate": 10
+              },
+              {
+                "names": [
+                  "Politoed"
+                ],
+                "rate": 5
+              }
+            ]
+          },
+          {
+            "method": "Surf",
+            "levels": "44-46",
+            "requirement": null,
+            "encounters": [
+              {
+                "names": [
+                  "Lombre"
+                ],
+                "rate": 66
+              },
+              {
+                "names": [
+                  "Floatzel"
+                ],
+                "rate": 34
+              }
+            ]
+          },
+          {
+            "method": "Hordes",
+            "levels": null,
+            "requirement": null,
+            "encounters": [
+              {
+                "names": [
+                  "Murkrow"
+                ],
+                "rate": 60
+              },
+              {
+                "names": [
+                  "Treecko"
+                ],
+                "rate": 35
+              },
+              {
+                "names": [
+                  "Porygon"
+                ],
+                "rate": 5
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "notes": []
+  },
+  {
+    "title": "Lost Hotel",
+    "page": 20,
+    "sections": [
+      {
+        "name": null,
+        "methods": [
+          {
+            "method": "Building",
+            "levels": "46-48",
+            "requirement": null,
+            "encounters": [
+              {
+                "names": [
+                  "Magneton"
+                ],
+                "rate": 20
+              },
+              {
+                "names": [
+                  "Yamask"
+                ],
+                "rate": 20
+              },
+              {
+                "names": [
+                  "Litwick"
+                ],
+                "rate": 20
+              },
+              {
+                "names": [
+                  "Electrode"
+                ],
+                "rate": 20
+              },
+              {
+                "names": [
+                  "Spiritomb"
+                ],
+                "rate": 10
+              },
+              {
+                "names": [
+                  "Klefki"
+                ],
+                "rate": 9
+              },
+              {
+                "names": [
+                  "Hoopa"
+                ],
+                "rate": 1
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "notes": []
+  },
+  {
+    "title": "Route 16: Mélancolie Path",
+    "page": 21,
+    "sections": [
+      {
+        "name": null,
+        "methods": [
+          {
+            "method": "Yellow Flowers",
+            "levels": "46-48",
+            "requirement": null,
+            "encounters": [
+              {
+                "names": [
+                  "Skorupi"
+                ],
+                "rate": 20
+              },
+              {
+                "names": [
+                  "Phantump"
+                ],
+                "rate": 20
+              },
+              {
+                "names": [
+                  "Weepinbell"
+                ],
+                "rate": 10
+              },
+              {
+                "names": [
+                  "Bouffalant"
+                ],
+                "rate": 20
+              },
+              {
+                "names": [
+                  "Floatzel"
+                ],
+                "rate": 10
+              },
+              {
+                "names": [
+                  "Sunflora"
+                ],
+                "rate": 10
+              },
+              {
+                "names": [
+                  "Klefki"
+                ],
+                "rate": 10
+              }
+            ]
+          },
+          {
+            "method": "Tall Grass",
+            "levels": "46-48",
+            "requirement": null,
+            "encounters": [
+              {
+                "names": [
+                  "Pumpkaboo"
+                ],
+                "rate": 20
+              },
+              {
+                "names": [
+                  "Misdreavus"
+                ],
+                "rate": 20
+              },
+              {
+                "names": [
+                  "Foongus"
+                ],
+                "rate": 20
+              },
+              {
+                "names": [
+                  "Pumpkaboo"
+                ],
+                "rate": 10
+              },
+              {
+                "names": [
+                  "Pumpkaboo"
+                ],
+                "rate": 10
+              },
+              {
+                "names": [
+                  "Tropius"
+                ],
+                "rate": 10
+              },
+              {
+                "names": [
+                  "Klefki"
+                ],
+                "rate": 9
+              },
+              {
+                "names": [
+                  "Pumpkaboo"
+                ],
+                "rate": 1
+              }
+            ]
+          },
+          {
+            "method": "Old Rod",
+            "levels": "35",
+            "requirement": null,
+            "encounters": [
+              {
+                "names": [
+                  "Poliwag"
+                ],
+                "rate": 10
+              },
+              {
+                "names": [
+                  "Poliwag"
+                ],
+                "rate": 10
+              },
+              {
+                "names": [
+                  "Poliwag"
+                ],
+                "rate": 10
+              }
+            ]
+          },
+          {
+            "method": "Good Rod",
+            "levels": "40",
+            "requirement": null,
+            "encounters": [
+              {
+                "names": [
+                  "Basculin"
+                ],
+                "rate": 10
+              },
+              {
+                "names": [
+                  "Poliwhirl"
+                ],
+                "rate": 10
+              },
+              {
+                "names": [
+                  "Basculin"
+                ],
+                "rate": 10
+              }
+            ]
+          },
+          {
+            "method": "Super Rod",
+            "levels": "45",
+            "requirement": null,
+            "encounters": [
+              {
+                "names": [
+                  "Poliwhirl"
+                ],
+                "rate": 10
+              },
+              {
+                "names": [
+                  "Basculin"
+                ],
+                "rate": 10
+              },
+              {
+                "names": [
+                  "Poliwhirl"
+                ],
+                "rate": 10
+              }
+            ]
+          },
+          {
+            "method": "Surf",
+            "levels": "45-47",
+            "requirement": null,
+            "encounters": [
+              {
+                "names": [
+                  "Lombre"
+                ],
+                "rate": 50
+              },
+              {
+                "names": [
+                  "Floatzel"
+                ],
+                "rate": 30
+              },
+              {
+                "names": [
+                  "Palpitoad"
+                ],
+                "rate": 19
+              },
+              {
+                "names": [
+                  "Seismitoad"
+                ],
+                "rate": 1
+              }
+            ]
+          },
+          {
+            "method": "Hordes",
+            "levels": null,
+            "requirement": null,
+            "encounters": [
+              {
+                "names": [
+                  "Squirtle"
+                ],
+                "rate": 60
+              },
+              {
+                "names": [
+                  "Bulbasaur"
+                ],
+                "rate": 35
+              },
+              {
+                "names": [
+                  "Tropius"
+                ],
+                "rate": 5
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "notes": []
+  },
+  {
+    "title": "Frost Cavern",
+    "page": 22,
+    "sections": [
+      {
+        "name": "Outside",
+        "methods": [
+          {
+            "method": "Old Rod",
+            "levels": "40",
+            "requirement": null,
+            "encounters": [
+              {
+                "names": [
+                  "Poliwag"
+                ],
+                "rate": 100
+              }
+            ]
+          },
+          {
+            "method": "Good Rod",
+            "levels": "45",
+            "requirement": null,
+            "encounters": [
+              {
+                "names": [
+                  "Basculin"
+                ],
+                "rate": 60
+              },
+              {
+                "names": [
+                  "Poliwhirl"
+                ],
+                "rate": 35
+              },
+              {
+                "names": [
+                  "Basculin"
+                ],
+                "rate": 5
+              }
+            ]
+          },
+          {
+            "method": "Super Rod",
+            "levels": "50",
+            "requirement": null,
+            "encounters": [
+              {
+                "names": [
+                  "Poliwhirl"
+                ],
+                "rate": 60
+              },
+              {
+                "names": [
+                  "Basculin"
+                ],
+                "rate": 35
+              },
+              {
+                "names": [
+                  "Poliwhirl"
+                ],
+                "rate": 5
+              }
+            ]
+          },
+          {
+            "method": "Surf",
+            "levels": "48-50",
+            "requirement": null,
+            "encounters": [
+              {
+                "names": [
+                  "Dewgong"
+                ],
+                "rate": 50
+              },
+              {
+                "names": [
+                  "Floatzel"
+                ],
+                "rate": 34
+              },
+              {
+                "names": [
+                  "Poliwrath"
+                ],
+                "rate": 1
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "name": "1F",
+        "methods": [
+          {
+            "method": "Cave",
+            "levels": "50-52",
+            "requirement": null,
+            "encounters": [
+              {
+                "names": [
+                  "Piloswine"
+                ],
+                "rate": 20
+              },
+              {
+                "names": [
+                  "Bergmite"
+                ],
+                "rate": 20
+              },
+              {
+                "names": [
+                  "Beartic"
+                ],
+                "rate": 20
+              },
+              {
+                "names": [
+                  "Jynx"
+                ],
+                "rate": 20
+              },
+              {
+                "names": [
+                  "Haunter"
+                ],
+                "rate": 15
+              },
+              {
+                "names": [
+                  "Cryogonal"
+                ],
+                "rate": 5
+              }
+            ]
+          },
+          {
+            "method": "Hordes",
+            "levels": null,
+            "requirement": null,
+            "encounters": [
+              {
+                "names": [
+                  "Vanillite"
+                ],
+                "rate": 60
+              },
+              {
+                "names": [
+                  "Cubchoo"
+                ],
+                "rate": 35
+              },
+              {
+                "names": [
+                  "Smoochum"
+                ],
+                "rate": 5
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "name": "2F",
+        "methods": [
+          {
+            "method": "Cave",
+            "levels": "50-52",
+            "requirement": null,
+            "encounters": [
+              {
+                "names": [
+                  "Piloswine"
+                ],
+                "rate": 20
+              },
+              {
+                "names": [
+                  "Bergmite"
+                ],
+                "rate": 20
+              },
+              {
+                "names": [
+                  "Sealeo"
+                ],
+                "rate": 20
+              },
+              {
+                "names": [
+                  "Beartic"
+                ],
+                "rate": 10
+              },
+              {
+                "names": [
+                  "Jynx"
+                ],
+                "rate": 10
+              },
+              {
+                "names": [
+                  "Haunter"
+                ],
+                "rate": 15
+              },
+              {
+                "names": [
+                  "Cryogonal"
+                ],
+                "rate": 5
+              }
+            ]
+          },
+          {
+            "method": "Old Rod",
+            "levels": "40",
+            "requirement": null,
+            "encounters": [
+              {
+                "names": [
+                  "Seel"
+                ],
+                "rate": 60
+              },
+              {
+                "names": [
+                  "Poliwag"
+                ],
+                "rate": 40
+              }
+            ]
+          },
+          {
+            "method": "Good Rod",
+            "levels": "45",
+            "requirement": null,
+            "encounters": [
+              {
+                "names": [
+                  "Basculin"
+                ],
+                "rate": 65
+              },
+              {
+                "names": [
+                  "Seel"
+                ],
+                "rate": 35
+              }
+            ]
+          },
+          {
+            "method": "Super Rod",
+            "levels": "50",
+            "requirement": null,
+            "encounters": [
+              {
+                "names": [
+                  "Dewgong"
+                ],
+                "rate": 60
+              },
+              {
+                "names": [
+                  "Basculin"
+                ],
+                "rate": 35
+              },
+              {
+                "names": [
+                  "Poliwhirl"
+                ],
+                "rate": 5
+              }
+            ]
+          },
+          {
+            "method": "Surf",
+            "levels": "50-52",
+            "requirement": null,
+            "encounters": [
+              {
+                "names": [
+                  "Seel"
+                ],
+                "rate": 50
+              },
+              {
+                "names": [
+                  "Sealeo"
+                ],
+                "rate": 30
+              },
+              {
+                "names": [
+                  "Poliwhirl"
+                ],
+                "rate": 16
+              },
+              {
+                "names": [
+                  "Floatzel"
+                ],
+                "rate": 4
+              }
+            ]
+          },
+          {
+            "method": "Hordes",
+            "levels": null,
+            "requirement": null,
+            "encounters": [
+              {
+                "names": [
+                  "Vanillite"
+                ],
+                "rate": 60
+              },
+              {
+                "names": [
+                  "Cubchoo"
+                ],
+                "rate": 35
+              },
+              {
+                "names": [
+                  "Smoochum"
+                ],
+                "rate": 5
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "name": "3F & Ice Rock Room",
+        "methods": [
+          {
+            "method": "Cave",
+            "levels": "50-52",
+            "requirement": null,
+            "encounters": [
+              {
+                "names": [
+                  "Piloswine"
+                ],
+                "rate": 20
+              },
+              {
+                "names": [
+                  "Bergmite"
+                ],
+                "rate": 20
+              },
+              {
+                "names": [
+                  "Beartic"
+                ],
+                "rate": 20
+              },
+              {
+                "names": [
+                  "Jynx"
+                ],
+                "rate": 20
+              },
+              {
+                "names": [
+                  "Haunter"
+                ],
+                "rate": 15
+              },
+              {
+                "names": [
+                  "Cryogonal"
+                ],
+                "rate": 4
+              },
+              {
+                "names": [
+                  "Kyurem"
+                ],
+                "rate": 1
+              }
+            ]
+          },
+          {
+            "method": "Hordes",
+            "levels": null,
+            "requirement": null,
+            "encounters": [
+              {
+                "names": [
+                  "Snorunt"
+                ],
+                "rate": 60
+              },
+              {
+                "names": [
+                  "Cubchoo"
+                ],
+                "rate": 35
+              },
+              {
+                "names": [
+                  "Smoochum"
+                ],
+                "rate": 5
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "notes": []
+  },
+  {
+    "title": "Route 17: Mamoswine Road",
+    "page": 23,
+    "sections": [
+      {
+        "name": null,
+        "methods": [
+          {
+            "method": "Snow",
+            "levels": "54-56",
+            "requirement": null,
+            "encounters": [
+              {
+                "names": [
+                  "Snover"
+                ],
+                "rate": 30
+              },
+              {
+                "names": [
+                  "Delibird"
+                ],
+                "rate": 30
+              },
+              {
+                "names": [
+                  "Sneasel"
+                ],
+                "rate": 30
+              },
+              {
+                "names": [
+                  "Abomasnow"
+                ],
+                "rate": 10
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "notes": []
+  },
+  {
+    "title": "Route 18: Vallée Étroite Way",
+    "page": 23,
+    "sections": [
+      {
+        "name": null,
+        "methods": [
+          {
+            "method": "Grass",
+            "levels": "60-62",
+            "requirement": null,
+            "encounters": [
+              {
+                "names": [
+                  "Gurdurr"
+                ],
+                "rate": 20
+              },
+              {
+                "names": [
+                  "Torkoal"
+                ],
+                "rate": 20
+              },
+              {
+                "names": [
+                  "Larvesta"
+                ],
+                "rate": 10
+              },
+              {
+                "names": [
+                  "Sandslash"
+                ],
+                "rate": 10
+              },
+              {
+                "names": [
+                  "Lairon"
+                ],
+                "rate": 10
+              },
+              {
+                "names": [
+                  "Durant"
+                ],
+                "rate": 10
+              },
+              {
+                "names": [
+                  "Pupitar"
+                ],
+                "rate": 10
+              },
+              {
+                "names": [
+                  "Graveler"
+                ],
+                "rate": 5
+              },
+              {
+                "names": [
+                  "Heatmor"
+                ],
+                "rate": 5
+              }
+            ]
+          },
+          {
+            "method": "Red Flowers",
+            "levels": "60-62",
+            "requirement": null,
+            "encounters": [
+              {
+                "names": [
+                  "Lairon"
+                ],
+                "rate": 20
+              },
+              {
+                "names": [
+                  "Sandslash"
+                ],
+                "rate": 20
+              },
+              {
+                "names": [
+                  "Pupitar"
+                ],
+                "rate": 10
+              },
+              {
+                "names": [
+                  "Torkoal"
+                ],
+                "rate": 10
+              },
+              {
+                "names": [
+                  "Gurdurr"
+                ],
+                "rate": 10
+              },
+              {
+                "names": [
+                  "Durant"
+                ],
+                "rate": 10
+              },
+              {
+                "names": [
+                  "Graveler"
+                ],
+                "rate": 10
+              },
+              {
+                "names": [
+                  "Heatmor"
+                ],
+                "rate": 5
+              }
+            ]
+          },
+          {
+            "method": "Rock Smash",
+            "levels": "60-62",
+            "requirement": null,
+            "encounters": [
+              {
+                "names": [
+                  "Graveler"
+                ],
+                "rate": 80
+              },
+              {
+                "names": [
+                  "Shuckle"
+                ],
+                "rate": 20
+              }
+            ]
+          },
+          {
+            "method": "Hordes",
+            "levels": null,
+            "requirement": null,
+            "encounters": [
+              {
+                "names": [
+                  "Fennekin"
+                ],
+                "rate": 60
+              },
+              {
+                "names": [
+                  "Durant"
+                ],
+                "rate": 35
+              },
+              {
+                "names": [
+                  "Durant",
+                  "Heatmor"
+                ],
+                "rate": 5
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "notes": []
+  },
+  {
+    "title": "Terminus Cave",
+    "page": 24,
+    "sections": [
+      {
+        "name": "All Areas",
+        "methods": [
+          {
+            "method": "Cave",
+            "levels": "61-63",
+            "requirement": null,
+            "encounters": [
+              {
+                "names": [
+                  "Lairon"
+                ],
+                "rate": 20
+              },
+              {
+                "names": [
+                  "Sandslash"
+                ],
+                "rate": 20
+              },
+              {
+                "names": [
+                  "Pupitar"
+                ],
+                "rate": 20
+              },
+              {
+                "names": [
+                  "Durant"
+                ],
+                "rate": 20
+              },
+              {
+                "names": [
+                  "Graveler"
+                ],
+                "rate": 19
+              }
+            ]
+          },
+          {
+            "method": "Rock Smash",
+            "levels": null,
+            "requirement": null,
+            "encounters": [
+              {
+                "names": [
+                  "Graveler"
+                ],
+                "rate": 80
+              },
+              {
+                "names": [
+                  "Shuckle"
+                ],
+                "rate": 20
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "name": "1F",
+        "methods": [
+          {
+            "method": "Cave",
+            "levels": "61-63",
+            "requirement": null,
+            "encounters": [
+              {
+                "names": [
+                  "Genesect"
+                ],
+                "rate": 1
+              }
+            ]
+          },
+          {
+            "method": "Hordes",
+            "levels": null,
+            "requirement": null,
+            "encounters": [
+              {
+                "names": [
+                  "Durant"
+                ],
+                "rate": 60
+              },
+              {
+                "names": [
+                  "Aron"
+                ],
+                "rate": 35
+              },
+              {
+                "names": [
+                  "Unown"
+                ],
+                "rate": 5
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "name": "B1F (Both Rooms)",
+        "methods": [
+          {
+            "method": "Cave",
+            "levels": "61-63",
+            "requirement": null,
+            "encounters": [
+              {
+                "names": [
+                  "Volcanion"
+                ],
+                "rate": 1
+              }
+            ]
+          },
+          {
+            "method": "Hordes",
+            "levels": null,
+            "requirement": null,
+            "encounters": [
+              {
+                "names": [
+                  "Durant"
+                ],
+                "rate": 60
+              },
+              {
+                "names": [
+                  "Larvitar"
+                ],
+                "rate": 35
+              },
+              {
+                "names": [
+                  "Unown"
+                ],
+                "rate": 5
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "name": "B2F",
+        "methods": [
+          {
+            "method": "Cave",
+            "levels": "61-63",
+            "requirement": null,
+            "encounters": [
+              {
+                "names": [
+                  "Heatran"
+                ],
+                "rate": 1
+              }
+            ]
+          },
+          {
+            "method": "Hordes",
+            "levels": null,
+            "requirement": null,
+            "encounters": [
+              {
+                "names": [
+                  "Durant"
+                ],
+                "rate": 60
+              },
+              {
+                "names": [
+                  "Sandshrew"
+                ],
+                "rate": 35
+              },
+              {
+                "names": [
+                  "Unown"
+                ],
+                "rate": 5
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "name": "Small Room, B1F (accessible from Route 18)",
+        "methods": [
+          {
+            "method": "Cave",
+            "levels": "61-63",
+            "requirement": null,
+            "encounters": [
+              {
+                "names": [
+                  "Regigigas"
+                ],
+                "rate": 1
+              }
+            ]
+          },
+          {
+            "method": "Hordes",
+            "levels": null,
+            "requirement": null,
+            "encounters": [
+              {
+                "names": [
+                  "Durant"
+                ],
+                "rate": 60
+              },
+              {
+                "names": [
+                  "Excadrill"
+                ],
+                "rate": 35
+              },
+              {
+                "names": [
+                  "Unown"
+                ],
+                "rate": 5
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "name": "Small Room, 1F (accessible from Route 18)",
+        "methods": [
+          {
+            "method": "Cave",
+            "levels": "61-63",
+            "requirement": null,
+            "encounters": [
+              {
+                "names": [
+                  "Lairon"
+                ],
+                "rate": 20
+              },
+              {
+                "names": [
+                  "Sandslash"
+                ],
+                "rate": 20
+              },
+              {
+                "names": [
+                  "Pupitar"
+                ],
+                "rate": 20
+              },
+              {
+                "names": [
+                  "Durant"
+                ],
+                "rate": 20
+              },
+              {
+                "names": [
+                  "Graveler"
+                ],
+                "rate": 10
+              },
+              {
+                "names": [
+                  "Unown"
+                ],
+                "rate": 10
+              }
+            ]
+          },
+          {
+            "method": "Hordes",
+            "levels": null,
+            "requirement": null,
+            "encounters": [
+              {
+                "names": [
+                  "Durant"
+                ],
+                "rate": 60
+              },
+              {
+                "names": [
+                  "Geodude"
+                ],
+                "rate": 35
+              },
+              {
+                "names": [
+                  "Unown"
+                ],
+                "rate": 5
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "notes": []
+  },
+  {
+    "title": "Couriway Town",
+    "page": 25,
+    "sections": [
+      {
+        "name": null,
+        "methods": [
+          {
+            "method": "Old Rod",
+            "levels": "25",
+            "requirement": null,
+            "encounters": [
+              {
+                "names": [
+                  "Poliwag"
+                ],
+                "rate": 100
+              }
+            ]
+          },
+          {
+            "method": "Good Rod",
+            "levels": "35",
+            "requirement": null,
+            "encounters": [
+              {
+                "names": [
+                  "Basculin"
+                ],
+                "rate": 60
+              },
+              {
+                "names": [
+                  "Poliwhirl"
+                ],
+                "rate": 35
+              },
+              {
+                "names": [
+                  "Basculin"
+                ],
+                "rate": 5
+              }
+            ]
+          },
+          {
+            "method": "Super Rod",
+            "levels": "45",
+            "requirement": null,
+            "encounters": [
+              {
+                "names": [
+                  "Poliwhirl"
+                ],
+                "rate": 65
+              },
+              {
+                "names": [
+                  "Basculin"
+                ],
+                "rate": 35
+              }
+            ]
+          },
+          {
+            "method": "Surf",
+            "levels": "44-46",
+            "requirement": null,
+            "encounters": [
+              {
+                "names": [
+                  "Lombre"
+                ],
+                "rate": 66
+              },
+              {
+                "names": [
+                  "Floatzel"
+                ],
+                "rate": 34
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "notes": []
+  },
+  {
+    "title": "Route 19: Grande Vallée Way",
+    "page": 26,
+    "sections": [
+      {
+        "name": null,
+        "methods": [
+          {
+            "method": "Yellow Flowers",
+            "levels": "62-64",
+            "requirement": null,
+            "encounters": [
+              {
+                "names": [
+                  "Quagsire"
+                ],
+                "rate": 30
+              },
+              {
+                "names": [
+                  "Sliggoo"
+                ],
+                "rate": 20
+              },
+              {
+                "names": [
+                  "Weepinbell"
+                ],
+                "rate": 10
+              },
+              {
+                "names": [
+                  "Drapion"
+                ],
+                "rate": 10
+              },
+              {
+                "names": [
+                  "Karrablast"
+                ],
+                "rate": 10
+              },
+              {
+                "names": [
+                  "Shelmet"
+                ],
+                "rate": 10
+              },
+              {
+                "names": [
+                  "Haunter"
+                ],
+                "rate": 5
+              },
+              {
+                "names": [
+                  "Carnivine"
+                ],
+                "rate": 4
+              },
+              {
+                "names": [
+                  "Latias"
+                ],
+                "rate": 1
+              }
+            ]
+          },
+          {
+            "method": "Purple Flowers",
+            "levels": "62-64",
+            "requirement": null,
+            "encounters": [
+              {
+                "names": [
+                  "Drapion"
+                ],
+                "rate": 30
+              },
+              {
+                "names": [
+                  "Weepinbell"
+                ],
+                "rate": 20
+              },
+              {
+                "names": [
+                  "Sliggoo"
+                ],
+                "rate": 10
+              },
+              {
+                "names": [
+                  "Quagsire"
+                ],
+                "rate": 10
+              },
+              {
+                "names": [
+                  "Karrablast"
+                ],
+                "rate": 10
+              },
+              {
+                "names": [
+                  "Shelmet"
+                ],
+                "rate": 10
+              },
+              {
+                "names": [
+                  "Haunter"
+                ],
+                "rate": 5
+              },
+              {
+                "names": [
+                  "Carnivine"
+                ],
+                "rate": 4
+              },
+              {
+                "names": [
+                  "Latios"
+                ],
+                "rate": 1
+              }
+            ]
+          },
+          {
+            "method": "Shallow Water",
+            "levels": "62-63",
+            "requirement": null,
+            "encounters": [
+              {
+                "names": [
+                  "Palpitoad"
+                ],
+                "rate": 30
+              },
+              {
+                "names": [
+                  "Sliggoo"
+                ],
+                "rate": 20
+              },
+              {
+                "names": [
+                  "Stunfisk"
+                ],
+                "rate": 20
+              },
+              {
+                "names": [
+                  "Karrablast"
+                ],
+                "rate": 10
+              },
+              {
+                "names": [
+                  "Shelmet"
+                ],
+                "rate": 10
+              },
+              {
+                "names": [
+                  "Haunter"
+                ],
+                "rate": 5
+              },
+              {
+                "names": [
+                  "Carnivine"
+                ],
+                "rate": 4
+              },
+              {
+                "names": [
+                  "Keldeo"
+                ],
+                "rate": 1
+              }
+            ]
+          },
+          {
+            "method": "Old Rod",
+            "levels": "45",
+            "requirement": null,
+            "encounters": [
+              {
+                "names": [
+                  "Goomy"
+                ],
+                "rate": 100
+              }
+            ]
+          },
+          {
+            "method": "Good Rod",
+            "levels": "55",
+            "requirement": null,
+            "encounters": [
+              {
+                "names": [
+                  "Barboach"
+                ],
+                "rate": 65
+              },
+              {
+                "names": [
+                  "Poliwhirl"
+                ],
+                "rate": 35
+              }
+            ]
+          },
+          {
+            "method": "Super Rod",
+            "levels": "65",
+            "requirement": null,
+            "encounters": [
+              {
+                "names": [
+                  "Poliwhirl"
+                ],
+                "rate": 60
+              },
+              {
+                "names": [
+                  "Whiscash"
+                ],
+                "rate": 35
+              },
+              {
+                "names": [
+                  "Politoed"
+                ],
+                "rate": 5
+              }
+            ]
+          },
+          {
+            "method": "Surf",
+            "levels": "62-64",
+            "requirement": null,
+            "encounters": [
+              {
+                "names": [
+                  "Quagsire"
+                ],
+                "rate": 50
+              },
+              {
+                "names": [
+                  "Stunfisk"
+                ],
+                "rate": 34
+              },
+              {
+                "names": [
+                  "Sliggoo"
+                ],
+                "rate": 16
+              }
+            ]
+          },
+          {
+            "method": "Hordes",
+            "levels": null,
+            "requirement": null,
+            "encounters": [
+              {
+                "names": [
+                  "Weepinbell"
+                ],
+                "rate": 60
+              },
+              {
+                "names": [
+                  "Gligar"
+                ],
+                "rate": 35
+              },
+              {
+                "names": [
+                  "Arbok"
+                ],
+                "rate": 5
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "notes": []
+  },
+  {
+    "title": "Route 20: Winding Woods",
+    "page": 27,
+    "sections": [
+      {
+        "name": null,
+        "methods": [
+          {
+            "method": "Grass",
+            "levels": "64-66",
+            "requirement": null,
+            "encounters": [
+              {
+                "names": [
+                  "Noctowl"
+                ],
+                "rate": 20
+              },
+              {
+                "names": [
+                  "Amoonguss"
+                ],
+                "rate": 20
+              },
+              {
+                "names": [
+                  "Jigglypuff"
+                ],
+                "rate": 20
+              },
+              {
+                "names": [
+                  "Misdreavus"
+                ],
+                "rate": 15
+              },
+              {
+                "names": [
+                  "Trevenant"
+                ],
+                "rate": 10
+              },
+              {
+                "names": [
+                  "Gothorita"
+                ],
+                "rate": 10
+              },
+              {
+                "names": [
+                  "Zoroark"
+                ],
+                "rate": 5
+              }
+            ]
+          },
+          {
+            "method": "Red Flowers",
+            "levels": "64-66",
+            "requirement": null,
+            "encounters": [
+              {
+                "names": [
+                  "Amoonguss"
+                ],
+                "rate": 25
+              },
+              {
+                "names": [
+                  "Gothorita"
+                ],
+                "rate": 20
+              },
+              {
+                "names": [
+                  "Trevenant"
+                ],
+                "rate": 20
+              },
+              {
+                "names": [
+                  "Zoroark"
+                ],
+                "rate": 15
+              },
+              {
+                "names": [
+                  "Jigglypuff"
+                ],
+                "rate": 10
+              },
+              {
+                "names": [
+                  "Noctowl"
+                ],
+                "rate": 10
+              }
+            ]
+          },
+          {
+            "method": "Hordes",
+            "levels": null,
+            "requirement": null,
+            "encounters": [
+              {
+                "names": [
+                  "Chespin"
+                ],
+                "rate": 60
+              },
+              {
+                "names": [
+                  "Trevenant"
+                ],
+                "rate": 35
+              },
+              {
+                "names": [
+                  "Trevenant",
+                  "Sudowoodo"
+                ],
+                "rate": 5
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "notes": []
+  },
+  {
+    "title": "Pokémon Village",
+    "page": 28,
+    "sections": [
+      {
+        "name": null,
+        "methods": [
+          {
+            "method": "Yellow Flowers",
+            "levels": "64-66",
+            "requirement": null,
+            "encounters": [
+              {
+                "names": [
+                  "Ditto"
+                ],
+                "rate": 30
+              },
+              {
+                "names": [
+                  "Raikou"
+                ],
+                "rate": 10
+              },
+              {
+                "names": [
+                  "Suicune"
+                ],
+                "rate": 10
+              },
+              {
+                "names": [
+                  "Entei"
+                ],
+                "rate": 10
+              },
+              {
+                "names": [
+                  "Articuno"
+                ],
+                "rate": 10
+              },
+              {
+                "names": [
+                  "Zapdos"
+                ],
+                "rate": 10
+              },
+              {
+                "names": [
+                  "Moltres"
+                ],
+                "rate": 10
+              },
+              {
+                "names": [
+                  "Celebi"
+                ],
+                "rate": 5
+              },
+              {
+                "names": [
+                  "Mew"
+                ],
+                "rate": 4
+              },
+              {
+                "names": [
+                  "Darkrai"
+                ],
+                "rate": 1
+              }
+            ]
+          },
+          {
+            "method": "Purple Flowers",
+            "levels": "64-66",
+            "requirement": null,
+            "encounters": [
+              {
+                "names": [
+                  "Regirock"
+                ],
+                "rate": 10
+              },
+              {
+                "names": [
+                  "Regice"
+                ],
+                "rate": 10
+              },
+              {
+                "names": [
+                  "Registeel"
+                ],
+                "rate": 10
+              },
+              {
+                "names": [
+                  "Mesprit"
+                ],
+                "rate": 10
+              },
+              {
+                "names": [
+                  "Azelf"
+                ],
+                "rate": 10
+              },
+              {
+                "names": [
+                  "Uxie"
+                ],
+                "rate": 10
+              },
+              {
+                "names": [
+                  "Cobalion"
+                ],
+                "rate": 10
+              },
+              {
+                "names": [
+                  "Virizion"
+                ],
+                "rate": 10
+              },
+              {
+                "names": [
+                  "Terrakion"
+                ],
+                "rate": 10
+              },
+              {
+                "names": [
+                  "Shaymin"
+                ],
+                "rate": 5
+              },
+              {
+                "names": [
+                  "Jirachi"
+                ],
+                "rate": 4
+              },
+              {
+                "names": [
+                  "Cresselia"
+                ],
+                "rate": 1
+              }
+            ]
+          },
+          {
+            "method": "Old Rod",
+            "levels": "40",
+            "requirement": null,
+            "encounters": [
+              {
+                "names": [
+                  "Poliwhirl"
+                ],
+                "rate": 95
+              },
+              {
+                "names": [
+                  "Phione"
+                ],
+                "rate": 5
+              }
+            ]
+          },
+          {
+            "method": "Good Rod",
+            "levels": "50",
+            "requirement": null,
+            "encounters": [
+              {
+                "names": [
+                  "Basculin"
+                ],
+                "rate": 60
+              },
+              {
+                "names": [
+                  "Poliwhirl"
+                ],
+                "rate": 35
+              },
+              {
+                "names": [
+                  "Basculin"
+                ],
+                "rate": 5
+              }
+            ]
+          },
+          {
+            "method": "Super Rod",
+            "levels": "65",
+            "requirement": null,
+            "encounters": [
+              {
+                "names": [
+                  "Poliwhirl"
+                ],
+                "rate": 60
+              },
+              {
+                "names": [
+                  "Basculin"
+                ],
+                "rate": 35
+              },
+              {
+                "names": [
+                  "Politoed"
+                ],
+                "rate": 5
+              }
+            ]
+          },
+          {
+            "method": "Surf",
+            "levels": "64-66",
+            "requirement": null,
+            "encounters": [
+              {
+                "names": [
+                  "Lombre"
+                ],
+                "rate": 66
+              },
+              {
+                "names": [
+                  "Poliwhirl"
+                ],
+                "rate": 34
+              }
+            ]
+          },
+          {
+            "method": "Hordes",
+            "levels": null,
+            "requirement": null,
+            "encounters": [
+              {
+                "names": [
+                  "Froakie"
+                ],
+                "rate": 60
+              },
+              {
+                "names": [
+                  "Ditto"
+                ],
+                "rate": 35
+              },
+              {
+                "names": [
+                  "Thundurus",
+                  "Landorus",
+                  "Tornadus"
+                ],
+                "rate": 5
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "notes": []
+  },
+  {
+    "title": "Route 21: Dernière Way",
+    "page": 29,
+    "sections": [
+      {
+        "name": null,
+        "methods": [
+          {
+            "method": "Purple Flowers",
+            "levels": "65-67",
+            "requirement": null,
+            "encounters": [
+              {
+                "names": [
+                  "Floatzel"
+                ],
+                "rate": 20
+              },
+              {
+                "names": [
+                  "Altaria"
+                ],
+                "rate": 20
+              },
+              {
+                "names": [
+                  "Cherrim"
+                ],
+                "rate": 20
+              },
+              {
+                "names": [
+                  "Spinda"
+                ],
+                "rate": 20
+              },
+              {
+                "names": [
+                  "Ursaring"
+                ],
+                "rate": 10
+              },
+              {
+                "names": [
+                  "Scyther"
+                ],
+                "rate": 9
+              },
+              {
+                "names": [
+                  "Xerneas"
+                ],
+                "rate": 1
+              }
+            ]
+          },
+          {
+            "method": "Red Flowers",
+            "levels": "65-67",
+            "requirement": null,
+            "encounters": [
+              {
+                "names": [
+                  "Ursaring"
+                ],
+                "rate": 20
+              },
+              {
+                "names": [
+                  "Altaria"
+                ],
+                "rate": 20
+              },
+              {
+                "names": [
+                  "Spinda"
+                ],
+                "rate": 20
+              },
+              {
+                "names": [
+                  "Scyther"
+                ],
+                "rate": 19
+              },
+              {
+                "names": [
+                  "Floatzel"
+                ],
+                "rate": 10
+              },
+              {
+                "names": [
+                  "Cherrim"
+                ],
+                "rate": 10
+              },
+              {
+                "names": [
+                  "Yveltal"
+                ],
+                "rate": 1
+              }
+            ]
+          },
+          {
+            "method": "Old Rod",
+            "levels": "50",
+            "requirement": null,
+            "encounters": [
+              {
+                "names": [
+                  "Poliwag"
+                ],
+                "rate": 100
+              }
+            ]
+          },
+          {
+            "method": "Good Rod",
+            "levels": "55",
+            "requirement": null,
+            "encounters": [
+              {
+                "names": [
+                  "Basculin"
+                ],
+                "rate": 60
+              },
+              {
+                "names": [
+                  "Dratini"
+                ],
+                "rate": 35
+              },
+              {
+                "names": [
+                  "Dragonair"
+                ],
+                "rate": 5
+              }
+            ]
+          },
+          {
+            "method": "Super Rod",
+            "levels": "65",
+            "requirement": null,
+            "encounters": [
+              {
+                "names": [
+                  "Dratini"
+                ],
+                "rate": 60
+              },
+              {
+                "names": [
+                  "Dragonair"
+                ],
+                "rate": 35
+              },
+              {
+                "names": [
+                  "Dragonite"
+                ],
+                "rate": 5
+              }
+            ]
+          },
+          {
+            "method": "Surf",
+            "levels": "65-67",
+            "requirement": null,
+            "encounters": [
+              {
+                "names": [
+                  "Lombre"
+                ],
+                "rate": 50
+              },
+              {
+                "names": [
+                  "Floatzel"
+                ],
+                "rate": 50
+              }
+            ]
+          },
+          {
+            "method": "Hordes",
+            "levels": null,
+            "requirement": null,
+            "encounters": [
+              {
+                "names": [
+                  "Spinda"
+                ],
+                "rate": 60
+              },
+              {
+                "names": [
+                  "Swablu"
+                ],
+                "rate": 35
+              },
+              {
+                "names": [
+                  "Scyther"
+                ],
+                "rate": 5
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "notes": []
+  },
+  {
+    "title": "Victory Road",
+    "page": 30,
+    "sections": [
+      {
+        "name": "1st Cave",
+        "methods": [
+          {
+            "method": "Cave",
+            "levels": "70-72",
+            "requirement": null,
+            "encounters": [
+              {
+                "names": [
+                  "Gurdurr"
+                ],
+                "rate": 20
+              },
+              {
+                "names": [
+                  "Graveler"
+                ],
+                "rate": 20
+              },
+              {
+                "names": [
+                  "Hariyama"
+                ],
+                "rate": 10
+              },
+              {
+                "names": [
+                  "Druddigon"
+                ],
+                "rate": 20
+              },
+              {
+                "names": [
+                  "Haunter"
+                ],
+                "rate": 10
+              },
+              {
+                "names": [
+                  "Graveler"
+                ],
+                "rate": 20
+              },
+              {
+                "names": [
+                  "Lickitung"
+                ],
+                "rate": 15
+              },
+              {
+                "names": [
+                  "Zweilous"
+                ],
+                "rate": 5
+              }
+            ]
+          },
+          {
+            "method": "Rock Smash",
+            "levels": null,
+            "requirement": null,
+            "encounters": [
+              {
+                "names": [
+                  "Graveler"
+                ],
+                "rate": 95
+              },
+              {
+                "names": [
+                  "Shuckle"
+                ],
+                "rate": 5
+              }
+            ]
+          },
+          {
+            "method": "Old Rod",
+            "levels": "55",
+            "requirement": null,
+            "encounters": [
+              {
+                "names": [
+                  "Poliwag"
+                ],
+                "rate": 100
+              }
+            ]
+          },
+          {
+            "method": "Good Rod",
+            "levels": "65",
+            "requirement": null,
+            "encounters": [
+              {
+                "names": [
+                  "Basculin"
+                ],
+                "rate": 60
+              },
+              {
+                "names": [
+                  "Poliwhirl"
+                ],
+                "rate": 35
+              },
+              {
+                "names": [
+                  "Whiscash"
+                ],
+                "rate": 5
+              }
+            ]
+          },
+          {
+            "method": "Super Rod",
+            "levels": "75",
+            "requirement": null,
+            "encounters": [
+              {
+                "names": [
+                  "Poliwhirl"
+                ],
+                "rate": 60
+              },
+              {
+                "names": [
+                  "Basculin"
+                ],
+                "rate": 35
+              },
+              {
+                "names": [
+                  "Whiscash"
+                ],
+                "rate": 5
+              }
+            ]
+          },
+          {
+            "method": "Surf",
+            "levels": "70-72",
+            "requirement": null,
+            "encounters": [
+              {
+                "names": [
+                  "Poliwhirl"
+                ],
+                "rate": 65
+              },
+              {
+                "names": [
+                  "Floatzel"
+                ],
+                "rate": 34
+              },
+              {
+                "names": [
+                  "Poliwrath"
+                ],
+                "rate": 1
+              }
+            ]
+          },
+          {
+            "method": "Hordes",
+            "levels": null,
+            "requirement": null,
+            "encounters": [
+              {
+                "names": [
+                  "Deino"
+                ],
+                "rate": 60
+              },
+              {
+                "names": [
+                  "Floatzel"
+                ],
+                "rate": 35
+              },
+              {
+                "names": [
+                  "Lugia",
+                  "Ho-Oh"
+                ],
+                "rate": 5
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "name": "2nd Cave",
+        "methods": [
+          {
+            "method": "Cave",
+            "levels": "70-72",
+            "requirement": null,
+            "encounters": [
+              {
+                "names": [
+                  "Gurdurr"
+                ],
+                "rate": 20
+              },
+              {
+                "names": [
+                  "Druddigon"
+                ],
+                "rate": 20
+              },
+              {
+                "names": [
+                  "Graveler"
+                ],
+                "rate": 20
+              },
+              {
+                "names": [
+                  "Lickitung"
+                ],
+                "rate": 15
+              },
+              {
+                "names": [
+                  "Donphan"
+                ],
+                "rate": 10
+              },
+              {
+                "names": [
+                  "Haunter"
+                ],
+                "rate": 10
+              },
+              {
+                "names": [
+                  "Graveler"
+                ],
+                "rate": 20
+              },
+              {
+                "names": [
+                  "Zweilous"
+                ],
+                "rate": 5
+              }
+            ]
+          },
+          {
+            "method": "Rock Smash",
+            "levels": null,
+            "requirement": null,
+            "encounters": [
+              {
+                "names": [
+                  "Graveler"
+                ],
+                "rate": 95
+              },
+              {
+                "names": [
+                  "Shuckle"
+                ],
+                "rate": 5
+              }
+            ]
+          },
+          {
+            "method": "Hordes",
+            "levels": null,
+            "requirement": null,
+            "encounters": [
+              {
+                "names": [
+                  "Phanpy"
+                ],
+                "rate": 60
+              },
+              {
+                "names": [
+                  "Graveler"
+                ],
+                "rate": 35
+              },
+              {
+                "names": [
+                  "Kyogre",
+                  "Groudon",
+                  "Rayquaza"
+                ],
+                "rate": 5
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "name": "3rd Cave",
+        "methods": [
+          {
+            "method": "Cave",
+            "levels": "70-72",
+            "requirement": null,
+            "encounters": [
+              {
+                "names": [
+                  "Gurdurr"
+                ],
+                "rate": 20
+              },
+              {
+                "names": [
+                  "Druddigon"
+                ],
+                "rate": 20
+              },
+              {
+                "names": [
+                  "Graveler"
+                ],
+                "rate": 20
+              },
+              {
+                "names": [
+                  "Zweilous"
+                ],
+                "rate": 15
+              },
+              {
+                "names": [
+                  "Lickitung"
+                ],
+                "rate": 15
+              },
+              {
+                "names": [
+                  "Haunter"
+                ],
+                "rate": 10
+              }
+            ]
+          },
+          {
+            "method": "Hordes",
+            "levels": null,
+            "requirement": null,
+            "encounters": [
+              {
+                "names": [
+                  "Gurdurr"
+                ],
+                "rate": 60
+              },
+              {
+                "names": [
+                  "Lickitung"
+                ],
+                "rate": 35
+              },
+              {
+                "names": [
+                  "Dialga",
+                  "Palkia",
+                  "Giratina"
+                ],
+                "rate": 5
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "name": "Waterfall Area",
+        "methods": [
+          {
+            "method": "Old Rod",
+            "levels": "55",
+            "requirement": null,
+            "encounters": [
+              {
+                "names": [
+                  "Poliwag"
+                ],
+                "rate": 100
+              }
+            ]
+          },
+          {
+            "method": "Good Rod",
+            "levels": "65",
+            "requirement": null,
+            "encounters": [
+              {
+                "names": [
+                  "Basculin"
+                ],
+                "rate": 65
+              },
+              {
+                "names": [
+                  "Poliwhirl"
+                ],
+                "rate": 35
+              }
+            ]
+          },
+          {
+            "method": "Super Rod",
+            "levels": "75",
+            "requirement": null,
+            "encounters": [
+              {
+                "names": [
+                  "Poliwhirl"
+                ],
+                "rate": 60
+              },
+              {
+                "names": [
+                  "Basculin"
+                ],
+                "rate": 35
+              },
+              {
+                "names": [
+                  "Poliwrath"
+                ],
+                "rate": 5
+              }
+            ]
+          },
+          {
+            "method": "Surf",
+            "levels": "70-72",
+            "requirement": null,
+            "encounters": [
+              {
+                "names": [
+                  "Lombre"
+                ],
+                "rate": 65
+              },
+              {
+                "names": [
+                  "Floatzel"
+                ],
+                "rate": 34
+              },
+              {
+                "names": [
+                  "Ludicolo"
+                ],
+                "rate": 1
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "name": "Final Cave",
+        "methods": [
+          {
+            "method": "Cave",
+            "levels": "70-72",
+            "requirement": null,
+            "encounters": [
+              {
+                "names": [
+                  "Gurdurr"
+                ],
+                "rate": 20
+              },
+              {
+                "names": [
+                  "Graveler"
+                ],
+                "rate": 20
+              },
+              {
+                "names": [
+                  "Druddigon"
+                ],
+                "rate": 20
+              },
+              {
+                "names": [
+                  "Lickitung"
+                ],
+                "rate": 15
+              },
+              {
+                "names": [
+                  "Gabite"
+                ],
+                "rate": 10
+              },
+              {
+                "names": [
+                  "Haunter"
+                ],
+                "rate": 10
+              },
+              {
+                "names": [
+                  "Zweilous"
+                ],
+                "rate": 4
+              },
+              {
+                "names": [
+                  "Victini"
+                ],
+                "rate": 1
+              }
+            ]
+          },
+          {
+            "method": "Old Rod",
+            "levels": "55",
+            "requirement": null,
+            "encounters": [
+              {
+                "names": [
+                  "Poliwag"
+                ],
+                "rate": 100
+              }
+            ]
+          },
+          {
+            "method": "Good Rod",
+            "levels": "65",
+            "requirement": null,
+            "encounters": [
+              {
+                "names": [
+                  "Basculin"
+                ],
+                "rate": 65
+              },
+              {
+                "names": [
+                  "Poliwhirl"
+                ],
+                "rate": 30
+              }
+            ]
+          },
+          {
+            "method": "Super Rod",
+            "levels": "75-76",
+            "requirement": null,
+            "encounters": [
+              {
+                "names": [
+                  "Poliwhirl"
+                ],
+                "rate": 60
+              },
+              {
+                "names": [
+                  "Basculin"
+                ],
+                "rate": 35
+              },
+              {
+                "names": [
+                  "Poliwrath"
+                ],
+                "rate": 5
+              }
+            ]
+          },
+          {
+            "method": "Surf",
+            "levels": "70-72",
+            "requirement": null,
+            "encounters": [
+              {
+                "names": [
+                  "Poliwhirl"
+                ],
+                "rate": 65
+              },
+              {
+                "names": [
+                  "Floatzel"
+                ],
+                "rate": 34
+              },
+              {
+                "names": [
+                  "Poliwrath"
+                ],
+                "rate": 1
+              }
+            ]
+          },
+          {
+            "method": "Hordes",
+            "levels": null,
+            "requirement": null,
+            "encounters": [
+              {
+                "names": [
+                  "Haunter"
+                ],
+                "rate": 60
+              },
+              {
+                "names": [
+                  "Floatzel"
+                ],
+                "rate": 35
+              },
+              {
+                "names": [
+                  "Reshiram",
+                  "Zekrom",
+                  "Arceus"
+                ],
+                "rate": 5
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "notes": []
+  }
+]
