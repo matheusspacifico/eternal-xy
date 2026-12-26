@@ -120,7 +120,7 @@ export function TeamSlot({ member, species, fighter, data, onChange, onRemove }:
           onPick={(move) => onChange({ ...member, moves: [...member.moves, move.id] })}
           render={(move) => (
             <span className="flex items-center gap-2">
-              <span className="min-w-0 flex-1 truncate">{move.name}</span>
+              <span className="min-w-0 flex-1">{move.name}</span>
               <MoveType move={move} ability={fighter.ability} />
               <span className="tnum w-10 text-right text-xs text-muted">
                 {move.category === "Status" ? "–" : (move.power ?? "?")}
