@@ -25,7 +25,7 @@ export function TypeMatrix() {
     <div>
       <p
         aria-hidden="true"
-        className="sticky top-(--header-height) z-20 bg-ground py-1.5 max-md:min-h-15"
+        className="sticky top-(--header-height) z-20 mb-1.5 bg-ground py-1.5 max-md:min-h-15"
       >
         {cell ? (
           <>
@@ -45,7 +45,7 @@ export function TypeMatrix() {
         role="region"
         aria-label="Type chart"
         tabIndex={0}
-        className="relative overflow-x-auto rounded-xl bg-panel py-2 pr-2 sm:py-3 sm:pr-3"
+        className="relative scroll-mt-9 overflow-x-auto rounded-xl bg-panel py-2 pr-2 max-md:scroll-mt-16 sm:py-3 sm:pr-3"
       >
         <table
           // A finger can't point, and it scrolls the chart too, so only a tap picks a cell.
