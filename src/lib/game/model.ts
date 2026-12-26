@@ -149,10 +149,12 @@ export interface Area {
 /** A Pokémon you could already have that should do well against a team. */
 export interface Pick {
   species: string;
+  /** Set when it needs this one of its two abilities to do as well as that. */
+  ability: string | null;
   /** Opponents it should beat one on one, as positions in the party. */
   beats: number[];
-  /** The move it does most of that with. */
-  move: string;
+  /** The moves it wins those with, most useful first. Four at most. */
+  moves: string[];
   /** The stage you catch, which may be an earlier evolution. */
   from: string;
   /** Where you catch it. */

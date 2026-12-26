@@ -2,7 +2,7 @@ import Link from "next/link";
 import { Sprite } from "@/components/pokemon-image";
 import { TypeChips } from "@/components/type-chip";
 import { cn } from "@/lib/cn";
-import { getMove, getSpecies } from "@/lib/data";
+import { getAbility, getMove, getSpecies } from "@/lib/data";
 import type { Opponent } from "@/lib/game/battle-analysis";
 import type { Pick } from "@/lib/game/model";
 
@@ -15,9 +15,9 @@ export function PickList({ picks, party }: { picks: Pick[]; party: Opponent[] })
         Good picks you could already have
       </h2>
       <p className="mt-1 max-w-3xl text-muted">
-        Everything you can catch by now, matched one on one against this team with a damage
-        calculator. It assumes the same level as their strongest, average IVs, and no items or
-        training, so treat it as a hint.
+        Everything you can have by now, matched one on one against this team with a damage
+        calculator. It assumes the same level as their strongest, average IVs, no items or training,
+        and nobody using status moves, so treat it as a hint.
       </p>
       <ul className="mt-3 grid gap-x-10 lg:grid-cols-2">
         {picks.map((pick) => (
@@ -34,11 +34,8 @@ export function PickList({ picks, party }: { picks: Pick[]; party: Opponent[] })
                 <TypeChips types={getSpecies(pick.species).types} size="sm" />
               </p>
               <p className="text-sm">
-                {describeOrigin(pick)} Uses{" "}
-                <Link href={`/moves/${pick.move}`} className="link">
-                  {getMove(pick.move).name}
-                </Link>
-                .
+                {describeOrigin(pick)} Uses <MoveLinks ids={pick.moves} />.
+                {pick.ability && ` It needs the ability ${getAbility(pick.ability).name}.`}
               </p>
               <div className="mt-1 flex flex-wrap items-center gap-x-2">
                 <span className="text-sm text-muted">
@@ -52,6 +49,18 @@ export function PickList({ picks, party }: { picks: Pick[]; party: Opponent[] })
       </ul>
     </section>
   );
+}
+
+/** "Fire Punch, Rock Tomb and Earthquake" */
+function MoveLinks({ ids }: { ids: string[] }) {
+  return ids.map((id, i) => (
+    <span key={id}>
+      {i > 0 && (i === ids.length - 1 ? " and " : ", ")}
+      <Link href={`/moves/${id}`} className="link">
+        {getMove(id).name}
+      </Link>
+    </span>
+  ));
 }
 
 function describeOrigin({ species, from, place }: Pick): string {
