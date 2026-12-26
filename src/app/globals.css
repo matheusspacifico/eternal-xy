@@ -25,7 +25,7 @@
   --asphalt: light-dark(#46525f, #33414f);
 
   /* Damage multipliers: warm is more damage, cool is less, slate is none. */
-  --hit-4: light-dark(#b5380c, #d9531f);
+  --hit-4: light-dark(#b5380c, #c94a18);
   --hit-4-text: #ffffff;
   --hit-2: light-dark(#f7b78f, #8a3f1c);
   --hit-2-text: light-dark(#101b28, #ffffff);
