@@ -16,6 +16,9 @@ const abilityById = new Map(
     .map((ability) => [slugify(ability.name), ability]),
 );
 
+/** The source data spells it without the accent. */
+export const accent = (text: string) => text.replace(/\bPokemon\b/g, "Pokémon");
+
 /** Only the moves something in the guide can use, so the list has no dead ends. */
 export function buildMoves(ids: Iterable<string>): Move[] {
   return [...new Set(ids)]
@@ -32,8 +35,8 @@ export function buildMoves(ids: Iterable<string>): Move[] {
         accuracy: move.accuracy === true ? null : move.accuracy,
         pp: move.pp,
         priority: move.priority,
-        effect: move.shortDesc || move.desc,
-        detail: move.desc && move.desc !== move.shortDesc ? move.desc : null,
+        effect: accent(move.shortDesc || move.desc),
+        detail: move.desc && move.desc !== move.shortDesc ? accent(move.desc) : null,
       };
     })
     .sort((a, b) => a.name.localeCompare(b.name, "en"));
@@ -44,7 +47,7 @@ export function buildAbilities(ids: Iterable<string>): Ability[] {
     .map((id) => {
       const ability = abilityById.get(id);
       if (!ability) throw new Error(`Unknown ability id: ${id}`);
-      return { id, name: ability.name, effect: ability.shortDesc || ability.desc };
+      return { id, name: ability.name, effect: accent(ability.shortDesc || ability.desc) };
     })
     .sort((a, b) => a.name.localeCompare(b.name, "en"));
 }

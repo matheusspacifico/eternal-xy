@@ -8,6 +8,7 @@ import learnsetsJson from "@/data/learnsets.json";
 import machineMovesJson from "@/data/machine-moves.json";
 import movesJson from "@/data/moves.json";
 import speciesJson from "@/data/species.json";
+import { tableAccess } from "@/lib/game/access";
 import type {
   Ability,
   Area,
@@ -82,6 +83,8 @@ export function formesOf(id: string): Species[] {
 }
 
 export interface WildLocation {
+  /** When you can first use it, which may be later than you first pass through. */
+  chapter: number;
   area: Area;
   section: string | null;
   table: EncounterTable;
@@ -101,6 +104,7 @@ for (const area of areas) {
           if (seen) seen.rate += encounter.rate;
           else {
             inTable.set(id, {
+              chapter: tableAccess(area, table).chapter,
               area,
               section: section.name,
               table,
@@ -117,7 +121,10 @@ for (const area of areas) {
   }
 }
 
-/** Wild encounters in story order. */
+// Areas are already in story order, and sort() keeps it for places that open together.
+for (const locations of locationsBySpecies.values()) locations.sort((a, b) => a.chapter - b.chapter);
+
+/** Wild encounters, earliest available first. */
 export function wildLocations(id: string): WildLocation[] {
   return locationsBySpecies.get(id) ?? [];
 }

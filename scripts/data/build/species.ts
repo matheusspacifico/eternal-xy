@@ -114,9 +114,16 @@ export function buildSpecies(game: GameData, reference: Reference): Species[] {
       friendship: data.friendship,
       femaleEighths: reference.species[num]!.femaleEighths,
       weightKg: species.weightkg,
-      heldItems: data.heldItems.map(({ item, rate }): HeldItem => ({ item: itemId(item), rate })),
+      heldItems: mergeHeldItems(data.heldItems),
     };
   });
+}
+
+/** Some species carry the same item in their 5% and 1% slots. */
+function mergeHeldItems(slots: GameSpecies["heldItems"]): HeldItem[] {
+  const rates = new Map<string, number>();
+  for (const { item, rate } of slots) rates.set(itemId(item), (rates.get(itemId(item)) ?? 0) + rate);
+  return [...rates].map(([item, rate]) => ({ item, rate }));
 }
 
 /** Legal promises vanilla stats and types. If that ever stops being true, every page is wrong. */

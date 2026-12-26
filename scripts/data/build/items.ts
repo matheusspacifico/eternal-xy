@@ -1,6 +1,7 @@
 import type { Item, ItemCategory, ItemSource } from "../../../src/lib/game/model.ts";
 import { dex, slugify } from "../lib/dex.ts";
 import { FIELD_ITEMS } from "../lib/field-items.ts";
+import { accent } from "./moves.ts";
 
 export interface CuratedItem {
   name: string;
@@ -35,7 +36,7 @@ export function buildItems(ids: Iterable<string>, curated: CuratedItem[]): Item[
         id,
         name,
         category: extra?.category ?? categoryOf(id),
-        effect: extra?.effect ?? field?.effect ?? (known?.shortDesc || known?.desc) ?? "",
+        effect: extra?.effect ?? field?.effect ?? accent(known?.shortDesc || known?.desc || ""),
         sources: extra?.sources ?? [],
         note: extra?.note ?? null,
       };
