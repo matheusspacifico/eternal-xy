@@ -66,12 +66,13 @@ export function TypeMatrix() {
                   <span
                     style={typeStyle(type)}
                     className={cn(
-                      "flex h-24 w-9 items-center justify-between rounded-t-md px-1 py-2 [writing-mode:sideways-lr] sm:max-lg:w-7",
+                      "flex h-24 w-9 flex-col-reverse items-center justify-between rounded-t-md px-1 py-2 sm:max-lg:w-7",
                       cell?.defending === type && "ring-3 ring-ink",
                     )}
                   >
                     <TypeIcon type={type} className="size-4" />
-                    {type}
+                    {/* Safari only has sideways-lr since 18.4. */}
+                    <span className="rotate-180 [writing-mode:vertical-rl]">{type}</span>
                   </span>
                 </th>
               ))}
