@@ -1,15 +1,17 @@
 "use client";
 
 import Link from "next/link";
+import { useRef } from "react";
+import { ChoiceFields } from "@/components/battle/variant-picker";
 import { BeatenToggle } from "@/components/beaten-toggle";
 import { BattleFace } from "@/components/journey/battle-face";
-import { describeLevels, useJourney } from "@/components/journey/use-journey";
+import { describeLevels, useJourney, useVariant } from "@/components/journey/use-journey";
 import { Sprite } from "@/components/pokemon-image";
 import { CopySaveLink } from "@/components/save-transfer";
 import { TypeChips, typeStyle, TypeIcon } from "@/components/type-chip";
 import { Select } from "@/components/ui/fields";
-import { chooseVariant } from "@/lib/battles/variant";
-import type { JourneyChapter } from "@/lib/journey/journey-data";
+import { chooseVariant, explainChoices, type Choices } from "@/lib/battles/variant";
+import type { JourneyChapter, JourneyVariant } from "@/lib/journey/journey-data";
 import { updateGuide } from "@/lib/store/guide-store";
 import { winUpTo } from "@/lib/store/progress";
 
@@ -101,17 +103,27 @@ function NextBattle({
   state: Journey["state"];
 }) {
   const { battle, chapter } = next;
-  const { variant } = chooseVariant(battle.variants, state);
-  const href =
-    battle.variants.length > 1 ? `/battles/${battle.id}/${variant.id}` : `/battles/${battle.id}`;
+  const { variant, isKnown, href } = useVariant(battle);
+  const heading = useRef<HTMLHeadingElement>(null);
+
+  // The last answer takes the question away, and the focus must not go with it.
+  const keepFocus = (choices: Choices) => {
+    if (chooseVariant(battle.variants, choices).open.length === 0) heading.current?.focus();
+  };
 
   return (
     <>
       <p className="text-sm text-muted">Chapter {chapter} of 9. Your next battle:</p>
       <div className="mt-2 flex items-center gap-3">
-        <BattleFace art={battle.art} ace={variant.party.at(-1)!.sprite} className="size-16" />
+        <BattleFace
+          art={battle.art}
+          ace={isKnown ? variant.party.at(-1)!.sprite : null}
+          className="size-16"
+        />
         <div className="min-w-0">
-          <h2 className="text-2xl">{battle.name}</h2>
+          <h2 ref={heading} tabIndex={-1} className="text-2xl">
+            {battle.name}
+          </h2>
           <p className="text-sm">
             {battle.place}
             <br />
@@ -119,22 +131,13 @@ function NextBattle({
           </p>
         </div>
       </div>
-      <ul className="mt-3 flex flex-wrap gap-0.5">
-        {variant.party.map(({ name, sprite }, i) => (
-          <li key={i}>
-            <Sprite id={sprite} alt={name} className="size-12" />
-          </li>
-        ))}
-      </ul>
-      {battle.lent ? (
-        <p className="mt-3">
-          You fight with the Pokémon you are lent, so there is nothing to bring.
-        </p>
+      {isKnown ? (
+        <Team variant={variant} lent={battle.lent} />
       ) : (
-        <>
-          <p className="mt-3 mb-1.5 text-sm text-muted">Best types to bring</p>
-          <TypeChips types={variant.bring} />
-        </>
+        <div className="mt-3 space-y-3">
+          <p>{explainChoices(variant)}</p>
+          <ChoiceFields team={variant} chosen={state} onPick={keepFocus} />
+        </div>
       )}
       <div className="mt-5 flex flex-wrap gap-2">
         <Link
@@ -146,6 +149,30 @@ function NextBattle({
         </Link>
         <BeatenToggle battleId={battle.id} name={battle.name} implies={battle.implies} movesOn />
       </div>
+    </>
+  );
+}
+
+function Team({ variant, lent }: { variant: JourneyVariant; lent: boolean }) {
+  return (
+    <>
+      <ul className="mt-3 flex flex-wrap gap-0.5">
+        {variant.party.map(({ name, sprite }, i) => (
+          <li key={i}>
+            <Sprite id={sprite} alt={name} className="size-12" />
+          </li>
+        ))}
+      </ul>
+      {lent ? (
+        <p className="mt-3">
+          You fight with the Pokémon you are lent, so there is nothing to bring.
+        </p>
+      ) : (
+        <>
+          <p className="mt-3 mb-1.5 text-sm text-muted">Best types to bring</p>
+          <TypeChips types={variant.bring} />
+        </>
+      )}
     </>
   );
 }

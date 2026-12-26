@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 import battlesJson from "../src/data/battles.json";
 import storyJson from "../src/data/story.json";
-import { chooseVariant } from "../src/lib/battles/variant";
+import { chooseVariant, explainChoices } from "../src/lib/battles/variant";
 import type { Battle, StoryChapter } from "../src/lib/game/model";
 import { stopId } from "../src/lib/journey/stop-id";
 
@@ -30,6 +30,11 @@ describe("choosing your rival's team", () => {
   it("only asks for what the team depends on", () => {
     expect(chooseVariant(shauna, { rival: null, starter: null }).open).toEqual(["starter"]);
     expect(chooseVariant(variantsOf("viola"), { rival: null, starter: null }).open).toEqual([]);
+  });
+
+  it("names the choices a team depends on", () => {
+    expect(explainChoices(shauna[0]!)).toBe("The team depends on your starter.");
+    expect(explainChoices(rival[0]!)).toBe("The team depends on your starter and your rival.");
   });
 });
 

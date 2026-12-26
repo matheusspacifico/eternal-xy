@@ -2,7 +2,8 @@
 
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { useEffect } from "react";
+import { useEffect, useId } from "react";
+import type { Choices } from "@/lib/battles/variant";
 import { cn } from "@/lib/cn";
 import type { BattleVariant, Rival, Starter } from "@/lib/game/model";
 import { updateGuide, useGuide } from "@/lib/store/guide-store";
@@ -48,60 +49,101 @@ export function VariantPicker({ battleId, current, forward = false }: VariantPic
       aria-label="Your choices"
       className="mb-8 flex flex-wrap items-center gap-x-8 gap-y-3 rounded-xl bg-panel p-4"
     >
-      {current.rival && (
+      <ChoiceFields
+        team={current}
+        chosen={current}
+        pathFor={({ rival, starter }) => variantPath(battleId, rival, starter)}
+      />
+    </section>
+  );
+}
+
+interface ChoiceFieldsProps {
+  /** Only what this team depends on is asked. */
+  team: Pick<BattleVariant, "rival" | "starter">;
+  chosen: Choices;
+  /** Turns the options into links to that version of the page. */
+  pathFor?: (choices: Choices) => string;
+  /** Runs after a choice is saved, with everything chosen by then. */
+  onPick?: (choices: Choices) => void;
+}
+
+/** Who your rival is and what you started with. Picking an option saves it for the whole guide. */
+export function ChoiceFields({ team, chosen, pathFor, onPick }: ChoiceFieldsProps) {
+  const pick = (choice: Partial<Choices>) => {
+    updateGuide((guide) => ({ ...guide, ...choice }));
+    onPick?.({ ...chosen, ...choice });
+  };
+  return (
+    <>
+      {team.rival && (
         <Choice
           label="Your rival is"
           options={RIVALS}
-          selected={current.rival}
-          pathFor={(rival) => variantPath(battleId, rival, current.starter)}
-          onPick={(rival) => updateGuide((guide) => ({ ...guide, rival }))}
+          selected={chosen.rival}
+          pathFor={pathFor && ((rival) => pathFor({ ...chosen, rival }))}
+          onPick={(rival) => pick({ rival })}
         />
       )}
-      {current.starter && (
+      {team.starter && (
         <Choice
           label="You started with"
           options={STARTERS}
-          selected={current.starter}
-          pathFor={(starter) => variantPath(battleId, current.rival, starter)}
-          onPick={(starter) => updateGuide((guide) => ({ ...guide, starter }))}
+          selected={chosen.starter}
+          pathFor={pathFor && ((starter) => pathFor({ ...chosen, starter }))}
+          onPick={(starter) => pick({ starter })}
         />
       )}
-    </section>
+    </>
   );
 }
 
 interface ChoiceProps<T extends string> {
   label: string;
   options: { id: T; label: string }[];
-  selected: T;
-  pathFor: (id: T) => string;
+  selected: T | null;
+  pathFor?: (id: T) => string;
   onPick: (id: T) => void;
 }
 
 function Choice<T extends string>({ label, options, selected, pathFor, onPick }: ChoiceProps<T>) {
+  const labelId = useId();
   return (
-    <div className="flex flex-wrap items-center gap-3">
-      <span>{label}</span>
-      <ul className="flex gap-1">
-        {options.map((option) => (
-          <li key={option.id}>
-            <Link
-              href={pathFor(option.id)}
-              prefetch
-              scroll={false}
-              onClick={() => onPick(option.id)}
-              aria-current={option.id === selected ? "true" : undefined}
-              className={cn(
-                "block rounded-md px-3 py-1.5 font-bold",
-                option.id === selected
-                  ? "bg-ink text-ground"
-                  : "bg-sunken hover:ring-2 hover:ring-link",
+    <div role="group" aria-labelledby={labelId} className="flex flex-wrap items-center gap-3">
+      <span id={labelId}>{label}</span>
+      <ul className="flex flex-wrap gap-1">
+        {options.map((option) => {
+          const isSelected = option.id === selected;
+          const className = cn(
+            "block rounded-md px-3 py-1.5 font-bold",
+            isSelected ? "bg-ink text-ground" : "bg-sunken hover:ring-2 hover:ring-link",
+          );
+          return (
+            <li key={option.id}>
+              {pathFor ? (
+                <Link
+                  href={pathFor(option.id)}
+                  prefetch
+                  scroll={false}
+                  onClick={() => onPick(option.id)}
+                  aria-current={isSelected ? "true" : undefined}
+                  className={className}
+                >
+                  {option.label}
+                </Link>
+              ) : (
+                <button
+                  type="button"
+                  onClick={() => onPick(option.id)}
+                  aria-pressed={isSelected}
+                  className={className}
+                >
+                  {option.label}
+                </button>
               )}
-            >
-              {option.label}
-            </Link>
-          </li>
-        ))}
+            </li>
+          );
+        })}
       </ul>
     </div>
   );

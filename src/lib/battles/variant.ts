@@ -6,11 +6,13 @@ export interface Choices {
   starter: Starter | null;
 }
 
+type Version = Pick<BattleVariant, "rival" | "starter">;
+
 /**
  * The version of a team you will meet. A choice you haven't made yet counts as Calem or Chespin,
  * each on its own, and is listed in `open` when this team really depends on it.
  */
-export function chooseVariant<V extends Pick<BattleVariant, "rival" | "starter">>(
+export function chooseVariant<V extends Version>(
   variants: V[],
   { rival, starter }: Choices,
 ): { variant: V; open: (keyof Choices)[] } {
@@ -24,4 +26,9 @@ export function chooseVariant<V extends Pick<BattleVariant, "rival" | "starter">
   if (variant.rival && !rival) open.push("rival");
   if (variant.starter && !starter) open.push("starter");
   return { variant, open };
+}
+
+/** What to say in place of a team while a choice behind it is open. */
+export function explainChoices({ rival }: Version): string {
+  return `The team depends on your starter${rival ? " and your rival" : ""}.`;
 }

@@ -1,6 +1,7 @@
 "use client";
 
-import type { JourneyChapter } from "@/lib/journey/journey-data";
+import { chooseVariant } from "@/lib/battles/variant";
+import type { JourneyBattle, JourneyChapter } from "@/lib/journey/journey-data";
 import { useGuide } from "@/lib/store/guide-store";
 
 export function useJourney(chapters: JourneyChapter[]) {
@@ -13,6 +14,15 @@ export function useJourney(chapters: JourneyChapter[]) {
   const beaten = new Set(state.beaten);
   const next = battles.find(({ battle }) => !battle.optional && !beaten.has(battle.id)) ?? null;
   return { state, ready, battles, beaten, next };
+}
+
+/** The team to expect in a battle, whether it is certain yet, and the page about it. */
+export function useVariant({ id, variants }: JourneyBattle) {
+  const { state } = useGuide();
+  const { variant, open } = chooseVariant(variants, state);
+  const isKnown = open.length === 0;
+  const href = `/battles/${id}` + (isKnown && variants.length > 1 ? `/${variant.id}` : "");
+  return { variant, isKnown, href };
 }
 
 export function describeLevels([low, high]: [number, number]): string {

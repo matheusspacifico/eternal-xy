@@ -3,17 +3,16 @@
 import Link from "next/link";
 import { CheckIcon, BeatenToggle } from "@/components/beaten-toggle";
 import { BattleFace } from "@/components/journey/battle-face";
-import { describeLevels, useJourney } from "@/components/journey/use-journey";
+import { describeLevels, useJourney, useVariant } from "@/components/journey/use-journey";
 import { PlaceSign } from "@/components/place-sign";
 import { TypeChips } from "@/components/type-chip";
-import { chooseVariant } from "@/lib/battles/variant";
+import { explainChoices } from "@/lib/battles/variant";
 import { cn } from "@/lib/cn";
 import type { JourneyBattle, JourneyChapter, JourneyPlace } from "@/lib/journey/journey-data";
-import type { GuideState } from "@/lib/store/guide-store";
 
 /** The whole story as one road, with a sign for every place and a face for every battle. */
 export function Road({ chapters }: { chapters: JourneyChapter[] }) {
-  const { state, beaten, next } = useJourney(chapters);
+  const { beaten, next } = useJourney(chapters);
   return (
     <ol className="road pb-6">
       {chapters.map((chapter) => (
@@ -38,7 +37,6 @@ export function Road({ chapters }: { chapters: JourneyChapter[] }) {
                 <Battle
                   key={i}
                   battle={stop}
-                  state={state}
                   won={beaten.has(stop.id)}
                   isNext={next?.battle.id === stop.id}
                 />
@@ -86,22 +84,19 @@ function Place({ place }: { place: JourneyPlace }) {
 
 interface BattleProps {
   battle: JourneyBattle;
-  state: GuideState;
   won: boolean;
   isNext: boolean;
 }
 
-function Battle({ battle, state, won, isNext }: BattleProps) {
-  const { variant } = chooseVariant(battle.variants, state);
-  const href =
-    battle.variants.length > 1 ? `/battles/${battle.id}/${variant.id}` : `/battles/${battle.id}`;
+function Battle({ battle, won, isNext }: BattleProps) {
+  const { variant, isKnown, href } = useVariant(battle);
 
   return (
     <li id={battle.id} className="road-stop min-h-16 scroll-mt-36">
       <span className="absolute top-0 left-0 rounded-full bg-ground">
         <BattleFace
           art={battle.art}
-          ace={variant.party.at(-1)!.sprite}
+          ace={isKnown ? variant.party.at(-1)!.sprite : null}
           className={cn(
             "size-14 ring-4",
             isNext ? "ring-marker" : battle.isGym ? "ring-ink" : "ring-ground",
@@ -130,7 +125,8 @@ function Battle({ battle, state, won, isNext }: BattleProps) {
       </p>
       {!won && (
         <div className="mt-2 flex flex-wrap items-center gap-x-4 gap-y-2">
-          {!battle.lent && (
+          {!isKnown && <p className="text-sm">{explainChoices(variant)}</p>}
+          {isKnown && !battle.lent && (
             <span className="flex items-center gap-2">
               <span className="text-sm">Bring</span>
               <TypeChips types={variant.bring} size="sm" />
