@@ -1,10 +1,24 @@
 import { describe, expect, it } from "vitest";
 import { baseSpecies, wildLocations } from "../src/lib/data";
 import { buildJourney } from "../src/lib/journey/journey-data";
+import { stopId } from "../src/lib/journey/stop-id";
 
 const places = buildJourney().flatMap(({ number, stops }) =>
   stops.flatMap((stop) => (stop.type === "place" ? [{ ...stop, chapter: number }] : [])),
 );
+
+describe("places on the road", () => {
+  it("have one anchor per name, on the first stop there", () => {
+    const seen = new Set<string>();
+    for (const { name, id } of places) {
+      expect(id, name).toBe(seen.has(name) ? null : stopId(name));
+      seen.add(name);
+    }
+    const ids = places.flatMap(({ id }) => id ?? []);
+    expect(new Set(ids).size).toBe(ids.length);
+    expect(ids.length).toBeLessThan(places.length);
+  });
+});
 
 describe("new Pokémon on the signs", () => {
   const firstSeenAt = (area: string, chapter: number) =>

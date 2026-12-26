@@ -15,6 +15,7 @@ import type {
   Starter,
 } from "@/lib/game/model";
 import type { TypeName } from "@/lib/game/type-chart";
+import { stopId } from "@/lib/journey/stop-id";
 
 export interface JourneyVariant {
   id: string;
@@ -47,6 +48,8 @@ export interface JourneyBattle {
 
 export interface JourneyPlace {
   type: "place";
+  /** What links to this place lead to; null when the road came through here before. */
+  id: string | null;
   name: string;
   subtitle: string | null;
   kind: PlaceKind;
@@ -66,6 +69,7 @@ export interface JourneyChapter {
 }
 
 export function buildJourney(): JourneyChapter[] {
+  const places = story.flatMap(({ stops }) => stops.filter((stop) => "place" in stop));
   return story.map(({ chapter, stops }) => {
     const { title, span } = CHAPTERS[chapter - 1]!;
     return {
@@ -74,10 +78,12 @@ export function buildJourney(): JourneyChapter[] {
       span,
       stops: stops.map((stop, i) => {
         if ("battle" in stop) return describeBattle(getBattle(stop.battle));
+        const isFirstVisit = places.find(({ place }) => place === stop.place) === stop;
         const area = stop.area ? getArea(stop.area) : null;
         const passed = stops.slice(0, i).flatMap((s) => ("place" in s ? [s.place] : []));
         return {
           type: "place",
+          id: isFirstVisit ? stopId(stop.place) : null,
           name: stop.place,
           subtitle: area?.subtitle ?? null,
           kind: stop.kind,

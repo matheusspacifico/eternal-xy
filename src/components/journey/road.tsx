@@ -52,7 +52,7 @@ export function Road({ chapters }: { chapters: JourneyChapter[] }) {
 function Place({ place }: { place: JourneyPlace }) {
   const sign = <PlaceSign kind={place.kind} name={place.name} subtitle={place.subtitle} />;
   return (
-    <li className="road-stop road-post">
+    <li id={place.id ?? undefined} className="road-stop road-post scroll-mt-36">
       {place.href ? (
         <Link href={place.href} className="inline-block max-w-full rounded-xl">
           {sign}
