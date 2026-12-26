@@ -50,6 +50,7 @@ export function buildStory(info: ChapterInfo[], areas: Area[], battles: Battle[]
 
   if (unvisited.size > 0) throw new Error(`The journey skips ${[...unvisited].join(", ")}`);
   const expected = storyBattles.map((battle) => battle.id).join();
-  if (fought.join() !== expected) throw new Error("The journey's battles are missing or out of order");
+  if (fought.join() !== expected)
+    throw new Error("The journey's battles are missing or out of order");
   return story;
 }

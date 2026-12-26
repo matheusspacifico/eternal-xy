@@ -25,15 +25,16 @@ const fighter = (name: string, types: TypeName[], moves: TeamMove[], extra = {})
   ...extra,
 });
 
-const talonflame = fighter("Talonflame", ["Fire", "Flying"], [
-  move("Acrobatics", "Flying", 55),
-  move("Flare Blitz", "Fire", 120),
-  move("Roost", "Flying", 0),
-]);
-const breloom = fighter("Breloom", ["Grass", "Fighting"], [
-  move("Seed Bomb", "Grass"),
-  move("Rock Tomb", "Rock", 60),
-]);
+const talonflame = fighter(
+  "Talonflame",
+  ["Fire", "Flying"],
+  [move("Acrobatics", "Flying", 55), move("Flare Blitz", "Fire", 120), move("Roost", "Flying", 0)],
+);
+const breloom = fighter(
+  "Breloom",
+  ["Grass", "Fighting"],
+  [move("Seed Bomb", "Grass"), move("Rock Tomb", "Rock", 60)],
+);
 
 describe("team matchups", () => {
   it("weighs power against effectiveness when picking a move", () => {

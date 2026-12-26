@@ -1,4 +1,10 @@
-import type { Area, AreaSection, Encounter, EncounterTable, PlaceKind } from "../../../src/lib/game/model.ts";
+import type {
+  Area,
+  AreaSection,
+  Encounter,
+  EncounterTable,
+  PlaceKind,
+} from "../../../src/lib/game/model.ts";
 import { requireSpecies, slugify } from "../lib/dex.ts";
 import type { GameData, GameHorde, GameSlot, GameTableName } from "../lib/game.ts";
 import type { RawArea, RawMethod } from "../parsers/wild.ts";
@@ -60,7 +66,10 @@ export function buildAreas(
       const documented = findDocumented(area, zone);
       const built: EncounterTable[] = [];
 
-      for (const [key, defaultLabel] of Object.entries(METHOD_LABELS) as [GameTableName, string][]) {
+      for (const [key, defaultLabel] of Object.entries(METHOD_LABELS) as [
+        GameTableName,
+        string,
+      ][]) {
         const slots = tables[key];
         if (!slots) continue;
         const label = zone.labels?.[key] ?? defaultLabel;
@@ -150,7 +159,10 @@ function findDocumented(area: RawArea, zone: ZoneInfo): RawMethod[] {
     const match = merged.findIndex((m) => m.method === method.method);
     if (match < 0) merged.push(method);
     else if (sum(merged[match]!) + sum(method) === 100) {
-      merged[match] = { ...method, encounters: [...method.encounters, ...merged[match]!.encounters] };
+      merged[match] = {
+        ...method,
+        encounters: [...method.encounters, ...merged[match]!.encounters],
+      };
     }
   }
   return merged;

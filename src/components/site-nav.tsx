@@ -35,7 +35,7 @@ export function SiteNav({ className }: { className?: string }) {
 
   return (
     <nav aria-label="Sections" className={className}>
-      <ul ref={list} className="relative flex gap-1 overflow-x-auto [scrollbar-width:none]">
+      <ul ref={list} className="relative flex [scrollbar-width:none] gap-1 overflow-x-auto">
         {SECTIONS.map(({ href, label }) => {
           const current = isCurrent(href, pathname);
           return (

@@ -20,7 +20,13 @@
   { "zone": 305, "area": "reflection-cave", "section": "1F", "labels": { "grass": "Cave" } },
   { "zone": 306, "area": "reflection-cave", "section": "B1F", "labels": { "grass": "Cave" } },
   { "zone": 307, "area": "reflection-cave", "section": "B2F", "labels": { "grass": "Cave" } },
-  { "zone": 308, "area": "reflection-cave", "section": "B2F, hidden mirror room", "docSection": "B2F - Alakazite Room", "labels": { "grass": "Cave" } },
+  {
+    "zone": 308,
+    "area": "reflection-cave",
+    "section": "B2F, hidden mirror room",
+    "docSection": "B2F - Alakazite Room",
+    "labels": { "grass": "Cave" }
+  },
   { "zone": 172, "area": "shalour-city" },
   { "zone": 270, "area": "route-12" },
   { "zone": 357, "area": "azure-bay" },
@@ -33,22 +39,75 @@
   { "zone": 313, "area": "frost-cavern", "section": "Outside" },
   { "zone": 314, "area": "frost-cavern", "section": "1F", "labels": { "grass": "Cave" } },
   { "zone": 315, "area": "frost-cavern", "section": "2F", "labels": { "grass": "Cave" } },
-  { "zone": 316, "area": "frost-cavern", "section": "3F and Ice Rock room", "docSection": "3F & Ice Rock Room", "labels": { "grass": "Cave" } },
+  {
+    "zone": 316,
+    "area": "frost-cavern",
+    "section": "3F and Ice Rock room",
+    "docSection": "3F & Ice Rock Room",
+    "labels": { "grass": "Cave" }
+  },
   { "zone": 278, "area": "route-17", "labels": { "rough": "Snow" } },
   { "zone": 279, "area": "route-18" },
   { "zone": 343, "area": "terminus-cave", "section": "1F", "labels": { "grass": "Cave" } },
-  { "zone": 344, "area": "terminus-cave", "section": "B1F", "docSection": "B1F (Both Rooms)", "labels": { "grass": "Cave" } },
+  {
+    "zone": 344,
+    "area": "terminus-cave",
+    "section": "B1F",
+    "docSection": "B1F (Both Rooms)",
+    "labels": { "grass": "Cave" }
+  },
   { "zone": 345, "area": "terminus-cave", "section": "B2F", "labels": { "grass": "Cave" } },
-  { "zone": 348, "area": "terminus-cave", "section": "Small room on 1F, entered from Route 18", "docSection": "Small Room, 1F (accessible from Route 18)", "labels": { "grass": "Cave" } },
-  { "zone": 347, "area": "terminus-cave", "section": "Small room on B1F, entered from Route 18", "docSection": "Small Room, B1F (accessible from Route 18)", "labels": { "grass": "Cave" } },
+  {
+    "zone": 348,
+    "area": "terminus-cave",
+    "section": "Small room on 1F, entered from Route 18",
+    "docSection": "Small Room, 1F (accessible from Route 18)",
+    "labels": { "grass": "Cave" }
+  },
+  {
+    "zone": 347,
+    "area": "terminus-cave",
+    "section": "Small room on B1F, entered from Route 18",
+    "docSection": "Small Room, B1F (accessible from Route 18)",
+    "labels": { "grass": "Cave" }
+  },
   { "zone": 38, "area": "couriway-town" },
   { "zone": 281, "area": "route-19", "labels": { "rough": "Shallow Water" } },
   { "zone": 282, "area": "route-20" },
   { "zone": 318, "area": "pokemon-village" },
   { "zone": 283, "area": "route-21" },
-  { "zone": 322, "area": "victory-road", "section": "First cave", "docSection": "1st Cave", "labels": { "grass": "Cave" } },
-  { "zone": 324, "area": "victory-road", "section": "Second cave", "docSection": "2nd Cave", "labels": { "grass": "Cave" } },
-  { "zone": 326, "area": "victory-road", "section": "Third cave", "docSection": "3rd Cave", "labels": { "grass": "Cave" } },
-  { "zone": 327, "area": "victory-road", "section": "Waterfall area", "docSection": "Waterfall Area" },
-  { "zone": 328, "area": "victory-road", "section": "Final cave", "docSection": "Final Cave", "labels": { "grass": "Cave" } }
+  {
+    "zone": 322,
+    "area": "victory-road",
+    "section": "First cave",
+    "docSection": "1st Cave",
+    "labels": { "grass": "Cave" }
+  },
+  {
+    "zone": 324,
+    "area": "victory-road",
+    "section": "Second cave",
+    "docSection": "2nd Cave",
+    "labels": { "grass": "Cave" }
+  },
+  {
+    "zone": 326,
+    "area": "victory-road",
+    "section": "Third cave",
+    "docSection": "3rd Cave",
+    "labels": { "grass": "Cave" }
+  },
+  {
+    "zone": 327,
+    "area": "victory-road",
+    "section": "Waterfall area",
+    "docSection": "Waterfall Area"
+  },
+  {
+    "zone": 328,
+    "area": "victory-road",
+    "section": "Final cave",
+    "docSection": "Final Cave",
+    "labels": { "grass": "Cave" }
+  }
 ]

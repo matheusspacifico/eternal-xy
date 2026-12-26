@@ -33,9 +33,7 @@ export function parseTrainers(lines: TextLine[]): RawTrainer[] {
   for (const [page, pageLines] of pages) {
     const titles = pageLines.filter((l) => l.size > TITLE_SIZE).map((l) => l.text);
     const body = pageLines.filter((l) => l.size <= TITLE_SIZE);
-    const starts = body.flatMap((line, i) =>
-      body[i + 1]?.text.startsWith("Level:") ? [i] : [],
-    );
+    const starts = body.flatMap((line, i) => (body[i + 1]?.text.startsWith("Level:") ? [i] : []));
     if (starts.length === 0) continue;
 
     const used = new Set<number>();

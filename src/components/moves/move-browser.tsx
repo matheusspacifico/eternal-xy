@@ -45,10 +45,12 @@ export function MoveBrowser({ moves }: { moves: MoveEntry[] }) {
     [moves, search, type, category, source, sort],
   );
 
-  const refine = <T,>(set: (value: T) => void) => (value: T) => {
-    set(value);
-    setShown(PAGE);
-  };
+  const refine =
+    <T,>(set: (value: T) => void) =>
+    (value: T) => {
+      set(value);
+      setShown(PAGE);
+    };
 
   return (
     <>
@@ -79,12 +81,17 @@ export function MoveBrowser({ moves }: { moves: MoveEntry[] }) {
       </div>
 
       <p role="status" className="mt-6 mb-2 text-muted">
-        {results.length === 0 ? "No moves match. Try removing a filter." : `${results.length} moves`}
+        {results.length === 0
+          ? "No moves match. Try removing a filter."
+          : `${results.length} moves`}
       </p>
 
       <ul className="divide-y divide-line">
         {results.slice(0, shown).map((move) => (
-          <li key={move.id} className="grid grid-cols-[1fr_auto] items-center gap-x-4 gap-y-1 py-2.5">
+          <li
+            key={move.id}
+            className="grid grid-cols-[1fr_auto] items-center gap-x-4 gap-y-1 py-2.5"
+          >
             <div className="flex flex-wrap items-center gap-x-3 gap-y-1">
               <Link href={`/moves/${move.id}`} className="font-bold hover:underline">
                 {move.name}
@@ -93,7 +100,10 @@ export function MoveBrowser({ moves }: { moves: MoveEntry[] }) {
               {move.machine && <span className="tnum text-sm text-muted">{move.machine}</span>}
             </div>
             <dl className="tnum row-span-2 flex gap-3 text-right text-sm sm:gap-5">
-              <Figure term="Power" value={move.category === "Status" ? "Status" : (move.power ?? "Varies")} />
+              <Figure
+                term="Power"
+                value={move.category === "Status" ? "Status" : (move.power ?? "Varies")}
+              />
               <Figure term="Hits" value={move.accuracy ? `${move.accuracy}%` : "Always"} />
               <Figure term="PP" value={move.pp} />
             </dl>

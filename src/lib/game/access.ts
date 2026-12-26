@@ -22,7 +22,9 @@ const WATERFALL = {
 
 /** When a table's Pokémon can first be met, which may be long after you first walk through. */
 export function tableAccess(area: Pick<Area, "chapter">, table: EncounterTable) {
-  const gate = /waterfall/i.test(table.requirement ?? "") ? WATERFALL : METHOD_CHAPTER[table.method];
+  const gate = /waterfall/i.test(table.requirement ?? "")
+    ? WATERFALL
+    : METHOD_CHAPTER[table.method];
   if (!gate || gate.chapter <= area.chapter) return { chapter: area.chapter, reason: null };
   return gate;
 }

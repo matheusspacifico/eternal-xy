@@ -34,9 +34,8 @@ export function EncounterTableView({ area, table }: { area: Area; table: Encount
       </ul>
       {trick && (
         <p className="mt-2 rounded-md bg-marker px-3 py-2 text-sm text-[#101b28]">
-          <b>Repel trick:</b> put a Pokémon at{" "}
-          {describeLead(trick.lead)}{" "}
-          first in your party and use a Repel. Only {getSpecies(trick.species).name} will appear.
+          <b>Repel trick:</b> put a Pokémon at {describeLead(trick.lead)} first in your party and
+          use a Repel. Only {getSpecies(trick.species).name} will appear.
         </p>
       )}
       {table.correction && (

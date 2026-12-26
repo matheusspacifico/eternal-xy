@@ -11,10 +11,9 @@ describe("type chart", () => {
     for (const defending of TYPES) {
       const taken = gen6.types.get(defending).damageTaken;
       for (const attacking of TYPES) {
-        expect(
-          effectiveness(attacking, [defending]),
-          `${attacking} against ${defending}`,
-        ).toBe(code[taken[attacking] as 0 | 1 | 2 | 3]);
+        expect(effectiveness(attacking, [defending]), `${attacking} against ${defending}`).toBe(
+          code[taken[attacking] as 0 | 1 | 2 | 3],
+        );
       }
     }
   });

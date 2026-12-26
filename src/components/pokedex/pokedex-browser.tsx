@@ -83,10 +83,12 @@ export function PokedexBrowser({ entries, battles }: PokedexBrowserProps) {
       .sort(compare(sort));
   }, [entries, search, types, latest, owned, sort, state.caught]);
 
-  const refine = <T,>(set: (value: T) => void) => (value: T) => {
-    set(value);
-    setShown(PAGE);
-  };
+  const refine =
+    <T,>(set: (value: T) => void) =>
+    (value: T) => {
+      set(value);
+      setShown(PAGE);
+    };
 
   return (
     <>
@@ -107,7 +109,11 @@ export function PokedexBrowser({ entries, battles }: PokedexBrowserProps) {
             <option value="caught">Caught</option>
             <option value="missing">Not caught</option>
           </Select>
-          <Select label="Sort by" value={sort} onChange={refine((value) => setSort(value as SortId))}>
+          <Select
+            label="Sort by"
+            value={sort}
+            onChange={refine((value) => setSort(value as SortId))}
+          >
             {SORTS.map(({ id, label }) => (
               <option key={id} value={id}>
                 {label}

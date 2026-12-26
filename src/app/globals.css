@@ -187,7 +187,11 @@
 
     &::after {
       width: 2px;
-      background: repeating-linear-gradient(to bottom, #ffffff 0 0.75rem, transparent 0.75rem 1.5rem);
+      background: repeating-linear-gradient(
+        to bottom,
+        #ffffff 0 0.75rem,
+        transparent 0.75rem 1.5rem
+      );
       opacity: 0.85;
     }
   }

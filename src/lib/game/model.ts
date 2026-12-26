@@ -4,12 +4,7 @@ import type { TypeName } from "./type-chart.ts";
 export type Stats = [number, number, number, number, number, number];
 
 export type GrowthRate =
-  | "slow"
-  | "medium-slow"
-  | "medium-fast"
-  | "fast"
-  | "erratic"
-  | "fluctuating";
+  "slow" | "medium-slow" | "medium-fast" | "fast" | "erratic" | "fluctuating";
 
 export interface Species {
   id: string;
@@ -195,15 +190,7 @@ export interface Battle {
 export type BattleFormat = "Single" | "Double" | "Triple" | "Rotation" | "Multi";
 
 export type ItemCategory =
-  | "mega-stone"
-  | "machine"
-  | "evolution"
-  | "held"
-  | "berry"
-  | "gem"
-  | "fossil"
-  | "key"
-  | "other";
+  "mega-stone" | "machine" | "evolution" | "held" | "berry" | "gem" | "fossil" | "key" | "other";
 
 export interface ItemSource {
   /** Town, route or "Wild Pansear". */

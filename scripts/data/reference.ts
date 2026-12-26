@@ -133,6 +133,9 @@ const target = join(import.meta.dirname, "../../data/reference/pokeapi.json");
 await writeFile(target, `${JSON.stringify(reference)}\n`);
 console.log(
   Object.entries(reference)
-    .map(([key, value]) => `${key}: ${typeof value === "string" ? value.slice(0, 8) : Object.keys(value).length}`)
+    .map(
+      ([key, value]) =>
+        `${key}: ${typeof value === "string" ? value.slice(0, 8) : Object.keys(value).length}`,
+    )
     .join("\n"),
 );

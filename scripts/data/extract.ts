@@ -24,10 +24,20 @@ const [trainers, wild, items, evolutions, pokemonChanges, levelUp] = await Promi
   readFile(source("Level Up Moves, Legal.txt"), "utf16le").then(parseLevelUp),
 ]);
 
-const outputs = { trainers, wild, items, evolutions, "pokemon-changes": pokemonChanges, "level-up": levelUp };
+const outputs = {
+  trainers,
+  wild,
+  items,
+  evolutions,
+  "pokemon-changes": pokemonChanges,
+  "level-up": levelUp,
+};
 
 for (const [name, value] of Object.entries(outputs)) {
-  await writeFile(join(ROOT, "data/extracted", `${name}.json`), `${JSON.stringify(value, null, 2)}\n`);
+  await writeFile(
+    join(ROOT, "data/extracted", `${name}.json`),
+    `${JSON.stringify(value, null, 2)}\n`,
+  );
   const count = Array.isArray(value) ? value.length : Object.keys(value).length;
   console.log(`${name.padEnd(16)} ${count}`);
 }

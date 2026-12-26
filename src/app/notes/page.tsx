@@ -28,9 +28,9 @@ export default function NotesPage() {
           trade to evolve.
         </p>
         <p>
-          The Rebalanced and Insanity versions change stats, moves, and teams on top of that. None of
-          those changes appear here, including the whole Move Changes document and the stat tables in
-          Pokémon Changes.
+          The Rebalanced and Insanity versions change stats, moves, and teams on top of that. None
+          of those changes appear here, including the whole Move Changes document and the stat
+          tables in Pokémon Changes.
         </p>
       </Section>
 
@@ -110,9 +110,9 @@ export default function NotesPage() {
           <Level value="3">A little better. Nobody is sure exactly how.</Level>
           <Level value="5">Used by a few early battles, such as the first one with Sycamore.</Level>
           <Level value="7">
-            Goes for super-effective attacks and likes to raise its stats when it can&apos;t knock you
-            out in two hits. In harsh sunlight it almost always picks Solar Beam, even when another
-            move would hurt more.
+            Goes for super-effective attacks and likes to raise its stats when it can&apos;t knock
+            you out in two hits. In harsh sunlight it almost always picks Solar Beam, even when
+            another move would hurt more.
           </Level>
           <Level value="135">The same as 7, for battles with more than one Pokémon a side.</Level>
         </dl>
@@ -124,8 +124,8 @@ export default function NotesPage() {
 
       <Section id="corrections" title="Where the creator's PDFs are wrong">
         <p>
-          The numbers here come from the hack&apos;s own data files, which settle any doubt. These are
-          the places where the documents say something else.
+          The numbers here come from the hack&apos;s own data files, which settle any doubt. These
+          are the places where the documents say something else.
         </p>
         <Corrections />
       </Section>
@@ -143,9 +143,15 @@ export default function NotesPage() {
             . The area screenshots and trainer art come from those documents.
           </li>
           <li>
-            Gen 6 data comes from <a href="https://github.com/pkmn/ps" className="link">@pkmn/dex</a>{" "}
-            and <a href="https://pokeapi.co" className="link">PokéAPI</a>, which also hosts the
-            sprites and official artwork.
+            Gen 6 data comes from{" "}
+            <a href="https://github.com/pkmn/ps" className="link">
+              @pkmn/dex
+            </a>{" "}
+            and{" "}
+            <a href="https://pokeapi.co" className="link">
+              PokéAPI
+            </a>
+            , which also hosts the sprites and official artwork.
           </li>
           <li>
             Type icons are by{" "}
@@ -209,7 +215,11 @@ function Corrections() {
     battle.variants.flatMap(({ party }) =>
       party
         .filter((member) => member.correction)
-        .map((member) => ({ battle, name: getSpecies(member.species).name, pdf: member.correction })),
+        .map((member) => ({
+          battle,
+          name: getSpecies(member.species).name,
+          pdf: member.correction,
+        })),
     ),
   );
 

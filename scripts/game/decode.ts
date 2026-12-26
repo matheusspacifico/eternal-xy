@@ -253,5 +253,7 @@ const output = { species, levelUp, evolutions, trainers, encounters, prices };
 const target = join(import.meta.dirname, "../../data/extracted/game.json");
 writeFileSync(target, `${JSON.stringify(output)}\n`);
 for (const [key, value] of Object.entries(output)) {
-  console.log(`${key.padEnd(12)} ${Array.isArray(value) ? value.length : Object.keys(value).length}`);
+  console.log(
+    `${key.padEnd(12)} ${Array.isArray(value) ? value.length : Object.keys(value).length}`,
+  );
 }

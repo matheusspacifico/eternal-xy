@@ -5,7 +5,13 @@ import type { TypeName } from "@/lib/game/type-chart";
  * The planner needs every Pokémon's moves, so its data travels as one file of tuples in which
  * moves are referred to by position. That keeps it around a tenth of the size of plain objects.
  */
-type PackedMove = [id: string, name: string, type: TypeName, category: 0 | 1 | 2, power: number | null];
+type PackedMove = [
+  id: string,
+  name: string,
+  type: TypeName,
+  category: 0 | 1 | 2,
+  power: number | null,
+];
 type PackedSpecies = [
   id: string,
   name: string,
@@ -14,7 +20,14 @@ type PackedSpecies = [
   abilities: string[],
   moves: number[],
 ];
-type PackedMega = [baseId: string, name: string, sprite: number, types: TypeName[], ability: string, stone: string];
+type PackedMega = [
+  baseId: string,
+  name: string,
+  sprite: number,
+  types: TypeName[],
+  ability: string,
+  stone: string,
+];
 type Named = [id: string, name: string];
 
 export interface PackedTeamData {

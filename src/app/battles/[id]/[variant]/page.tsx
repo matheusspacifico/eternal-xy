@@ -10,7 +10,9 @@ type Props = PageProps<"/battles/[id]/[variant]">;
 export const generateStaticParams = () =>
   battles
     .filter((battle) => battle.variants.length > 1)
-    .flatMap((battle) => battle.variants.map((variant) => ({ id: battle.id, variant: variant.id })));
+    .flatMap((battle) =>
+      battle.variants.map((variant) => ({ id: battle.id, variant: variant.id })),
+    );
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const battle = findBattle((await params).id);

@@ -87,7 +87,9 @@ export function buildSpecies(game: GameData, reference: Reference): Species[] {
     if (!data) throw new Error(`No game data for ${species.name}`);
     checkUnchanged(species, data);
 
-    const [first, second, hidden] = data.abilities.map((name) => slugify(requireAbility(name).name));
+    const [first, second, hidden] = data.abilities.map((name) =>
+      slugify(requireAbility(name).name),
+    );
     const abilities = [...new Set([first!, second!])];
     const vanilla = [species.abilities["0"], species.abilities["1"]]
       .filter((name) => name !== undefined && name !== "")
@@ -122,7 +124,8 @@ export function buildSpecies(game: GameData, reference: Reference): Species[] {
 /** Some species carry the same item in their 5% and 1% slots. */
 function mergeHeldItems(slots: GameSpecies["heldItems"]): HeldItem[] {
   const rates = new Map<string, number>();
-  for (const { item, rate } of slots) rates.set(itemId(item), (rates.get(itemId(item)) ?? 0) + rate);
+  for (const { item, rate } of slots)
+    rates.set(itemId(item), (rates.get(itemId(item)) ?? 0) + rate);
   return [...rates].map(([item, rate]) => ({ item, rate }));
 }
 

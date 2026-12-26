@@ -177,7 +177,9 @@ export function listWarnings(
       const abilities = mega ? [...member.abilities, mega.abilities[0]!] : member.abilities;
       const reasons = [
         ...(rule.items?.includes(member.item ?? "") ? [nameOf("item", member.item!)] : []),
-        ...abilities.filter((id) => rule.abilities?.includes(id)).map((id) => nameOf("ability", id)),
+        ...abilities
+          .filter((id) => rule.abilities?.includes(id))
+          .map((id) => nameOf("ability", id)),
         ...member.moves.filter((id) => rule.moves?.includes(id)).map((id) => nameOf("move", id)),
       ];
       return reasons.length > 0 ? [{ opponent: i, because: reasons.join(", ") }] : [];

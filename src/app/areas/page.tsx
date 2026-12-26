@@ -33,7 +33,11 @@ export default function AreasPage() {
         can&apos;t find anywhere earlier.
       </p>
       {CHAPTERS.map((chapter) => (
-        <section key={chapter.number} aria-labelledby={`chapter-${chapter.number}`} className="mt-10">
+        <section
+          key={chapter.number}
+          aria-labelledby={`chapter-${chapter.number}`}
+          className="mt-10"
+        >
           <h2 id={`chapter-${chapter.number}`} className="border-t-4 border-ink pt-3 text-2xl">
             Chapter {chapter.number}: {chapter.title}
           </h2>
@@ -86,7 +90,11 @@ function Sprites({ label, finds, small }: { label: string; finds: Find[]; small?
             title={species.name}
             className="block rounded-md hover:bg-panel"
           >
-            <Sprite id={species.sprite} alt={species.name} className={small ? "size-8" : "size-11"} />
+            <Sprite
+              id={species.sprite}
+              alt={species.name}
+              className={small ? "size-8" : "size-11"}
+            />
           </Link>
         </li>
       ))}

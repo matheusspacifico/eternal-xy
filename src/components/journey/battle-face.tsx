@@ -12,7 +12,9 @@ interface BattleFaceProps {
 export function BattleFace({ art, ace, className }: BattleFaceProps) {
   if (art) return <TrainerFace art={art} className={className} />;
   return (
-    <span className={cn("grid size-14 shrink-0 place-items-center rounded-full bg-sunken", className)}>
+    <span
+      className={cn("grid size-14 shrink-0 place-items-center rounded-full bg-sunken", className)}
+    >
       <Sprite id={ace} className="size-4/5" />
     </span>
   );

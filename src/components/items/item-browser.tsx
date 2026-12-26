@@ -124,7 +124,13 @@ function ItemRow({ item }: { item: ItemEntry }) {
       <div className="flex gap-3">
         <span className="grid size-10 shrink-0 place-items-center">
           {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img src={`/items/${item.id}.webp`} alt="" loading="lazy" decoding="async" className="size-9 object-contain [image-rendering:pixelated]" />
+          <img
+            src={`/items/${item.id}.webp`}
+            alt=""
+            loading="lazy"
+            decoding="async"
+            className="size-9 object-contain [image-rendering:pixelated]"
+          />
         </span>
         <div>
           <h3 className="text-lg">{item.name}</h3>

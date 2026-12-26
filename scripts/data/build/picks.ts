@@ -122,9 +122,7 @@ export function findPicks(battle: Battle, party: PartyMember[], data: PickData):
     const species = requireSpecies(member.mega ?? member.species);
     const pokemon = new CalcPokemon(gen, calcName(member.mega ?? member.species), {
       level: member.level,
-      ability: member.mega
-        ? species.abilities["0"]
-        : requireAbility(member.abilities[0]!).name,
+      ability: member.mega ? species.abilities["0"] : requireAbility(member.abilities[0]!).name,
       item: member.item ? data.items.find((item) => item.id === member.item)!.name : undefined,
       nature: "Serious",
       evs: {},
@@ -248,7 +246,9 @@ function knownMoves(id: string, chapter: number, level: number, data: PickData):
   const { levelUp, machines } = data.learnsets[id]!;
   const buyable = new Set(
     data.items
-      .filter((i) => i.category === "machine" && i.sources.some((s) => (s.chapter ?? 99) <= chapter))
+      .filter(
+        (i) => i.category === "machine" && i.sources.some((s) => (s.chapter ?? 99) <= chapter),
+      )
       .map((item) => item.id),
   );
   return [
@@ -291,7 +291,7 @@ function ownedBefore(battle: Battle, level: number, data: PickData): Map<string,
     if (reached && !owned.has(species)) owned.set(species, { from: species, place });
   }
 
-  for (let grown = true; grown; ) {
+  for (let grown = true; grown;) {
     grown = false;
     for (const evolution of data.evolutions) {
       const origin = owned.get(evolution.from);

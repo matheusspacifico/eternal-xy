@@ -33,9 +33,7 @@ export function BeatenToggle({ battleId, name, implies, className }: BeatenToggl
       }
       className={cn(
         "inline-flex min-h-10 items-center gap-2 rounded-md px-3 font-bold ring-2 ring-inset",
-        beaten
-          ? "bg-ink text-ground ring-ink"
-          : "bg-panel ring-line hover:ring-link",
+        beaten ? "bg-ink text-ground ring-ink" : "bg-panel ring-line hover:ring-link",
         className,
       )}
     >
@@ -48,10 +46,19 @@ export function BeatenToggle({ battleId, name, implies, className }: BeatenToggl
 
 export function CheckIcon({ checked }: { checked: boolean }) {
   return (
-    <svg viewBox="0 0 20 20" aria-hidden="true" className="size-5 shrink-0 fill-none stroke-current">
+    <svg
+      viewBox="0 0 20 20"
+      aria-hidden="true"
+      className="size-5 shrink-0 fill-none stroke-current"
+    >
       <circle cx="10" cy="10" r="8" strokeWidth="2" />
       {checked && (
-        <path d="m6.200 10.300 2.600 2.600 5-5.400" strokeWidth="2.500" strokeLinecap="round" strokeLinejoin="round" />
+        <path
+          d="m6.200 10.300 2.600 2.600 5-5.400"
+          strokeWidth="2.500"
+          strokeLinecap="round"
+          strokeLinejoin="round"
+        />
       )}
     </svg>
   );

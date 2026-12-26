@@ -11,9 +11,7 @@
         "place": "Aquacorde Town",
         "kind": "town",
         "note": "Buy a few Cherish Balls before you leave. The very first wild Pokémon on Route 2 is a one-time Torchic with Speed Boost, holding a Blazikenite.",
-        "gets": [
-          "Chespin, Fennekin or Froakie, holding a Big Nugget that sells for ₽10,000"
-        ]
+        "gets": ["Chespin, Fennekin or Froakie, holding a Big Nugget that sells for ₽10,000"]
       },
       {
         "battle": "shauna-1"
@@ -77,9 +75,7 @@
       {
         "place": "Camphrier Town",
         "kind": "town",
-        "gets": [
-          "TM46 Thief, from the girl by the servers in Cassius's house"
-        ]
+        "gets": ["TM46 Thief, from the girl by the servers in Cassius's house"]
       },
       {
         "area": "route-6",
@@ -150,9 +146,7 @@
         "place": "Geosenge Town",
         "kind": "town",
         "note": "From two badges on, every Poké Mart also sells Ability Capsules for ₽1,000.",
-        "gets": [
-          "TM66 Payback, from the man by the fitting room in the Pokémon Center"
-        ]
+        "gets": ["TM66 Payback, from the man by the fitting room in the Pokémon Center"]
       },
       {
         "battle": "korrina-1"
@@ -205,9 +199,7 @@
       },
       {
         "area": "azure-bay",
-        "gets": [
-          "Ampharosite, from the old man on the small island in the south"
-        ],
+        "gets": ["Ampharosite, from the old man on the small island in the south"],
         "optional": true
       },
       {
@@ -263,15 +255,11 @@
         "place": "Lysandre Café",
         "kind": "landmark",
         "note": "Visit it after the gym, or the gate to Route 14 stays shut. From five badges on, every Poké Mart sells eight Mega Stones for ₽25,000 each.",
-        "gets": [
-          "King's Rock, from Lysandre"
-        ]
+        "gets": ["King's Rock, from Lysandre"]
       },
       {
         "area": "route-14",
-        "gets": [
-          "TM06 Toxic, from the Hex Maniac staring at the swamp"
-        ]
+        "gets": ["TM06 Toxic, from the Hex Maniac staring at the swamp"]
       },
       {
         "battle": "rival-route-14"
@@ -293,9 +281,7 @@
       {
         "place": "Poké Ball Factory",
         "kind": "landmark",
-        "gets": [
-          "Master Ball and Big Nugget, after the battle"
-        ]
+        "gets": ["Master Ball and Big Nugget, after the battle"]
       },
       {
         "battle": "celosia-1"
@@ -313,24 +299,18 @@
       {
         "area": "route-16",
         "note": "Reach it through the gate on North Boulevard in Lumiose City, or push the boulder at the end of Route 15.",
-        "gets": [
-          "Super Rod, from the fisherman in the hut at the Lumiose end"
-        ],
+        "gets": ["Super Rod, from the fisherman in the hut at the Lumiose end"],
         "optional": true
       },
       {
         "place": "Dendemille Town",
         "kind": "town",
         "note": "The Move Reminder lives here. The hack gave 270 Pokémon extra level 1 moves, and each one costs a Heart Scale to relearn. Luvdisc always hold one.",
-        "gets": [
-          "TM42 Facade, from the boy south-west of the windmill"
-        ]
+        "gets": ["TM42 Facade, from the boy south-west of the windmill"]
       },
       {
         "area": "frost-cavern",
-        "gets": [
-          "Abomasite, from the Abomasnow on 3F after the battle"
-        ]
+        "gets": ["Abomasite, from the Abomasnow on 3F after the battle"]
       },
       {
         "battle": "mable-1"
@@ -361,9 +341,7 @@
         "place": "Lysandre Labs",
         "kind": "landmark",
         "note": "Enter through Lysandre Café in Lumiose City. The beds on the west side of B1F heal your team.",
-        "gets": [
-          "TM12 Taunt, from the Grunt in the room with the beds"
-        ]
+        "gets": ["TM12 Taunt, from the Grunt in the room with the beds"]
       },
       {
         "battle": "lysandre-1"
@@ -399,25 +377,19 @@
       },
       {
         "area": "terminus-cave",
-        "gets": [
-          "TM30 Shadow Ball, at the bottom of the spiral pit on B2F"
-        ],
+        "gets": ["TM30 Shadow Ball, at the bottom of the spiral pit on B2F"],
         "optional": true
       },
       {
         "area": "couriway-town",
-        "gets": [
-          "TM89 U-turn, from the old woman on the station platform"
-        ]
+        "gets": ["TM89 U-turn, from the old woman on the station platform"]
       },
       {
         "battle": "sycamore-2"
       },
       {
         "area": "route-19",
-        "gets": [
-          "HM05 Waterfall, from Shauna after the three battles on the bridge"
-        ]
+        "gets": ["HM05 Waterfall, from Shauna after the three battles on the bridge"]
       },
       {
         "battle": "shauna-2"
@@ -432,9 +404,7 @@
         "place": "Snowbelle City",
         "kind": "town",
         "note": "The right-hand Poké Mart clerk sells Life Orbs, Assault Vests, Flame Orbs and Toxic Orbs for ₽5,000 each, and the three Choice items for ₽10,000 each.",
-        "gets": [
-          "Bisharp at level 50, traded for a Jigglypuff in the north-west house"
-        ]
+        "gets": ["Bisharp at level 50, traded for a Jigglypuff in the north-west house"]
       },
       {
         "area": "route-20"
@@ -454,9 +424,7 @@
       {
         "area": "route-22",
         "note": "Go back with Surf and Waterfall for the flowers below the falls, where Deoxys is a 1% encounter.",
-        "gets": [
-          "TM26 Earthquake, past the three-boulder puzzle"
-        ],
+        "gets": ["TM26 Earthquake, past the three-boulder puzzle"],
         "optional": true
       },
       {
@@ -466,9 +434,7 @@
       {
         "area": "victory-road",
         "note": "You need Surf and Strength to get through.",
-        "gets": [
-          "TM02 Dragon Claw, up the waterfall in the last outdoor stretch"
-        ]
+        "gets": ["TM02 Dragon Claw, up the waterfall in the last outdoor stretch"]
       },
       {
         "battle": "rival-victory-road"

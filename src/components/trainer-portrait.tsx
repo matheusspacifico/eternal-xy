@@ -29,7 +29,10 @@ export function TrainerFace({ art, className }: { art: string; className?: strin
   const [x, y, zoom] = FACES[art] ?? [50, 15, 2];
   return (
     <span
-      className={cn("relative block size-14 shrink-0 overflow-hidden rounded-full bg-sunken", className)}
+      className={cn(
+        "relative block size-14 shrink-0 overflow-hidden rounded-full bg-sunken",
+        className,
+      )}
     >
       {/* eslint-disable-next-line @next/next/no-img-element */}
       <img

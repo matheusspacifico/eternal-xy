@@ -28,12 +28,7 @@ export function DefenceLab({ roster }: { roster: RosterEntry[] }) {
 
   return (
     <div className="grid gap-6 lg:grid-cols-[3fr_2fr]">
-      <TypePicker
-        legend="Pick one or two types."
-        selected={types}
-        limit={2}
-        onChange={setTypes}
-      />
+      <TypePicker legend="Pick one or two types." selected={types} limit={2} onChange={setTypes} />
       <div aria-live="polite" className="rounded-xl bg-panel p-4 sm:p-5">
         {types.length === 0 ? (
           <p className="text-muted">Pick a type to see what it is weak to.</p>

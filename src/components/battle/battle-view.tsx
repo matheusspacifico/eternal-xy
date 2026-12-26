@@ -17,7 +17,8 @@ import { Artwork } from "@/components/pokemon-image";
 const FORMAT_NOTES: Partial<Record<Battle["format"], string>> = {
   Double: "Double Battle: two on two, so spread moves such as Heat Wave hit both of yours.",
   Triple: "Triple Battle: three on three, and only the middle Pokémon can reach every opponent.",
-  Rotation: "Rotation Battle: three in the ring, one fighting, and either side can rotate each turn.",
+  Rotation:
+    "Rotation Battle: three in the ring, one fighting, and either side can rotate each turn.",
 };
 
 /** The full plan for one battle. Rival battles come in six versions of this page. */
@@ -101,7 +102,9 @@ export function BattleView({ battle, variant }: { battle: Battle; variant: Battl
         <h2 id="team" className="text-2xl">
           The team
         </h2>
-        <p className="mt-1 text-muted">In the order they are sent out, unless a matchup changes it.</p>
+        <p className="mt-1 text-muted">
+          In the order they are sent out, unless a matchup changes it.
+        </p>
         <div className="mt-4 grid items-start gap-4 lg:grid-cols-2">
           {party.map((opponent, i) => (
             <PartyCard key={i} opponent={opponent} anchor={`slot-${i + 1}`} />
@@ -135,9 +138,7 @@ function Neighbours({ battle }: { battle: Battle }) {
   const order = battles.indexOf(battle);
   return (
     <nav aria-label="Other battles" className="mt-12 flex flex-wrap justify-between gap-4">
-      {battles[order - 1] && (
-        <NeighbourLink battle={battles[order - 1]!} label="Previous battle" />
-      )}
+      {battles[order - 1] && <NeighbourLink battle={battles[order - 1]!} label="Previous battle" />}
       {battles[order + 1] && <NeighbourLink battle={battles[order + 1]!} label="Next battle" />}
     </nav>
   );

@@ -73,7 +73,7 @@ function computeFirstChapters(): Map<string, number> {
     first.set(id, chapters.length > 0 ? Math.min(...chapters) : Infinity);
   }
 
-  for (let changed = true; changed; ) {
+  for (let changed = true; changed;) {
     changed = false;
     const improve = (id: string, chapter: number) => {
       if (chapter >= first.get(id)!) return;

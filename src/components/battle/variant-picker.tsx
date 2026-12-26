@@ -93,7 +93,9 @@ function Choice<T extends string>({ label, options, selected, pathFor, onPick }:
               aria-current={option.id === selected ? "true" : undefined}
               className={cn(
                 "block rounded-md px-3 py-1.5 font-bold",
-                option.id === selected ? "bg-ink text-ground" : "bg-sunken hover:ring-2 hover:ring-link",
+                option.id === selected
+                  ? "bg-ink text-ground"
+                  : "bg-sunken hover:ring-2 hover:ring-link",
               )}
             >
               {option.label}

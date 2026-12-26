@@ -43,7 +43,11 @@ export function ThemeToggle() {
       aria-label={dark ? "Switch to light theme" : "Switch to dark theme"}
       className="grid size-10 shrink-0 place-items-center rounded-md hover:bg-sunken"
     >
-      <svg viewBox="0 0 24 24" aria-hidden="true" className="size-5 fill-none stroke-current stroke-2">
+      <svg
+        viewBox="0 0 24 24"
+        aria-hidden="true"
+        className="size-5 fill-none stroke-current stroke-2"
+      >
         {dark ? (
           <>
             <circle cx="12" cy="12" r="4.5" />
@@ -53,7 +57,10 @@ export function ThemeToggle() {
             />
           </>
         ) : (
-          <path strokeLinejoin="round" d="M20 14.500A8.500 8.500 0 0 1 9.500 4a8.500 8.500 0 1 0 10.500 10.500Z" />
+          <path
+            strokeLinejoin="round"
+            d="M20 14.500A8.500 8.500 0 0 1 9.500 4a8.500 8.500 0 1 0 10.500 10.500Z"
+          />
         )}
       </svg>
     </button>

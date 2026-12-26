@@ -82,7 +82,13 @@ for (const folder of ["sprites", "artwork", "items"]) {
 async function worker() {
   for (let job = jobs.pop(); job; job = jobs.pop()) {
     const target = join(ROOT, "public", job.target);
-    if (await access(target).then(() => true, () => false)) continue;
+    if (
+      await access(target).then(
+        () => true,
+        () => false,
+      )
+    )
+      continue;
     try {
       await writeFile(target, await job.convert(await download(job.url)).toBuffer());
       saved++;

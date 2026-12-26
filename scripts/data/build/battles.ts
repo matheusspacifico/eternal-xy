@@ -5,7 +5,14 @@ import type {
   PartyMember,
   Starter,
 } from "../../../src/lib/game/model.ts";
-import { dex, requireAbility, requireItem, requireMove, requireSpecies, slugify } from "../lib/dex.ts";
+import {
+  dex,
+  requireAbility,
+  requireItem,
+  requireMove,
+  requireSpecies,
+  slugify,
+} from "../lib/dex.ts";
 import type { GameData, GamePartyMember } from "../lib/game.ts";
 import type { RawPartyMember, RawTrainer } from "../parsers/trainers.ts";
 import { gameSpeciesId } from "./species.ts";
@@ -74,7 +81,8 @@ export function buildBattles(info: BattleInfo[], game: GameData, docs: RawTraine
     };
   });
 
-  if (docByTitle.size > 0) throw new Error(`Unused PDF teams: ${[...docByTitle.keys()].join(", ")}`);
+  if (docByTitle.size > 0)
+    throw new Error(`Unused PDF teams: ${[...docByTitle.keys()].join(", ")}`);
   return battles;
 }
 

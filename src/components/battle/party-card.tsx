@@ -56,7 +56,11 @@ export function PartyCard({ opponent, anchor }: { opponent: Opponent; anchor: st
       </ul>
 
       <dl className="mt-4 space-y-2 text-sm">
-        <Trait term="Item" name={item?.name ?? "None"} href={item ? `/items#${item.id}` : undefined}>
+        <Trait
+          term="Item"
+          name={item?.name ?? "None"}
+          href={item ? `/items#${item.id}` : undefined}
+        >
           {item?.effect}
         </Trait>
         {abilities.map((ability, i) => (

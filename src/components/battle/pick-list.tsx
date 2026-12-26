@@ -25,7 +25,10 @@ export function PickList({ picks, party }: { picks: Pick[]; party: Opponent[] })
             <Sprite id={getSpecies(pick.species).sprite} className="size-16" />
             <div className="min-w-0 flex-1">
               <p className="flex flex-wrap items-center gap-x-3 gap-y-1">
-                <Link href={`/pokedex/${pick.species}`} className="text-lg font-bold hover:underline">
+                <Link
+                  href={`/pokedex/${pick.species}`}
+                  className="text-lg font-bold hover:underline"
+                >
                   {getSpecies(pick.species).name}
                 </Link>
                 <TypeChips types={getSpecies(pick.species).types} size="sm" />

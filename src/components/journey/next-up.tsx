@@ -87,7 +87,13 @@ export function NextUp({ chapters }: { chapters: JourneyChapter[] }) {
 
 type Journey = ReturnType<typeof useJourney>;
 
-function NextBattle({ next, state }: { next: NonNullable<Journey["next"]>; state: Journey["state"] }) {
+function NextBattle({
+  next,
+  state,
+}: {
+  next: NonNullable<Journey["next"]>;
+  state: Journey["state"];
+}) {
   const { battle, chapter } = next;
   const variant = pickVariant(battle, state);
   const href =
@@ -115,7 +121,9 @@ function NextBattle({ next, state }: { next: NonNullable<Journey["next"]>; state
         ))}
       </ul>
       {battle.lent ? (
-        <p className="mt-3">You fight with the Pokémon you are lent, so there is nothing to bring.</p>
+        <p className="mt-3">
+          You fight with the Pokémon you are lent, so there is nothing to bring.
+        </p>
       ) : (
         <>
           <p className="mt-3 mb-1.5 text-sm text-muted">Best types to bring</p>

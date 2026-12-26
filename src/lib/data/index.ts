@@ -124,7 +124,8 @@ for (const area of areas) {
 }
 
 // Areas are already in story order, and sort() keeps it for places that open together.
-for (const locations of locationsBySpecies.values()) locations.sort((a, b) => a.chapter - b.chapter);
+for (const locations of locationsBySpecies.values())
+  locations.sort((a, b) => a.chapter - b.chapter);
 
 /** Wild encounters, earliest available first. */
 export function wildLocations(id: string): WildLocation[] {

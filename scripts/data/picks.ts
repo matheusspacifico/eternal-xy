@@ -10,8 +10,7 @@ import type { Battle, Pick } from "../../src/lib/game/model.ts";
 import { battlesToPlan, findPicks, type PickData } from "./build/picks.ts";
 
 const DATA = join(import.meta.dirname, "../../src/data");
-const read = <T>(name: string) =>
-  JSON.parse(readFileSync(join(DATA, `${name}.json`), "utf8")) as T;
+const read = <T>(name: string) => JSON.parse(readFileSync(join(DATA, `${name}.json`), "utf8")) as T;
 
 const data: PickData = {
   species: read("species"),

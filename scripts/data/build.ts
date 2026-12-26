@@ -3,12 +3,7 @@ import { mkdir, readFile, writeFile } from "node:fs/promises";
 import { join } from "node:path";
 import { buildAreas, type AreaInfo, type ZoneInfo } from "./build/areas.ts";
 import { buildBattles, type BattleInfo } from "./build/battles.ts";
-import {
-  buildItems,
-  buildMachines,
-  type CuratedItem,
-  type CuratedMachine,
-} from "./build/items.ts";
+import { buildItems, buildMachines, type CuratedItem, type CuratedMachine } from "./build/items.ts";
 import { buildLearnsets, canonicalMove } from "./build/learnsets.ts";
 import { buildAbilities, buildMoves } from "./build/moves.ts";
 import { buildShops } from "./build/shops.ts";
@@ -82,7 +77,9 @@ const machines = buildMachines(
 );
 const otherItems = buildItems(
   [
-    ...shops.flatMap(({ stock }) => stock.map(({ item }) => item)).filter((id) => !(id in machineMoves)),
+    ...shops
+      .flatMap(({ stock }) => stock.map(({ item }) => item))
+      .filter((id) => !(id in machineMoves)),
     ...party.flatMap((member) => (member.item ? [member.item] : [])),
     ...species.flatMap((s) => s.heldItems.map(({ item }) => item)),
   ],
@@ -110,5 +107,7 @@ const outputs = {
 };
 for (const [name, value] of Object.entries(outputs)) {
   await writeFile(join(ROOT, "src/data", `${name}.json`), `${JSON.stringify(value)}\n`);
-  console.log(`${name.padEnd(14)} ${Array.isArray(value) ? value.length : Object.keys(value).length}`);
+  console.log(
+    `${name.padEnd(14)} ${Array.isArray(value) ? value.length : Object.keys(value).length}`,
+  );
 }

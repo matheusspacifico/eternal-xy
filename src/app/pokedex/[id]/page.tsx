@@ -111,7 +111,9 @@ async function PokemonById({ params }: Pick<Props, "params">) {
 
       <Section id="moves" title="Moves" className="mt-12">
         <p className="mb-5 text-muted">
-          <span className="rounded-[0.3em] bg-marker px-1 text-xs font-bold text-[#101b28]">New</span>{" "}
+          <span className="rounded-[0.3em] bg-marker px-1 text-xs font-bold text-[#101b28]">
+            New
+          </span>{" "}
           marks moves it never learned by level in X, Y, Omega Ruby or Alpha Sapphire.
         </p>
         <LevelUpMoves learnset={learnset} />

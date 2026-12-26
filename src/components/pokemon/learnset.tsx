@@ -8,7 +8,9 @@ export function LevelUpMoves({ learnset }: { learnset: Learnset }) {
   const natural = learnset.levelUp.filter(({ level }) => level > 1);
   const naturalIds = new Set(natural.map(({ move }) => move));
   // A level 1 move that also comes later isn't worth a Heart Scale.
-  const relearn = learnset.levelUp.filter(({ level, move }) => level === 1 && !naturalIds.has(move));
+  const relearn = learnset.levelUp.filter(
+    ({ level, move }) => level === 1 && !naturalIds.has(move),
+  );
 
   return (
     <div className="grid items-start gap-x-10 gap-y-8 lg:grid-cols-2">

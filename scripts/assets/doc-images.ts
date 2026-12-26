@@ -11,8 +11,7 @@ import type { RawArea } from "../data/parsers/wild.ts";
 import { slugify } from "../data/lib/dex.ts";
 
 const ROOT = join(import.meta.dirname, "../..");
-const json = async <T>(path: string) =>
-  JSON.parse(await readFile(join(ROOT, path), "utf8")) as T;
+const json = async <T>(path: string) => JSON.parse(await readFile(join(ROOT, path), "utf8")) as T;
 const pdf = async (name: string) =>
   getDocumentProxy(new Uint8Array(await readFile(join(ROOT, "sources", name))));
 

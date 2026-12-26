@@ -38,12 +38,15 @@ export function score(query: string, name: string): number {
 
 /** Forgives one wrong, missing, extra or swapped letter: "gyrados", "sceptlie". */
 function isNearMiss(query: string, name: string): boolean {
-  return name.split(" ").concat(name).some((word) => {
-    const target = word.slice(0, query.length + 1);
-    return [target, target.slice(0, -1), target.slice(0, -2)].some(
-      (candidate) => candidate.length >= 3 && withinOneEdit(query, candidate),
-    );
-  });
+  return name
+    .split(" ")
+    .concat(name)
+    .some((word) => {
+      const target = word.slice(0, query.length + 1);
+      return [target, target.slice(0, -1), target.slice(0, -2)].some(
+        (candidate) => candidate.length >= 3 && withinOneEdit(query, candidate),
+      );
+    });
 }
 
 function withinOneEdit(a: string, b: string): boolean {

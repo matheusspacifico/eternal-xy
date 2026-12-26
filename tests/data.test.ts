@@ -44,11 +44,15 @@ describe("wild encounters", () => {
   });
 
   it("puts every legendary with a 1% rate above the rest of its table", () => {
-    const xerneas = getArea("route-21").sections[0]!.tables.find((t) => t.method === "Purple Flowers")!;
+    const xerneas = getArea("route-21").sections[0]!.tables.find(
+      (t) => t.method === "Purple Flowers",
+    )!;
     const highest = Math.max(
       ...xerneas.encounters.filter((e) => e.rate > 1).map((e) => e.levels[1]),
     );
-    expect(xerneas.encounters.find((e) => e.species[0] === "xerneas")!.levels[0]).toBeGreaterThan(highest);
+    expect(xerneas.encounters.find((e) => e.species[0] === "xerneas")!.levels[0]).toBeGreaterThan(
+      highest,
+    );
   });
 });
 
@@ -64,14 +68,18 @@ describe("battles", () => {
   });
 
   it("knows Clemont's Rotom is the Wash form, which the document never says", () => {
-    const rotom = getBattle("clemont").variants[0]!.party.find((m) => m.species.startsWith("rotom"))!;
+    const rotom = getBattle("clemont").variants[0]!.party.find((m) =>
+      m.species.startsWith("rotom"),
+    )!;
     expect(rotom.species).toBe("rotom-wash");
     expect(getSpecies(rotom.species).types).toEqual(["Electric", "Water"]);
   });
 
   it("resolves mega stones to the right forme", () => {
     const megaOf = (battle: string) =>
-      getBattle(battle).variants[0]!.party.map((m) => m.mega).filter(Boolean);
+      getBattle(battle)
+        .variants[0]!.party.map((m) => m.mega)
+        .filter(Boolean);
     expect(megaOf("malva")).toEqual(["charizard-mega-y"]);
     expect(megaOf("drasna")).toEqual(["charizard-mega-x"]);
   });
