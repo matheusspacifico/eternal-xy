@@ -137,7 +137,12 @@ function Battle({ battle, state, won, isNext }: BattleProps) {
             </span>
           )}
           {isNext && (
-            <BeatenToggle battleId={battle.id} name={battle.name} implies={battle.implies} />
+            <BeatenToggle
+              battleId={battle.id}
+              name={battle.name}
+              implies={battle.implies}
+              movesOn
+            />
           )}
         </div>
       )}

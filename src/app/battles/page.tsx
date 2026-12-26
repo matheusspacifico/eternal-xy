@@ -125,7 +125,7 @@ function BattleRow({ battle }: { battle: Battle }) {
         battleId={battle.id}
         name={battle.name}
         implies={impliedWins(battle.id)}
-        className="justify-self-start"
+        className="md:contents md:[&>p]:col-span-full md:[&>p]:justify-self-end"
       />
     </div>
   );

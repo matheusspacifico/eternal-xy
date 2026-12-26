@@ -144,7 +144,7 @@ function NextBattle({
         >
           See the full plan
         </Link>
-        <BeatenToggle battleId={battle.id} name={battle.name} implies={battle.implies} />
+        <BeatenToggle battleId={battle.id} name={battle.name} implies={battle.implies} movesOn />
       </div>
     </>
   );
