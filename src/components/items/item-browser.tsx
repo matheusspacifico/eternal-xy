@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import { useCallback, useDeferredValue, useEffect, useMemo, useRef } from "react";
+import { NewBadge } from "@/components/new-badge";
 import { ResultCount, SearchField, Select } from "@/components/ui/fields";
 import { UntilRestored } from "@/components/ui/until-restored";
 import { useAnchor } from "@/lib/anchor";
@@ -117,6 +118,9 @@ export function ItemBrowser({ items, battles }: { items: ItemEntry[]; battles: S
           ? "No items match. Try removing a filter."
           : `${results.length} ${results.length === 1 ? "item" : "items"}`}
       </ResultCount>
+      <p className="text-muted">
+        <NewBadge /> marks a way to get it that the hack added.
+      </p>
       {CATEGORIES.map(({ id, title }) => {
         const inCategory = results.filter((item) => item.category === id);
         if (inCategory.length === 0) return null;
@@ -185,9 +189,10 @@ function ItemRow({ item, marked }: { item: ItemEntry; marked: boolean }) {
           <p key={i}>
             <b>{place}</b>
             {hack && (
-              <span className="ml-1.5 rounded-[0.3em] bg-marker px-1 text-xs font-bold text-[#101b28]">
-                New
-              </span>
+              <>
+                {" "}
+                <NewBadge />
+              </>
             )}
             . {detail}
             {chapter && <span className="text-sm text-muted"> {chapterLabel(chapter)}.</span>}
@@ -211,7 +216,7 @@ function Holders({ holders }: { holders: Holder[] }) {
     part.map(({ id, name, rate, area, chapter }, i) => (
       <span key={id}>
         {i > 0 && "; "}
-        <Link href={`/pokedex/${id}`} className="link">
+        <Link href={`/pokedex/${id}`} className="link py-0.5">
           {name}
         </Link>{" "}
         {rate === 100 ? "always" : `${rate}%`}{" "}
@@ -227,7 +232,7 @@ function Holders({ holders }: { holders: Holder[] }) {
       </p>
       {holders.length > HOLDERS_SHOWN && (
         <details>
-          <summary className="link inline-block text-sm">
+          <summary className="link inline-block py-1 text-sm">
             And {holders.length - HOLDERS_SHOWN} more
           </summary>
           <p>{list(holders.slice(HOLDERS_SHOWN))}.</p>

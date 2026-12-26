@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { NewBadge } from "@/components/new-badge";
 import { TypeChip } from "@/components/type-chip";
 import { getMove, machineMoves } from "@/lib/data";
 import type { Learnset, LevelUpMove, Move } from "@/lib/game/model";
@@ -93,7 +94,7 @@ function MoveTable({ first, rows }: { first: string; rows: Row[] }) {
             <tr key={i} className="border-t border-line">
               <td className="tnum py-1.5">
                 {href ? (
-                  <Link href={href} className="hover:underline">
+                  <Link href={href} className="py-1.5 hover:underline">
                     {label}
                   </Link>
                 ) : (
@@ -101,14 +102,10 @@ function MoveTable({ first, rows }: { first: string; rows: Row[] }) {
                 )}
               </td>
               <td className="pr-2">
-                <Link href={`/moves/${move.id}`} className="font-bold hover:underline">
+                <Link href={`/moves/${move.id}`} className="py-1.5 font-bold hover:underline">
                   {move.name}
-                </Link>
-                {entry.added && (
-                  <span className="ml-1.5 rounded-[0.3em] bg-marker px-1 text-xs font-bold text-[#101b28]">
-                    New
-                  </span>
-                )}
+                </Link>{" "}
+                {entry.added && <NewBadge />}
               </td>
               <td>
                 <TypeChip type={move.type} size="sm" />

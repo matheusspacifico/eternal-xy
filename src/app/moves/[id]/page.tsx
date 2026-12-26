@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Suspense, type ReactNode } from "react";
+import { NewBadge } from "@/components/new-badge";
 import { PageLoading } from "@/components/page-loading";
 import { Sprite } from "@/components/pokemon-image";
 import { TypeChip } from "@/components/type-chip";
@@ -11,6 +12,8 @@ import { isUsedByOpponent, learnersOf, type LevelLearner } from "@/lib/data/lear
 import type { Species } from "@/lib/game/model";
 
 type Props = PageProps<"/moves/[id]">;
+
+const hasNew = (learners: LevelLearner[]) => learners.some(({ added }) => added);
 
 export const generateStaticParams = () => moves.map(({ id }) => ({ id }));
 
@@ -67,6 +70,7 @@ async function MoveById({ params }: Pick<Props, "params">) {
       )}
       {byLevel.length > 0 && (
         <Section title="Learned by level">
+          {hasNew(byLevel) && <NewLegend />}
           <LearnerGrid learners={byLevel} showLevel />
         </Section>
       )}
@@ -75,6 +79,7 @@ async function MoveById({ params }: Pick<Props, "params">) {
           <p className="mb-3 text-muted">
             The Move Reminder in Dendemille Town can teach it to these for a Heart Scale.
           </p>
+          {hasNew(byReminder) && !hasNew(byLevel) && <NewLegend />}
           <LearnerGrid learners={byReminder} />
         </Section>
       )}
@@ -106,6 +111,15 @@ function Section({ title, children }: { title: string; children: ReactNode }) {
   );
 }
 
+function NewLegend() {
+  return (
+    <p className="mb-3 text-muted">
+      <NewBadge /> marks Pokémon that never learned it by level in X, Y, Omega Ruby or Alpha
+      Sapphire.
+    </p>
+  );
+}
+
 function LearnerGrid({ learners, showLevel }: { learners: LevelLearner[]; showLevel?: boolean }) {
   return (
     <ul className="grid grid-cols-2 gap-x-4 gap-y-1 sm:grid-cols-3 lg:grid-cols-4">
@@ -113,11 +127,7 @@ function LearnerGrid({ learners, showLevel }: { learners: LevelLearner[]; showLe
         <li key={species.id}>
           <SpeciesLink species={species}>
             {showLevel && <span className="tnum block text-sm text-muted">Level {level}</span>}
-            {added && (
-              <span className="rounded-[0.3em] bg-marker px-1 text-xs font-bold text-[#101b28]">
-                New
-              </span>
-            )}
+            {added && <NewBadge />}
           </SpeciesLink>
         </li>
       ))}
