@@ -103,7 +103,7 @@ function describeBattle(battle: Battle): JourneyBattle {
     lent: battle.lent ?? false,
     implies: impliedWins(battle.id),
     variants: battle.variants.map(({ id, rival, starter, party }) => {
-      const opponents = opponentsOf(party);
+      const opponents = opponentsOf(party, battle.format);
       const levels = party.map((member) => member.level);
       return {
         id,

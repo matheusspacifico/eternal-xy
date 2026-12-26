@@ -77,7 +77,7 @@ function BattleSection({ id, title, intro, battles }: BattleSectionProps) {
 
 function BattleRow({ battle }: { battle: Battle }) {
   const { party } = battle.variants[0]!;
-  const opponents = opponentsOf(party);
+  const opponents = opponentsOf(party, battle.format);
   const sprites = opponents.map(({ species, mega }) => mega ?? species);
   const bring = typesToBring(opponents);
 

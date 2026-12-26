@@ -23,7 +23,7 @@ const FORMAT_NOTES: Partial<Record<Battle["format"], string>> = {
 
 /** The full plan for one battle. Rival battles come in six versions of this page. */
 export function BattleView({ battle, variant }: { battle: Battle; variant: BattleVariant }) {
-  const party = opponentsOf(variant.party);
+  const party = opponentsOf(variant.party, battle.format);
   const partner = battle.partner ? getBattle(battle.partner) : null;
   const rivalName = variant.rival === "calem" ? "Calem" : "Serena";
   const name = variant.rival ? rivalName : battle.name;

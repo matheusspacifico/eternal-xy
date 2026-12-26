@@ -1,0 +1,118 @@
+import { Dex } from "@pkmn/dex";
+import { describe, expect, it } from "vitest";
+import { opponentsOf, warningsFor } from "../src/lib/battles/opponents";
+import { battles, getBattle } from "../src/lib/data";
+import { hitOn, listThreats, rateAttacks, typesToBring } from "../src/lib/game/battle-analysis";
+
+const dex = Dex.forGen(6);
+const teams = battles.flatMap((battle) =>
+  battle.variants.map((variant) => ({
+    name: `${battle.id}/${variant.id}`,
+    party: opponentsOf(variant.party, battle.format),
+  })),
+);
+const team = (id: string) => opponentsOf(getBattle(id).variants[0]!.party, getBattle(id).format);
+const entries = (id: string, label: string) =>
+  warningsFor(team(id))
+    .find((warning) => warning.label === label)
+    ?.entries.map((entry) => `${team(id)[entry.opponent]!.species.name}: ${entry.because}`) ?? [];
+
+describe("what to watch for", () => {
+  type DexMove = ReturnType<typeof dex.moves.get>;
+  const raisesItself = ({ target, boosts, self, secondary }: DexMove) =>
+    [target === "self" ? boosts : null, self?.boosts, secondary?.self?.boosts].some((change) =>
+      Object.values(change ?? {}).some((stages) => stages > 0),
+    ) && (secondary?.chance ?? 100) >= 70;
+
+  // The rules name moves by hand; the reference data knows whether a name is missing.
+  const patterns: [label: string, test: (move: DexMove) => unknown][] = [
+    ["Can move before you", (m) => m.priority > 0 && m.category !== "Status"],
+    ["Traps you and drains your HP", (m) => m.volatileStatus === "partiallytrapped"],
+    ["Puts you to sleep", (m) => m.status === "slp" || m.id === "yawn"],
+    ["Has a one-hit knockout move", (m) => m.ohko],
+    ["Gets stronger every turn", raisesItself],
+    ["Changes the weather or field", (m) => m.weather || m.terrain || m.pseudoWeather],
+    ["Halves your damage for a while", (m) => ["reflect", "lightscreen"].includes(m.id)],
+    ["Throws your damage back", (m) => ["counter", "mirrorcoat", "metalburst"].includes(m.id)],
+    ["Takes you down with it", (m) => m.id === "destinybond" || m.selfdestruct === "always"],
+  ];
+
+  it.each(patterns)("%s: names everyone it should", (label, matches) => {
+    for (const { name, party } of teams) {
+      const warned = warningsFor(party).find((warning) => warning.label === label);
+      party.forEach((opponent, i) => {
+        for (const move of opponent.moves.filter(({ name }) => matches(dex.moves.get(name)))) {
+          const entry = warned?.entries.find(({ opponent }) => opponent === i);
+          expect(entry?.because, `${name}: ${opponent.species.name}`).toContain(move.name);
+        }
+      });
+    }
+  });
+
+  it("warns Viola's challengers that they can't switch out", () => {
+    expect(entries("viola", "Traps you and drains your HP")).toHaveLength(5);
+  });
+
+  it("forgets an ability the Mega Evolution loses", () => {
+    expect(entries("wikstrom", "Survives one hit from full HP").join()).not.toContain("Aggron");
+    expect(entries("clemont", "Punishes contact").join()).not.toContain("Ampharos");
+  });
+
+  it("names the type a resist berry covers", () => {
+    expect(entries("siebold", "Halves one super-effective hit")).toContain(
+      "Gyarados: Wacan Berry, Electric",
+    );
+  });
+
+  it("only calls a Pokémon faster than it looks when something sets it off", () => {
+    expect(entries("siebold", "Faster than it looks")).toEqual([
+      "Kingdra: Swift Swim",
+      "Ludicolo: Swift Swim",
+    ]);
+    expect(entries("korrina", "Faster than it looks")).toEqual(["Hawlucha: Unburden"]);
+  });
+});
+
+describe("weather a team brings itself", () => {
+  it("halves Water against Malva, whose Ninetales opens with Drought", () => {
+    const party = team("malva");
+    expect(party.map(({ weather }) => weather)).toEqual(Array(6).fill("sun"));
+    expect(party.map((opponent) => hitOn(opponent, "Water").multiplier)).toEqual(Array(6).fill(1));
+    expect(typesToBring(party)).not.toContain("Water");
+  });
+
+  it("counts Siebold's rain, which starts with his second Pokémon in a Triple Battle", () => {
+    expect(team("siebold").every(({ weather }) => weather === "rain")).toBe(true);
+  });
+
+  it("keeps Diantha's sand to Tyranitar, who doesn't lead", () => {
+    const names = team("diantha")
+      .filter(({ weather }) => weather)
+      .map(({ species }) => species.name);
+    expect(names).toEqual(["Tyranitar"]);
+  });
+
+  it("knows Weather Ball turns to Fire on a team with Sunny Day", () => {
+    const party = team("ramos-chateau-2");
+    const victreebel = party.findIndex(({ species }) => species.id === "victreebel");
+    expect(listThreats(party).find(({ type }) => type === "Fire")?.from).toContain(victreebel);
+  });
+});
+
+describe("types to bring", () => {
+  it("doesn't count Dry Skin's extra quarter as a strong hit", () => {
+    const fire = rateAttacks(team("clemont")).find(({ type }) => type === "Fire")!;
+    expect(fire.multipliers).toContain(1.25);
+    expect(fire.strongAgainst).toBe(2);
+    expect(typesToBring(team("clemont"))[0]).not.toBe("Fire");
+  });
+
+  it("never recommends a type that hits nobody hard", () => {
+    for (const { name, party } of teams) {
+      const ratings = new Map(rateAttacks(party).map((rating) => [rating.type, rating]));
+      for (const type of typesToBring(party)) {
+        expect(ratings.get(type)!.strongAgainst, `${name}: ${type}`).toBeGreaterThan(0);
+      }
+    }
+  });
+});

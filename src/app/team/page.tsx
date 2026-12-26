@@ -23,7 +23,7 @@ export default function TeamPage() {
         id,
         rival,
         starter,
-        party: opponentsOf(party).map((opponent) => ({
+        party: opponentsOf(party, battle.format).map((opponent) => ({
           ...battleForm(opponent),
           name: (opponent.mega ?? opponent.species).name,
           sprite: (opponent.mega ?? opponent.species).sprite,
