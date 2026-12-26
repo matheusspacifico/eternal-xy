@@ -12,11 +12,14 @@ import { requireMove, requireSpecies } from "../lib/dex.ts";
 
 /*
  * Plays a one-on-one fight turn by turn with Smogon's damage calculator. Both sides just attack:
- * no switching and no status moves. Damage is the average roll, with misses counted in.
+ * no switching and no status moves. Damage is the average roll with misses counted in, tilted
+ * slightly against you, so that a win doesn't hang on a lucky one.
  */
 
 export const gen = Generations.get(6);
 
+/** How far your hits fall short of the average, and theirs exceed it. Rolls vary by about 8%. */
+const BAD_LUCK = 0.05;
 /** More turns than this is a stalemate, not a win. */
 const MAX_TURNS = 12;
 /** Only this many moves per matchup go through the full calculator. */
@@ -138,24 +141,38 @@ interface Side {
   stages: Record<Stat, number>;
   enraged: boolean;
   ateSitrus: boolean;
+  usedHerb: boolean;
+  luck: number;
 }
 
-const enter = (fighter: Fighter): Side => ({
+const enter = (fighter: Fighter, luck: number): Side => ({
   fighter,
+  luck,
   hp: 1,
   untouched: true,
   hasAttacked: false,
   stages: { atk: 0, def: 0, spa: 0, spd: 0, spe: 0 },
   enraged: false,
   ateSitrus: false,
+  usedHerb: false,
 });
 
 const factor = (stage: number) => (stage >= 0 ? (2 + stage) / 2 : 2 / (2 - stage));
 
 function change(side: Side, by: Stages) {
+  const drops = Object.values(by).some((amount) => amount < 0);
+  const restores = drops && !side.usedHerb && side.fighter.pokemon.hasItem("White Herb");
+  if (restores) side.usedHerb = true;
   for (const [stat, amount] of Object.entries(by) as [Stat, number][]) {
+    if (restores && amount < 0) continue;
     side.stages[stat] = Math.max(-6, Math.min(6, side.stages[stat] + amount));
   }
+}
+
+function priorityOf({ fighter: { pokemon } }: Side, hit: Hit | undefined): number {
+  if (!hit) return 0;
+  const { priority, type } = hit.attack.calc;
+  return priority + (type === "Flying" && pokemon.hasAbility("Gale Wings") ? 1 : 0);
 }
 
 const SPEED_WEATHER: Record<string, Weather> = {
@@ -180,7 +197,8 @@ function strike(from: Side, onto: Side, { attack, fresh, worn }: Hit) {
   // Aegislash is soft from its first attack on, everything else from the first hit it takes.
   const changesShape = onto.fighter.exposed !== target;
   const isFresh = changesShape ? !onto.hasAttacked : onto.untouched;
-  let dealt = (isFresh ? fresh : worn) * (factor(from.stages[power]) / factor(onto.stages[guard]));
+  const boosts = factor(from.stages[power]) / factor(onto.stages[guard]);
+  let dealt = (isFresh ? fresh : worn) * boosts * from.luck;
   if (from.enraged) dealt *= 2;
 
   const endures = target.hasItem("Focus Sash") || target.hasAbility("Sturdy");
@@ -233,18 +251,15 @@ function fight(
   answers: Hit[],
   weather: Weather | null,
 ) {
-  const me = enter(mine);
-  const them = enter(theirs);
-  const strongest = answers.reduce<Hit | null>(
-    (best, hit) => (!best || hit.worn > best.worn ? hit : best),
-    null,
-  );
+  const me = enter(mine, 1 - BAD_LUCK);
+  const them = enter(theirs, 1 + BAD_LUCK);
+  const [strongest] = [...answers].sort((a, b) => b.worn - a.worn);
 
   for (let turn = 0; turn < MAX_TURNS && me.hp > 0 && them.hp > 0; turn++) {
     // A quick move that finishes you beats a strong one that comes too late.
-    const finisher = answers.find((hit) => hit.attack.calc.priority > 0 && hit.worn >= me.hp);
+    const finisher = answers.find((hit) => priorityOf(them, hit) > 0 && hit.worn >= me.hp);
     const answer = finisher ?? strongest;
-    const haste = myHit.attack.calc.priority - (answer?.attack.calc.priority ?? 0);
+    const haste = priorityOf(me, myHit) - priorityOf(them, answer);
     const iAmFirst = haste !== 0 ? haste > 0 : speedOf(me, weather) > speedOf(them, weather);
 
     if (iAmFirst) strike(me, them, myHit);
