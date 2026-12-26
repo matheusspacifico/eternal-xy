@@ -2,16 +2,9 @@ import type { TeamMove } from "@/lib/game/team";
 import type { TypeName } from "@/lib/game/type-chart";
 
 /*
- * The planner needs every Pokémon's moves, so its data travels as one file of tuples in which
- * moves are referred to by position. That keeps it around a tenth of the size of plain objects.
+ * The planner needs every Pokémon's moves, so its data travels as one file in which each Pokémon
+ * is a tuple that refers to moves by position. That keeps it around a tenth of the size.
  */
-type PackedMove = [
-  id: string,
-  name: string,
-  type: TypeName,
-  category: 0 | 1 | 2,
-  power: number | null,
-];
 type PackedSpecies = [
   id: string,
   name: string,
@@ -19,6 +12,7 @@ type PackedSpecies = [
   types: TypeName[],
   abilities: string[],
   moves: number[],
+  baseId: string | null,
 ];
 type PackedMega = [
   baseId: string,
@@ -31,7 +25,7 @@ type PackedMega = [
 type Named = [id: string, name: string];
 
 export interface PackedTeamData {
-  moves: PackedMove[];
+  moves: TeamMove[];
   species: PackedSpecies[];
   megas: PackedMega[];
   abilities: Named[];
@@ -44,7 +38,10 @@ export interface TeamSpecies {
   sprite: number;
   types: TypeName[];
   abilities: string[];
+  /** What it learns itself and what its earlier stages learn. */
   moves: TeamMove[];
+  /** Set on alternate formes: the species whose Pokédex page they are on. */
+  baseId: string | null;
 }
 
 export interface TeamMega {
@@ -55,6 +52,7 @@ export interface TeamMega {
 }
 
 export interface TeamData {
+  moves: Map<string, TeamMove>;
   species: Map<string, TeamSpecies>;
   /** Keyed by "species/stone". */
   megas: Map<string, TeamMega>;
@@ -62,22 +60,14 @@ export interface TeamData {
   items: Map<string, string>;
 }
 
-export const CATEGORIES = ["Physical", "Special", "Status"] as const;
-
 export function unpack(packed: PackedTeamData): TeamData {
-  const moves: TeamMove[] = packed.moves.map(([id, name, type, category, power]) => ({
-    id,
-    name,
-    type,
-    category: CATEGORIES[category],
-    power,
-  }));
   return {
+    moves: new Map(packed.moves.map((move) => [move.id, move])),
     species: new Map(
-      packed.species.map(([id, name, sprite, types, abilities, moveIndexes]) => [
-        id,
-        { id, name, sprite, types, abilities, moves: moveIndexes.map((i) => moves[i]!) },
-      ]),
+      packed.species.map(([id, name, sprite, types, abilities, positions, baseId]) => {
+        const moves = positions.map((i) => packed.moves[i]!);
+        return [id, { id, name, sprite, types, abilities, moves, baseId }];
+      }),
     ),
     megas: new Map(
       packed.megas.map(([baseId, name, sprite, types, ability, stone]) => [

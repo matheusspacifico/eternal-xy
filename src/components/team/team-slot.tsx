@@ -23,6 +23,8 @@ interface TeamSlotProps {
 /** One of your Pokémon, editable in place. */
 export function TeamSlot({ member, species, fighter, data, onChange, onRemove }: TeamSlotProps) {
   const free = species.moves.filter((move) => !member.moves.includes(move.id));
+  // Formes are described on the page of the species they belong to.
+  const page = species.baseId ? `${species.baseId}#${species.id}` : species.id;
 
   return (
     <article className="rounded-xl bg-panel p-4">
@@ -30,7 +32,7 @@ export function TeamSlot({ member, species, fighter, data, onChange, onRemove }:
         <Sprite id={fighter.sprite} className="size-16" />
         <div className="min-w-0 flex-1">
           <h3 className="text-lg">
-            <Link href={`/pokedex/${species.id}`} className="hover:underline">
+            <Link href={`/pokedex/${page}`} className="hover:underline">
               {fighter.name}
             </Link>
           </h3>

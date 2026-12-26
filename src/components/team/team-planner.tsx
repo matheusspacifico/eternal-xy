@@ -117,8 +117,10 @@ function Planner({ team, data, battles, story }: PlannerProps) {
               render={(species) => (
                 <span className="flex items-center gap-2">
                   <Sprite id={species.sprite} className="size-8" />
-                  <span className="min-w-0 flex-1 truncate font-bold">{species.name}</span>
-                  <TypeChips types={species.types} size="sm" />
+                  <span className="flex min-w-0 flex-1 flex-wrap items-center justify-between gap-x-2">
+                    <span className="font-bold">{species.name}</span>
+                    <TypeChips types={species.types} size="sm" />
+                  </span>
                 </span>
               )}
             />
