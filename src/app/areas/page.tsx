@@ -2,9 +2,10 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { PlaceSign } from "@/components/place-sign";
 import { Sprite } from "@/components/pokemon-image";
-import { areas, baseSpecies, wildLocations } from "@/lib/data";
+import { areas, baseSpecies } from "@/lib/data";
 import { CHAPTERS } from "@/lib/game/chapters";
 import type { Area, Species } from "@/lib/game/model";
+import { firstFind } from "@/lib/journey/journey-data";
 
 export const metadata: Metadata = {
   title: "Areas",
@@ -19,7 +20,7 @@ interface Find {
 export default function AreasPage() {
   const firstFinds = new Map<string, Find[]>();
   for (const species of baseSpecies) {
-    const first = wildLocations(species.id)[0];
+    const first = firstFind(species.id);
     if (!first) continue;
     const finds = firstFinds.get(first.area.id) ?? [];
     firstFinds.set(first.area.id, [...finds, { species, chapter: first.chapter }]);
@@ -41,6 +42,9 @@ export default function AreasPage() {
           <h2 id={`chapter-${chapter.number}`} className="border-t-4 border-ink pt-3 text-2xl">
             Chapter {chapter.number}: {chapter.title}
           </h2>
+          {!areas.some((area) => area.chapter === chapter.number) && (
+            <p className="mt-2 text-muted">No new place with wild Pokémon in this chapter.</p>
+          )}
           <ul className="divide-y divide-line">
             {areas
               .filter((area) => area.chapter === chapter.number)

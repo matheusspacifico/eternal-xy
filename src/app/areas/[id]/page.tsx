@@ -6,6 +6,7 @@ import { PlaceSign } from "@/components/place-sign";
 import { areas, battles, findArea, getSpecies } from "@/lib/data";
 import { itemsIn } from "@/lib/data/items";
 import { specials } from "@/lib/data/specials";
+import { story } from "@/lib/data/story-battles";
 import { Sprite } from "@/components/pokemon-image";
 import { chapterLabel } from "@/lib/game/chapters";
 import type { Area } from "@/lib/game/model";
@@ -33,6 +34,11 @@ export default async function AreaPage({ params }: Props) {
   const here = battles.filter(
     (battle) => battle.group !== "chateau" && battle.place.split(", ").includes(area.name),
   );
+  const notes = story.flatMap(({ chapter, stops }) =>
+    stops.flatMap((stop) =>
+      "place" in stop && stop.area === area.id && stop.note ? [{ chapter, note: stop.note }] : [],
+    ),
+  );
   const order = areas.indexOf(area);
   const levels = area.sections.flatMap((s) => s.tables.flatMap((t) => t.levels));
 
@@ -47,6 +53,12 @@ export default async function AreaPage({ params }: Props) {
             {chapterLabel(area.chapter)}. Wild Pokémon from{" "}
             {describeLevels([Math.min(...levels), Math.max(...levels)]).toLowerCase()}.
           </p>
+          {notes.map(({ chapter, note }) => (
+            <p key={chapter} className="mt-2 max-w-2xl">
+              {chapter !== area.chapter && <>{chapterLabel(chapter)}: </>}
+              {note}
+            </p>
+          ))}
           {here.length > 0 && (
             <p className="mt-2">
               Battles here:{" "}

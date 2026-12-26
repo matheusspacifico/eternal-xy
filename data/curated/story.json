@@ -86,6 +86,7 @@
       },
       {
         "area": "parfum-palace",
+        "note": "Come back with the Old Rod from Ambrette Town: the water here has Feebas and Dratini.",
         "gets": [
           "HM01 Cut, in the south-west hedge maze",
           "Poké Flute and TM17 Protect, after the fireworks"
@@ -357,7 +358,10 @@
         "place": "Lysandre Labs",
         "kind": "landmark",
         "note": "In Lysandre Café in Lumiose City, beat the waiter and the waitress, then check the shelf beside her for the hidden door. The beds on the west side of B1F heal your team.",
-        "gets": ["TM12 Taunt, from the Grunt in the room with the beds"]
+        "gets": [
+          "TM12 Taunt, from the Grunt in the room with the beds",
+          "Elevator Key, from Mable once you beat her"
+        ]
       },
       {
         "battle": "lysandre-1"

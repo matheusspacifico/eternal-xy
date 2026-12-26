@@ -65,7 +65,11 @@ export function gatesOn(area: Pick<Area, "id">, table: EncounterTable): Gate[] {
 /** When a table's Pokémon can first be met, which may be long after you first walk through. */
 export function tableAccess(area: Pick<Area, "id" | "chapter">, table: EncounterTable) {
   let access: { chapter: number; reason: string | null } = { chapter: area.chapter, reason: null };
-  for (const gate of gatesOn(area, table)) if (gate.chapter > access.chapter) access = gate;
+  for (const gate of gatesOn(area, table)) {
+    // A tool of the same chapter is worth naming too: it may be handed out further on.
+    if (gate.chapter > access.chapter || (!access.reason && gate.chapter === area.chapter))
+      access = gate;
+  }
   return access;
 }
 

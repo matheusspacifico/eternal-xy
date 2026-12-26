@@ -1,19 +1,12 @@
 import "server-only";
 
 import { levelRange, opponentsOf } from "@/lib/battles/opponents";
-import { baseSpecies, getArea, getBattle, wildLocations } from "@/lib/data";
+import { baseSpecies, getArea, getBattle, wildLocations, type WildLocation } from "@/lib/data";
 import { specialsFor } from "@/lib/data/specials";
 import { impliedWins, story } from "@/lib/data/story-battles";
 import { typesToBring } from "@/lib/game/battle-analysis";
 import { CHAPTERS } from "@/lib/game/chapters";
-import type {
-  Battle,
-  BattleFormat,
-  PlaceKind,
-  Rival,
-  SpecialEncounter,
-  Starter,
-} from "@/lib/game/model";
+import type { Battle, BattleFormat, PlaceKind, Rival, Starter } from "@/lib/game/model";
 import type { TypeName } from "@/lib/game/type-chart";
 import { stopId } from "@/lib/journey/stop-id";
 
@@ -76,11 +69,10 @@ export function buildJourney(): JourneyChapter[] {
       number: chapter,
       title,
       span,
-      stops: stops.map((stop, i) => {
+      stops: stops.map((stop) => {
         if ("battle" in stop) return describeBattle(getBattle(stop.battle));
         const isFirstVisit = places.find(({ place }) => place === stop.place) === stop;
         const area = stop.area ? getArea(stop.area) : null;
-        const passed = stops.slice(0, i).flatMap((s) => ("place" in s ? [s.place] : []));
         return {
           type: "place",
           id: isFirstVisit ? stopId(stop.place) : null,
@@ -91,21 +83,32 @@ export function buildJourney(): JourneyChapter[] {
           note: stop.note,
           gets: stop.gets,
           optional: stop.optional,
-          newSpecies: area ? countNewSpecies(area.id, chapter, passed) : 0,
+          newSpecies: area ? countNewSpecies(area.id, chapter) : 0,
         };
       }),
     };
   });
 }
 
-/** `passed` are the places you have been to in this chapter by now. */
-function countNewSpecies(areaId: string, chapter: number, passed: string[]): number {
-  const wasOffered = (special: SpecialEncounter) =>
-    special.chapter < chapter || (special.chapter === chapter && passed.includes(special.place));
+/** The first place to find one in the wild, unless you could have been given one by then. */
+export function firstFind(id: string): WildLocation | undefined {
+  const first = wildLocations(id)[0];
+  if (!first) return undefined;
+  const { area, chapter } = first;
+  const { stops } = story.find((part) => part.chapter === chapter)!;
+  const here = stops.findIndex((stop) => "place" in stop && stop.area === area.id);
+  const passed = stops.slice(0, Math.max(here, 0)).flatMap((s) => ("place" in s ? [s.place] : []));
+  const wasOffered = specialsFor(id).some(
+    (special) =>
+      special.chapter < chapter || (special.chapter === chapter && passed.includes(special.place)),
+  );
+  return wasOffered ? undefined : first;
+}
+
+function countNewSpecies(areaId: string, chapter: number): number {
   return baseSpecies.filter(({ id }) => {
-    const first = wildLocations(id)[0];
-    const startsHere = first?.area.id === areaId && first.chapter === chapter;
-    return startsHere && !specialsFor(id).some(wasOffered);
+    const first = firstFind(id);
+    return first?.area.id === areaId && first.chapter === chapter;
   }).length;
 }
 
