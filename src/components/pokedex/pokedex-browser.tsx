@@ -5,7 +5,8 @@ import { useDeferredValue, useMemo, useState } from "react";
 import { CaughtToggle } from "@/components/caught-toggle";
 import { Sprite } from "@/components/pokemon-image";
 import { TypeChips, TypeIcon, typeStyle } from "@/components/type-chip";
-import { LoadMore, SearchField, Select } from "@/components/ui/fields";
+import { LoadMore, ResultCount, SearchField, Select } from "@/components/ui/fields";
+import { UntilRestored } from "@/components/ui/until-restored";
 import { cn } from "@/lib/cn";
 import { CHAPTERS } from "@/lib/game/chapters";
 import type { Stats } from "@/lib/game/model";
@@ -13,6 +14,7 @@ import { TYPES, type TypeName } from "@/lib/game/type-chart";
 import { isPartOf, normalize } from "@/lib/search/search";
 import { useGuide } from "@/lib/store/guide-store";
 import { findPosition, type StoryBattle } from "@/lib/store/progress";
+import { useTabState } from "@/lib/store/tab-state";
 
 export interface PokedexEntry {
   id: string;
@@ -59,11 +61,11 @@ interface PokedexBrowserProps {
 
 export function PokedexBrowser({ entries, battles }: PokedexBrowserProps) {
   const { state } = useGuide();
-  const [query, setQuery] = useState("");
-  const [types, setTypes] = useState<TypeName[]>([]);
-  const [when, setWhen] = useState("any");
-  const [owned, setOwned] = useState("all");
-  const [sort, setSort] = useState<SortId>("num");
+  const [query, setQuery] = useTabState("pokedex-query", "");
+  const [types, setTypes] = useTabState<TypeName[]>("pokedex-types", []);
+  const [when, setWhen] = useTabState("pokedex-when", "any");
+  const [owned, setOwned] = useTabState("pokedex-owned", "all");
+  const [sort, setSort] = useTabState<SortId>("pokedex-sort", "num");
   const [shown, setShown] = useState(PAGE);
 
   const { chapter: currentChapter } = findPosition(battles, state.beaten);
@@ -90,8 +92,17 @@ export function PokedexBrowser({ entries, battles }: PokedexBrowserProps) {
       setShown(PAGE);
     };
 
+  const filtered = query !== "" || types.length > 0 || when !== "any" || owned !== "all";
+  const clear = () => {
+    setQuery("");
+    setTypes([]);
+    setWhen("any");
+    setOwned("all");
+    setShown(PAGE);
+  };
+
   return (
-    <>
+    <UntilRestored page="pokedex">
       <div className="space-y-4 rounded-xl bg-panel p-4">
         <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-[2fr_1fr_1fr_1fr]">
           <SearchField label="Name or number" value={query} onChange={refine(setQuery)} />
@@ -152,12 +163,12 @@ export function PokedexBrowser({ entries, battles }: PokedexBrowserProps) {
         </fieldset>
       </div>
 
-      <p role="status" className="mt-6 mb-2 text-muted">
+      <ResultCount onClear={filtered ? clear : undefined}>
         {results.length === 0
           ? "No Pokémon match. Try removing a filter."
           : `${results.length} Pokémon`}
         {state.caught.length > 0 && `, ${state.caught.length} of ${entries.length} caught`}
-      </p>
+      </ResultCount>
 
       <ul className="divide-y divide-line">
         {results.slice(0, shown).map((entry) => (
@@ -167,7 +178,7 @@ export function PokedexBrowser({ entries, battles }: PokedexBrowserProps) {
         ))}
       </ul>
       {shown < results.length && <LoadMore onVisible={() => setShown((count) => count + PAGE)} />}
-    </>
+    </UntilRestored>
   );
 }
 

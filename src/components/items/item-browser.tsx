@@ -1,13 +1,15 @@
 "use client";
 
 import Link from "next/link";
-import { useDeferredValue, useMemo, useState } from "react";
-import { SearchField, Select } from "@/components/ui/fields";
+import { useDeferredValue, useMemo } from "react";
+import { ResultCount, SearchField, Select } from "@/components/ui/fields";
+import { UntilRestored } from "@/components/ui/until-restored";
 import { CHAPTERS, chapterLabel } from "@/lib/game/chapters";
 import type { Item, ItemCategory } from "@/lib/game/model";
 import { isPartOf, normalize } from "@/lib/search/search";
 import { useGuide } from "@/lib/store/guide-store";
 import { findPosition, type StoryBattle } from "@/lib/store/progress";
+import { useTabState } from "@/lib/store/tab-state";
 
 export interface Holder {
   id: string;
@@ -46,9 +48,9 @@ function firstChapter({ sources, holders }: ItemEntry): number {
 
 export function ItemBrowser({ items, battles }: { items: ItemEntry[]; battles: StoryBattle[] }) {
   const { state } = useGuide();
-  const [query, setQuery] = useState("");
-  const [category, setCategory] = useState("all");
-  const [when, setWhen] = useState("any");
+  const [query, setQuery] = useTabState("items-query", "");
+  const [category, setCategory] = useTabState("items-kind", "all");
+  const [when, setWhen] = useTabState("items-when", "any");
 
   const { chapter: currentChapter } = findPosition(battles, state.beaten);
   const latest = when === "any" ? Infinity : when === "now" ? currentChapter : Number(when);
@@ -65,8 +67,15 @@ export function ItemBrowser({ items, battles }: { items: ItemEntry[]; battles: S
     [items, search, category, latest],
   );
 
+  const filtered = query !== "" || category !== "all" || when !== "any";
+  const clear = () => {
+    setQuery("");
+    setCategory("all");
+    setWhen("any");
+  };
+
   return (
-    <>
+    <UntilRestored page="items">
       <div className="grid gap-3 rounded-xl bg-panel p-4 sm:grid-cols-[2fr_1fr_1fr]">
         <SearchField label="Name or TM number" value={query} onChange={setQuery} />
         <Select label="Kind" value={category} onChange={setCategory}>
@@ -88,11 +97,11 @@ export function ItemBrowser({ items, battles }: { items: ItemEntry[]; battles: S
         </Select>
       </div>
 
-      {results.length === 0 && (
-        <p role="status" className="mt-6 text-muted">
-          No items match. Try removing a filter.
-        </p>
-      )}
+      <ResultCount onClear={filtered ? clear : undefined}>
+        {results.length === 0
+          ? "No items match. Try removing a filter."
+          : `${results.length} ${results.length === 1 ? "item" : "items"}`}
+      </ResultCount>
       {CATEGORIES.map(({ id, title }) => {
         const inCategory = results.filter((item) => item.category === id);
         if (inCategory.length === 0) return null;
@@ -111,7 +120,7 @@ export function ItemBrowser({ items, battles }: { items: ItemEntry[]; battles: S
           </section>
         );
       })}
-    </>
+    </UntilRestored>
   );
 }
 

@@ -3,10 +3,12 @@
 import Link from "next/link";
 import { useDeferredValue, useMemo, useState } from "react";
 import { TypeChip } from "@/components/type-chip";
-import { LoadMore, SearchField, Select } from "@/components/ui/fields";
+import { LoadMore, ResultCount, SearchField, Select } from "@/components/ui/fields";
+import { UntilRestored } from "@/components/ui/until-restored";
 import type { Move } from "@/lib/game/model";
 import { TYPES } from "@/lib/game/type-chart";
 import { isPartOf, normalize } from "@/lib/search/search";
+import { useTabState } from "@/lib/store/tab-state";
 
 export interface MoveEntry extends Omit<Move, "detail" | "priority"> {
   /** "TM26", when a machine teaches it. */
@@ -17,11 +19,11 @@ const PAGE = 80;
 type SortId = "name" | "power" | "accuracy" | "pp";
 
 export function MoveBrowser({ moves }: { moves: MoveEntry[] }) {
-  const [query, setQuery] = useState("");
-  const [type, setType] = useState("all");
-  const [category, setCategory] = useState("all");
-  const [source, setSource] = useState("all");
-  const [sort, setSort] = useState<SortId>("name");
+  const [query, setQuery] = useTabState("moves-query", "");
+  const [type, setType] = useTabState("moves-type", "all");
+  const [category, setCategory] = useTabState("moves-kind", "all");
+  const [source, setSource] = useTabState("moves-source", "all");
+  const [sort, setSort] = useTabState<SortId>("moves-sort", "name");
   const [shown, setShown] = useState(PAGE);
   const search = useDeferredValue(normalize(query));
 
@@ -50,8 +52,17 @@ export function MoveBrowser({ moves }: { moves: MoveEntry[] }) {
       setShown(PAGE);
     };
 
+  const filtered = query !== "" || type !== "all" || category !== "all" || source !== "all";
+  const clear = () => {
+    setQuery("");
+    setType("all");
+    setCategory("all");
+    setSource("all");
+    setShown(PAGE);
+  };
+
   return (
-    <>
+    <UntilRestored page="moves">
       <div className="grid gap-3 rounded-xl bg-panel p-4 sm:grid-cols-2 lg:grid-cols-[2fr_1fr_1fr_1fr_1fr]">
         <SearchField label="Name or TM number" value={query} onChange={refine(setQuery)} />
         <Select label="Type" value={type} onChange={refine(setType)}>
@@ -78,11 +89,11 @@ export function MoveBrowser({ moves }: { moves: MoveEntry[] }) {
         </Select>
       </div>
 
-      <p role="status" className="mt-6 mb-2 text-muted">
+      <ResultCount onClear={filtered ? clear : undefined}>
         {results.length === 0
           ? "No moves match. Try removing a filter."
-          : `${results.length} moves`}
-      </p>
+          : `${results.length} ${results.length === 1 ? "move" : "moves"}`}
+      </ResultCount>
 
       <ul className="divide-y divide-line">
         {results.slice(0, shown).map((move) => (
@@ -113,7 +124,7 @@ export function MoveBrowser({ moves }: { moves: MoveEntry[] }) {
         ))}
       </ul>
       {shown < results.length && <LoadMore onVisible={() => setShown((count) => count + PAGE)} />}
-    </>
+    </UntilRestored>
   );
 }
 
