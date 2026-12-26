@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import type { ReactNode } from "react";
+import { describeLevels as sentenceCaseLevels } from "@/components/area/encounter-table";
 import { areas, baseSpecies, battles, getSpecies } from "@/lib/data";
 
 export const metadata: Metadata = {
@@ -10,7 +11,14 @@ export const metadata: Metadata = {
 };
 
 const changedAbilities = baseSpecies.filter((s) => s.vanillaAbilities).length;
-const changedGrowth = baseSpecies.filter((s) => s.vanillaGrowth).length;
+
+/** How much experience level 100 takes in each group, least first. */
+const GROWTH_ORDER = ["erratic", "fast", "medium-fast", "medium-slow", "slow", "fluctuating"];
+const growthChange = baseSpecies.map(({ growth, vanillaGrowth }) =>
+  vanillaGrowth ? GROWTH_ORDER.indexOf(growth) - GROWTH_ORDER.indexOf(vanillaGrowth) : 0,
+);
+const easierToRaise = growthChange.filter((change) => change < 0).length;
+const harderToRaise = growthChange.filter((change) => change > 0).length;
 
 export default function NotesPage() {
   return (
@@ -23,9 +31,9 @@ export default function NotesPage() {
       <Section id="legal" title="What Legal means">
         <p>
           This guide covers <b>Pokémon Eternal X 2.67, Legal version</b>, by Buffel Saft. Stats,
-          types, and moves are exactly those of the original X and Y. What changes is everything
-          around them: all 721 Pokémon can be caught, trainers have real teams, and nothing needs a
-          trade to evolve.
+          types, and what each move does are exactly those of the original X and Y. What changes is
+          everything around them: all 721 Pokémon can be caught, trainers have real teams, and
+          nothing needs a trade to evolve.
         </p>
         <p>
           The Rebalanced and Insanity versions change stats, moves, and teams on top of that. None
@@ -46,8 +54,8 @@ export default function NotesPage() {
               `${changedAbilities} species have their hidden ability as one of the two regular ones, so any catch might have it. From two badges on, every Poké Mart sells an Ability Capsule for ₽1,000 to switch.`,
             ],
             [
-              "Weaker Pokémon level faster",
-              `${changedGrowth} species moved to another experience group. Each Pokémon's page shows the total it needs, and what it was before.`,
+              "Experience totals have changed",
+              `${easierToRaise} species now need less experience to reach level 100, and ${harderToRaise} need more. Each Pokémon's page shows the total, and what it was before.`,
             ],
             [
               "Balls and Repels are cheap",
@@ -59,15 +67,15 @@ export default function NotesPage() {
             ],
             [
               "Eggs hatch almost at once",
-              "Every species needs a single egg cycle. Pichu, Togepi, Azurill, Chingling and Riolu also start with double the original friendship, so they evolve sooner.",
+              "Every species needs a single egg cycle. Wild Togepi, Azurill, Chingling and Riolu also start with double the original friendship, so they evolve sooner.",
             ],
             [
               "Use Honey or Sweet Scent for hordes",
               "Many Pokémon appear only in hordes, and hordes are the only place to find abilities that are still hidden.",
             ],
             [
-              "Vitamins come after the credits",
-              "The shop in Laverre City sells TMs instead. Super Training is the way to raise specific stats before that.",
+              "No shop sells vitamins before the credits",
+              "The one in Laverre City sells TMs instead. About a dozen vitamins can be found along the way, and Super Training raises specific stats too.",
             ],
           ]}
         />
@@ -108,7 +116,9 @@ export default function NotesPage() {
             ability.
           </Level>
           <Level value="3">A little better. Nobody is sure exactly how.</Level>
-          <Level value="5">Used by a few early battles, such as the first one with Sycamore.</Level>
+          <Level value="5">
+            Used by Sycamore&apos;s first battle and about 50 ordinary trainers, up to level 67.
+          </Level>
           <Level value="7">
             Goes for super-effective attacks and likes to raise its stats when it can&apos;t knock
             you out in two hits. In harsh sunlight it almost always picks Solar Beam, even when
@@ -203,11 +213,13 @@ function Level({ value, children }: { value: string; children: ReactNode }) {
   );
 }
 
+const describeLevels = (levels: [number, number]) => sentenceCaseLevels(levels).toLowerCase();
+
 function Corrections() {
   const tables = areas.flatMap((area) =>
     area.sections.flatMap((section) =>
       section.tables
-        .filter((table) => table.correction)
+        .filter((table) => table.correction || table.documentedLevels)
         .map((table) => ({ area, section: section.name, table })),
     ),
   );
@@ -234,8 +246,9 @@ function Corrections() {
           starter you took from Professor Sycamore.
         </li>
         <li>
-          Dunsparce needs 1,000,000 experience to reach level 100, Azurill&apos;s line 800,000, and
-          Shroomish&apos;s line 1,059,860. Finneon&apos;s line still uses the erratic group.
+          Dunsparce and Sudowoodo need 1,000,000 experience to reach level 100, Azurill&apos;s line
+          800,000, and Shroomish&apos;s line 1,059,860. Finneon&apos;s line still uses the erratic
+          group.
         </li>
       </ul>
       <div>
@@ -260,7 +273,15 @@ function Corrections() {
                 {area.name}
                 {section && `, ${section}`}
               </Link>
-              , {table.method}: the PDF lists {table.correction}.
+              , {table.method}: the PDF lists{" "}
+              {[
+                table.correction,
+                table.documentedLevels &&
+                  `${describeLevels(table.documentedLevels)} instead of ${describeLevels(table.levels)}`,
+              ]
+                .filter(Boolean)
+                .join(", and ")}
+              .
             </li>
           ))}
         </ul>
