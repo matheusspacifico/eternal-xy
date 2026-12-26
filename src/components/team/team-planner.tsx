@@ -66,8 +66,8 @@ function Planner({ saved, data, groups, order }: PlannerProps) {
   const roster = useMemo(() => [...data.species.values()], [data]);
   const team = knownMembers(saved, data);
   const fighters = team.map((member) => toFighter(member, data));
-  const megas = team.filter((member) => megaOf(member, data)).length;
   const armed = fighters.some((fighter) => attacksOf(fighter).length > 0);
+  const megas = team.filter((member) => megaOf(member, data)).length;
 
   const setTeam = (change: (team: TeamMember[]) => TeamMember[]) =>
     updateGuide((guide) => ({ ...guide, team: change(knownMembers(guide.team, data)) }));
@@ -81,7 +81,7 @@ function Planner({ saved, data, groups, order }: PlannerProps) {
   return (
     <>
       <h2 className="sr-only">Your Pokémon</h2>
-      <div className="grid items-start gap-4 md:grid-cols-2 lg:grid-cols-3">
+      <div className="grid grid-cols-1 items-start gap-4 md:grid-cols-2 lg:grid-cols-3">
         {team.map((member, index) => (
           <TeamSlot
             key={`${index}-${member.species}`}
@@ -94,7 +94,7 @@ function Planner({ saved, data, groups, order }: PlannerProps) {
           />
         ))}
         {team.length < TEAM_SIZE && (
-          <div className="rounded-xl border-2 border-dashed border-line p-4">
+          <div className="rounded-xl border-2 border-dashed border-line p-3 sm:p-4">
             <h3 className="mb-2 text-lg">
               {team.length === 0 ? "Who is on your team?" : "Add another Pokémon"}
             </h3>

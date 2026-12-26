@@ -27,7 +27,7 @@ export function TeamSlot({ member, species, fighter, data, onChange, onRemove }:
   const page = species.baseId ? `${species.baseId}#${species.id}` : species.id;
 
   return (
-    <article className="rounded-xl bg-panel p-4">
+    <article className="rounded-xl bg-panel p-3 sm:p-4">
       <header className="flex items-center gap-3">
         <Sprite id={fighter.sprite} className="size-16" />
         <div className="min-w-0 flex-1">
@@ -85,11 +85,11 @@ export function TeamSlot({ member, species, fighter, data, onChange, onRemove }:
         {member.moves.map((id) => {
           const move = data.moves.get(id)!;
           return (
-            <li key={id} className="flex flex-wrap items-center gap-x-2 py-1.5">
-              <span className="w-24 shrink-0">
+            <li key={id} className="flex flex-wrap items-center gap-x-1.5 py-1.5">
+              <span className="w-20 shrink-0">
                 <MoveType move={move} ability={fighter.ability} />
               </span>
-              <span className="min-w-0 flex-1 truncate font-bold">{move.name}</span>
+              <span className="min-w-0 flex-1 font-bold wrap-break-word">{move.name}</span>
               <span className="tnum text-sm text-muted">
                 {move.category === "Status" ? "Status" : (move.power ?? "Varies")}
               </span>
