@@ -6,7 +6,7 @@ import { TypeChip } from "@/components/type-chip";
 import { LoadMore, SearchField, Select } from "@/components/ui/fields";
 import type { Move } from "@/lib/game/model";
 import { TYPES } from "@/lib/game/type-chart";
-import { normalize } from "@/lib/search/search";
+import { isPartOf, normalize } from "@/lib/search/search";
 
 export interface MoveEntry extends Omit<Move, "detail" | "priority"> {
   /** "TM26", when a machine teaches it. */
@@ -30,9 +30,7 @@ export function MoveBrowser({ moves }: { moves: MoveEntry[] }) {
       moves
         .filter(
           (move) =>
-            (!search ||
-              normalize(move.name).includes(search) ||
-              move.machine?.toLowerCase() === search) &&
+            (!search || isPartOf(search, normalize(`${move.machine ?? ""} ${move.name}`))) &&
             (type === "all" || move.type === type) &&
             (category === "all" || move.category === category) &&
             (source === "all" || move.machine !== null),

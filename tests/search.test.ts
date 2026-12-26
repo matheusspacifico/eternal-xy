@@ -2,7 +2,7 @@ import { describe, expect, it } from "vitest";
 import { GET } from "../src/app/search.json/route";
 import { battles } from "../src/lib/data";
 import { story } from "../src/lib/data/story-battles";
-import { search, type SearchEntry } from "../src/lib/search/search";
+import { isPartOf, normalize, search, type SearchEntry } from "../src/lib/search/search";
 
 const entry = (kind: SearchEntry["kind"], name: string, terms?: string): SearchEntry => ({
   kind,
@@ -18,6 +18,8 @@ const entries = [
   entry("Pokémon", "Mega Charizard X"),
   entry("Pokémon", "Charizard"),
   entry("Item", "Charizardite X"),
+  entry("Item", "TM10 Hidden Power"),
+  entry("Item", "TM01 Hone Claws"),
   entry("Move", "Earthquake"),
   entry("Move", "Calm Mind"),
   entry("Area", "Route 2"),
@@ -47,8 +49,17 @@ describe("search", () => {
     expect(names("earthqauke")).toEqual(["Earthquake"]);
   });
 
+  it("doesn't take another number for a typo", () => {
+    expect(names("route 3")).toEqual([]);
+  });
+
+  it("reads numbers with or without spaces and zeros", () => {
+    expect(names("route2")[0]).toBe("Route 2");
+    for (const query of ["tm1", "TM01", "tm 1"]) expect(names(query)[0]).toBe("TM01 Hone Claws");
+  });
+
   it("finds battles by their extra terms, after what is found by name", () => {
-    expect(names("route 22").slice(0, 2)).toEqual(["Route 22", "Your rival"]);
+    expect(names("route 22")).toEqual(["Route 22", "Your rival"]);
     expect(names("gym")).toEqual(["Viola"]);
     expect(names("viola gym")).toEqual(["Viola"]);
   });
@@ -59,6 +70,24 @@ describe("search", () => {
 
   it("returns nothing for an empty query", () => {
     expect(names("  ")).toEqual([]);
+  });
+});
+
+describe("filtering a list", () => {
+  const finds = (typed: string, name: string) => isPartOf(normalize(typed), normalize(name));
+
+  it("takes a number the way the guide writes it, or shorter", () => {
+    for (const typed of ["25", "025", "#025", "025 Pikachu"]) {
+      expect(finds(typed, "25 Pikachu"), typed).toBe(true);
+    }
+    for (const typed of ["TM01", "tm1", "tm 1", "1"]) {
+      expect(finds(typed, "TM01 Hone Claws"), typed).toBe(true);
+    }
+  });
+
+  it("only takes whole numbers", () => {
+    expect(finds("25", "125 Electabuzz")).toBe(false);
+    expect(finds("tm1", "TM10 Hidden Power")).toBe(false);
   });
 });
 

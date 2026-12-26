@@ -10,7 +10,7 @@ import { cn } from "@/lib/cn";
 import { CHAPTERS } from "@/lib/game/chapters";
 import type { Stats } from "@/lib/game/model";
 import { TYPES, type TypeName } from "@/lib/game/type-chart";
-import { normalize } from "@/lib/search/search";
+import { isPartOf, normalize } from "@/lib/search/search";
 import { useGuide } from "@/lib/store/guide-store";
 import { findPosition, type StoryBattle } from "@/lib/store/progress";
 
@@ -75,7 +75,7 @@ export function PokedexBrowser({ entries, battles }: PokedexBrowserProps) {
     return entries
       .filter(
         (entry) =>
-          (!search || normalize(entry.name).includes(search) || String(entry.num) === search) &&
+          (!search || isPartOf(search, normalize(`${entry.num} ${entry.name}`))) &&
           types.every((type) => entry.types.includes(type)) &&
           (latest === Infinity || (entry.chapter !== null && entry.chapter <= latest)) &&
           (owned === "all" || caught.has(entry.id) === (owned === "caught")),

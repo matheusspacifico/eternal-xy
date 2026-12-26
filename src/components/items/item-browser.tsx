@@ -5,7 +5,7 @@ import { useDeferredValue, useMemo, useState } from "react";
 import { SearchField, Select } from "@/components/ui/fields";
 import { CHAPTERS, chapterLabel } from "@/lib/game/chapters";
 import type { Item, ItemCategory } from "@/lib/game/model";
-import { normalize } from "@/lib/search/search";
+import { isPartOf, normalize } from "@/lib/search/search";
 import { useGuide } from "@/lib/store/guide-store";
 import { findPosition, type StoryBattle } from "@/lib/store/progress";
 
@@ -58,7 +58,7 @@ export function ItemBrowser({ items, battles }: { items: ItemEntry[]; battles: S
     () =>
       items.filter(
         (item) =>
-          (!search || normalize(item.name).includes(search)) &&
+          (!search || isPartOf(search, normalize(item.name))) &&
           (category === "all" || item.category === category) &&
           (latest === Infinity || firstChapter(item) <= latest),
       ),

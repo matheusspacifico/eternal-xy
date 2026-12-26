@@ -13,13 +13,20 @@ export interface SearchEntry {
   sprite?: number;
 }
 
+/** Leaves out what people type differently: "Flabébé" is flabebe, "TM01" and "tm 1" are the same. */
 export function normalize(text: string): string {
   return text
     .normalize("NFD")
     .replace(/[\u0300-\u036f'’.]/g, "")
     .toLowerCase()
+    .replace(/\d+/g, (number) => ` ${Number(number) || ""} `)
     .replace(/[^a-z0-9♀♂]+/g, " ")
     .trim();
+}
+
+/** Whether the typed text is part of a name. A number has to be whole: "tm 1" is not TM10. */
+export function isPartOf(query: string, name: string): boolean {
+  return /\d$/.test(query) ? ` ${name} `.includes(` ${query} `) : name.includes(query);
 }
 
 /** Ties go to whatever people look up most in the middle of a playthrough. */
@@ -32,13 +39,15 @@ const BY_TERMS = 20;
 export function score(query: string, name: string): number {
   if (!query) return 0;
   if (name === query) return 100;
+  if (/\d$/.test(query) && isPartOf(query, name)) return 90;
   if (name.startsWith(query)) return 80;
   if (name.split(" ").some((word) => word.startsWith(query))) return 60;
   if (name.includes(query)) return 40;
   // Every typed word starts some word of the name, in any order: "x charizard".
   const words = name.split(" ");
   if (query.split(" ").every((part) => words.some((word) => word.startsWith(part)))) return 50;
-  return query.length >= 4 && isNearMiss(query, name) ? NEAR_MISS : 0;
+  // Another number is another thing, not a typo.
+  return query.length >= 4 && !/\d/.test(query) && isNearMiss(query, name) ? NEAR_MISS : 0;
 }
 
 /** Forgives one wrong, missing, extra or swapped letter: "gyrados", "sceptlie". */
