@@ -4,6 +4,7 @@ import type { ReactNode } from "react";
 import { CaughtToggle } from "@/components/caught-toggle";
 import { MatchupList } from "@/components/matchup-list";
 import { MissingPage } from "@/components/missing-page";
+import { NewBadge } from "@/components/moves/new-badge";
 import { Artwork, Sprite } from "@/components/pokemon-image";
 import { EvolutionLine } from "@/components/pokemon/evolution-line";
 import { Abilities, RaisingFacts } from "@/components/pokemon/facts";
@@ -72,7 +73,7 @@ export default async function PokemonPage({ params }: Props) {
           </div>
           <div className="mt-4 flex flex-wrap items-center gap-2">
             <AddToTeam speciesId={species.id} name={species.name} />
-            <CaughtToggle speciesId={species.id} name={species.name} />
+            <CaughtToggle speciesId={species.id} name={species.name} labelled />
           </div>
           <div className="mt-5">
             <StatBars stats={species.stats} />
@@ -119,10 +120,7 @@ export default async function PokemonPage({ params }: Props) {
           </p>
         )}
         <p className="mb-5 text-muted">
-          <span className="rounded-[0.3em] bg-marker px-1 text-xs font-bold text-[#101b28]">
-            New
-          </span>{" "}
-          marks moves it never learned by level in X, Y, Omega Ruby or Alpha Sapphire.
+          <NewBadge /> marks moves it never learned by level in X, Y, Omega Ruby or Alpha Sapphire.
         </p>
         <LevelUpMoves learnset={learnset} />
       </Section>

@@ -104,7 +104,7 @@ export function MoveBrowser({ moves }: { moves: MoveEntry[] }) {
         {results.slice(0, shown).map((move) => (
           <li
             key={move.id}
-            className="grid grid-cols-[1fr_auto] items-center gap-x-4 gap-y-1 py-2.5"
+            className="grid grid-cols-[minmax(0,1fr)_auto] items-center gap-x-4 gap-y-1 py-2.5"
           >
             <div className="flex flex-wrap items-center gap-x-3 gap-y-1">
               <Link href={`/moves/${move.id}`} className="py-0.5 font-bold hover:underline">

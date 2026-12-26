@@ -3,8 +3,15 @@
 import { cn } from "@/lib/cn";
 import { toggle, updateGuide, useGuide } from "@/lib/store/guide-store";
 
+interface CaughtToggleProps {
+  speciesId: string;
+  name: string;
+  /** Says what the ball means beside it, where there is room. */
+  labelled?: boolean;
+}
+
 /** A Poké Ball that fills in once you have caught the Pokémon. */
-export function CaughtToggle({ speciesId, name }: { speciesId: string; name: string }) {
+export function CaughtToggle({ speciesId, name, labelled = false }: CaughtToggleProps) {
   const { state, ready } = useGuide();
   const caught = state.caught.includes(speciesId);
 
@@ -12,15 +19,26 @@ export function CaughtToggle({ speciesId, name }: { speciesId: string; name: str
     <button
       type="button"
       aria-pressed={caught}
-      aria-label={`${name} caught`}
+      aria-label={labelled ? undefined : `${name} caught`}
       title={caught ? "Caught. Tap to undo." : "Mark as caught"}
       disabled={!ready}
       onClick={() =>
         updateGuide((guide) => ({ ...guide, caught: toggle(guide.caught, speciesId) }))
       }
-      className="grid size-10 shrink-0 place-items-center rounded-full hover:bg-sunken"
+      className={cn(
+        "shrink-0 place-items-center hover:bg-sunken",
+        labelled
+          ? "flex min-h-10 items-center gap-2 rounded-md px-2 font-bold"
+          : "grid size-10 rounded-full",
+      )}
     >
       <BallIcon filled={caught} />
+      {labelled && (
+        <span>
+          {caught ? "Caught" : "Mark as caught"}
+          <span className="sr-only">: {name}</span>
+        </span>
+      )}
     </button>
   );
 }

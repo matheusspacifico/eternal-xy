@@ -21,13 +21,12 @@ export function MoveLine({ move, type = move.type }: MoveLineProps) {
       <span className="w-24 shrink-0">
         <TypeChip type={type} size="sm" />
       </span>
-      <Link
-        href={`/moves/${move.id}`}
-        className="min-w-0 flex-1 truncate font-bold hover:underline"
-      >
-        {move.name}
-      </Link>
-      <span className="tnum shrink-0 text-sm text-muted">{describePower(move)}</span>
+      <span className="flex min-w-0 flex-1 flex-wrap items-baseline justify-between gap-x-2">
+        <Link href={`/moves/${move.id}`} className="font-bold hover:underline">
+          {move.name}
+        </Link>
+        <span className="tnum text-sm text-muted">{describePower(move)}</span>
+      </span>
     </div>
   );
 }
