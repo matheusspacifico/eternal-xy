@@ -9,6 +9,7 @@ import { Combobox } from "@/components/ui/combobox";
 import { coverageGaps, sharedWeaknesses, type Fighter } from "@/lib/game/team";
 import { TEAM_SIZE, updateGuide, useGuide, type TeamMember } from "@/lib/store/guide-store";
 import type { StoryBattle } from "@/lib/store/progress";
+import { knownMembers, toFighter } from "@/lib/team/members";
 import type { BattleGroup } from "@/lib/team/planned-battles";
 import { loadTeamData, type TeamData } from "@/lib/team/team-data";
 
@@ -53,52 +54,38 @@ export function TeamPlanner({ groups, order }: TeamPlannerProps) {
     );
   }
   if (!data || !ready) return <p role="status">Loading your team…</p>;
-  return <Planner team={state.team} data={data} groups={groups} order={order} />;
-}
-
-/** Applies the chosen ability, item and Mega Evolution. */
-function toFighter(member: TeamMember, data: TeamData): Fighter | null {
-  const species = data.species.get(member.species);
-  if (!species) return null;
-  const moves = species.moves.filter((move) => member.moves.includes(move.id));
-  const mega = member.item ? data.megas.get(`${member.species}/${member.item}`) : undefined;
-  if (mega) return { ...mega, moves };
-  return {
-    name: species.name,
-    sprite: species.sprite,
-    types: species.types,
-    ability: member.ability ?? species.abilities[0],
-    item: member.item,
-    moves,
-  };
+  return <Planner saved={state.team} data={data} groups={groups} order={order} />;
 }
 
 interface PlannerProps extends TeamPlannerProps {
-  team: TeamMember[];
+  saved: TeamMember[];
   data: TeamData;
 }
 
-function Planner({ team, data, groups, order }: PlannerProps) {
+function Planner({ saved, data, groups, order }: PlannerProps) {
   const roster = useMemo(() => [...data.species.values()], [data]);
-  const slots = team.flatMap((member, index) => {
-    const fighter = toFighter(member, data);
-    return fighter ? [{ member, index, fighter, species: data.species.get(member.species)! }] : [];
-  });
-  const fighters = slots.map(({ fighter }) => fighter);
+  const team = knownMembers(saved, data);
+  const fighters = team.map((member) => toFighter(member, data));
   const armed = fighters.some((f) => f.moves.some((move) => move.category !== "Status"));
 
   const setTeam = (change: (team: TeamMember[]) => TeamMember[]) =>
-    updateGuide((guide) => ({ ...guide, team: change(guide.team) }));
+    updateGuide((guide) => ({ ...guide, team: change(knownMembers(guide.team, data)) }));
+
+  // Other pages count the saved team, so members this page can't show have to leave the save too.
+  const unknown = saved.length - team.length;
+  useEffect(() => {
+    if (unknown > 0) updateGuide((guide) => ({ ...guide, team: knownMembers(guide.team, data) }));
+  }, [unknown, data]);
 
   return (
     <>
       <div className="grid items-start gap-4 md:grid-cols-2 lg:grid-cols-3">
-        {slots.map(({ member, index, fighter, species }) => (
+        {team.map((member, index) => (
           <TeamSlot
             key={`${index}-${member.species}`}
             member={member}
-            species={species}
-            fighter={fighter}
+            species={data.species.get(member.species)!}
+            fighter={fighters[index]!}
             data={data}
             onChange={(next) => setTeam((all) => all.map((old, i) => (i === index ? next : old)))}
             onRemove={() => setTeam((all) => all.filter((_, i) => i !== index))}

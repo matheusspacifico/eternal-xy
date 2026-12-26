@@ -83,8 +83,7 @@ export function TeamSlot({ member, species, fighter, data, onChange, onRemove }:
 
       <ul className="mt-3 divide-y divide-line">
         {member.moves.map((id) => {
-          const move = species.moves.find((m) => m.id === id);
-          if (!move) return null;
+          const move = data.moves.get(id)!;
           return (
             <li key={id} className="flex items-center gap-2 py-1.5">
               <span className="w-24 shrink-0">

@@ -1,11 +1,20 @@
 import { describe, expect, it } from "vitest";
 import { GET } from "../src/app/team.json/route";
 import { storyBattles } from "../src/lib/data/story-battles";
+import type { TeamMember } from "../src/lib/store/guide-store";
 import { findPosition } from "../src/lib/store/progress";
+import { knownMembers, toFighter } from "../src/lib/team/members";
 import { battleGroups, battleOrder } from "../src/lib/team/planned-battles";
 import { unpack, type PackedTeamData } from "../src/lib/team/team-data";
 
 const data = unpack((await GET().json()) as PackedTeamData);
+const member = (species: string, extra: Partial<TeamMember> = {}): TeamMember => ({
+  species,
+  ability: null,
+  item: null,
+  moves: [],
+  ...extra,
+});
 const movesOf = (id: string) => data.species.get(id)!.moves.map((move) => move.id);
 
 describe("the planner's data", () => {
@@ -57,5 +66,36 @@ describe("the battle menu", () => {
   it("goes on after the credits, and only then to the Chateau", () => {
     const story = storyBattles.map(({ id }) => id);
     expect(findPosition(battleOrder, story).next).toBe("rival-kiloude");
+  });
+});
+
+describe("saves the planner can't trust", () => {
+  it("drops Pokémon, moves, items and abilities that don't exist or don't fit", () => {
+    const saved = [
+      member("mr.mime"),
+      member("gyarados", {
+        ability: "constructor",
+        item: "old-item",
+        moves: ["surf", "old-move", "surf", "spore"],
+      }),
+    ];
+    expect(knownMembers(saved, data)).toEqual([member("gyarados", { moves: ["surf"] })]);
+  });
+
+  it("keeps everything that is fine", () => {
+    const saved = [
+      member("rotom-wash", { ability: "levitate", item: "leftovers", moves: ["hydro-pump"] }),
+      member("gyarados", { ability: "moxie", moves: ["waterfall", "crunch"] }),
+    ];
+    expect(knownMembers(saved, data)).toEqual(saved);
+  });
+});
+
+describe("a member in battle", () => {
+  it("Mega Evolves when it holds its own stone", () => {
+    const mega = toFighter(member("gyarados", { item: "gyaradosite" }), data);
+    expect(mega).toMatchObject({ name: "Mega Gyarados", ability: "mold-breaker" });
+    const plain = toFighter(member("gyarados", { item: "garchompite" }), data);
+    expect(plain).toMatchObject({ name: "Gyarados", item: "garchompite" });
   });
 });
