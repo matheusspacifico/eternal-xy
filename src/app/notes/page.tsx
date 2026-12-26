@@ -183,7 +183,7 @@ export default function NotesPage() {
 function Section({ id, title, children }: { id: string; title: string; children: ReactNode }) {
   return (
     <section aria-labelledby={id} className="mt-12">
-      <h2 id={id} className="scroll-mt-32 border-t-4 border-ink pt-3 text-2xl">
+      <h2 id={id} className="border-t-4 border-ink pt-3 text-2xl">
         {title}
       </h2>
       <div className="mt-3 max-w-3xl space-y-3">{children}</div>

@@ -1,12 +1,14 @@
 "use client";
 
 import Link from "next/link";
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
+import { ChoiceFields } from "@/components/battle/variant-picker";
 import { MultiplierMark } from "@/components/matchup-list";
 import { Sprite } from "@/components/pokemon-image";
 import { Select } from "@/components/ui/fields";
-import { chooseVariant, type Choices } from "@/lib/battles/variant";
+import { chooseVariant, explainChoices, type Choices } from "@/lib/battles/variant";
 import { cn } from "@/lib/cn";
+import { describeWeather } from "@/lib/game/battle-analysis";
 import { bestAnswer, exchange, type BestHit, type Fighter, type TeamMove } from "@/lib/game/team";
 import { useGuide } from "@/lib/store/guide-store";
 import { findPosition, type StoryBattle } from "@/lib/store/progress";
@@ -38,6 +40,19 @@ export function MatchupBoard({ team, groups, order, moves, armed }: MatchupBoard
 
   const rows = team.map((mine) => party.map((theirs) => exchange(mine, theirs)));
   const answers = party.map((_, column) => bestAnswer(rows.map((row) => row[column]!)));
+  const weather = describeWeather(party);
+
+  // The last answer swaps the questions for the table, and the button you pressed goes with them.
+  const table = useRef<HTMLDivElement>(null);
+  const answered = useRef(false);
+  const onPick = (choices: Choices) => {
+    answered.current = chooseVariant(battle.variants, choices).open.length === 0;
+  };
+  useEffect(() => {
+    if (!answered.current || !table.current) return;
+    answered.current = false;
+    table.current.focus({ preventScroll: true });
+  }, [open.length]);
 
   return (
     <div className="mt-3">
@@ -60,14 +75,20 @@ export function MatchupBoard({ team, groups, order, moves, armed }: MatchupBoard
         <p className="mt-4">
           Give your Pokémon some attacking moves to see how they do against this team.
         </p>
+      ) : open.length > 0 ? (
+        <div className="mt-4 space-y-2.5">
+          <p>{explainChoices(variant)}</p>
+          <ChoiceFields team={variant} chosen={state} onPick={onPick} />
+        </div>
       ) : (
         <>
-          {open.length > 0 && <OpenChoice battleId={battle.id} team={variant} open={open} />}
           <p className="mt-4 max-w-2xl text-muted">
             Each cell shows your best move&apos;s damage on top and their best against you below.
             Stronger orange is more damage. The outlined cell in each column is your best answer.
+            {weather && ` The numbers count ${weather}.`}
           </p>
           <div
+            ref={table}
             role="region"
             aria-label="Matchup table"
             tabIndex={0}
@@ -151,28 +172,6 @@ export function MatchupBoard({ team, groups, order, moves, armed }: MatchupBoard
         </Link>
       </p>
     </div>
-  );
-}
-
-interface OpenChoiceProps {
-  battleId: string;
-  /** Which version of the team is on show. */
-  team: Choices;
-  open: (keyof Choices)[];
-}
-
-/** Some teams depend on choices you haven't told the guide about yet. */
-function OpenChoice({ battleId, team, open }: OpenChoiceProps) {
-  const choices = (["starter", "rival"] as const).filter((choice) => open.includes(choice));
-  const names = choices.map((choice) => team[choice]!.replace(/^./, (c) => c.toUpperCase()));
-  return (
-    <p className="mt-4">
-      This is the team for {names.join(" and ")}.{" "}
-      <Link href={`/battles/${battleId}`} className="link font-bold">
-        Choose your {choices.join(" and ")}
-      </Link>{" "}
-      to see yours.
-    </p>
   );
 }
 
