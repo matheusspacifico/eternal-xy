@@ -23,16 +23,14 @@ export function MultiplierMark({ value, className }: { value: number; className?
 
 interface MatchupListProps {
   matchups: Matchup[];
-  /** Leaves out resistances and immunities, for places that only need the weak spots. */
-  weaknessesOnly?: boolean;
   size?: "sm" | "md";
 }
 
 /** A Pokémon's defences: one line per multiplier, hardest hit first. Neutral types are omitted. */
-export function MatchupList({ matchups, weaknessesOnly = false, size = "md" }: MatchupListProps) {
+export function MatchupList({ matchups, size = "md" }: MatchupListProps) {
   const groups = new Map<number, Matchup[]>();
   for (const matchup of matchups) {
-    if (matchup.multiplier === 1 || (weaknessesOnly && matchup.multiplier < 1)) continue;
+    if (matchup.multiplier === 1) continue;
     groups.set(matchup.multiplier, [...(groups.get(matchup.multiplier) ?? []), matchup]);
   }
   const rows = [...groups].sort(([a], [b]) => b - a);
