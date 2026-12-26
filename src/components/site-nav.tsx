@@ -1,8 +1,8 @@
 "use client";
 
-import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useRef } from "react";
+import { PageLink } from "@/components/page-link";
 import { cn } from "@/lib/cn";
 
 export const SECTIONS = [
@@ -49,7 +49,7 @@ export function SiteNav({ className }: { className?: string }) {
           const current = isCurrent(href, pathname);
           return (
             <li key={href}>
-              <Link
+              <PageLink
                 href={href}
                 aria-current={current ? "page" : undefined}
                 className={cn(
@@ -58,7 +58,7 @@ export function SiteNav({ className }: { className?: string }) {
                 )}
               >
                 {label}
-              </Link>
+              </PageLink>
             </li>
           );
         })}

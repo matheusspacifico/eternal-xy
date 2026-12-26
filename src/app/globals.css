@@ -98,6 +98,12 @@
     text-underline-offset: 0.18em;
   }
 
+  /* The header lies inside the scroll padding, so Tab in it would scroll the page to reveal it. */
+  body > header :is(a, button) {
+    scroll-margin-block: calc(-1 * (var(--header-height) + 0.7rem))
+      calc(var(--header-height) + 0.7rem);
+  }
+
   :focus-visible {
     outline: 3px solid var(--link);
     outline-offset: 2px;
