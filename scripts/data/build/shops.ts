@@ -64,8 +64,16 @@ export function buildShops(raw: RawItems, game: GameData): Shop[] {
   for (const known of Object.keys(SHOPS)) {
     if (!headings.has(known)) throw new Error(`The PDF no longer has a shop called "${known}"`);
   }
+  // The PDF forgets this one. The marts sell it from the second badge on.
+  const capsule = "Ability Capsule";
+  const everyMart: Shop = {
+    place: "Every Poké Mart",
+    counter: "Main counter, once you have two badges",
+    chapter: 3,
+    stock: [{ item: itemId(capsule), price: game.prices[capsule]! }],
+  };
   return raw.shops
-    .map(({ shop, swaps }) => {
+    .map(({ shop, swaps }): Shop => {
       const info = SHOPS[shop];
       if (!info) throw new Error(`Unknown shop in the PDF: "${shop}"`);
       return {
@@ -80,5 +88,6 @@ export function buildShops(raw: RawItems, game: GameData): Shop[] {
         }),
       };
     })
+    .concat(everyMart)
     .sort((a, b) => a.chapter - b.chapter);
 }

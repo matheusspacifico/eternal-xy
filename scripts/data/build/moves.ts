@@ -1,7 +1,7 @@
 import type { Ability, Move, MoveTrait } from "../../../src/lib/game/model.ts";
 import type { TypeName } from "../../../src/lib/game/type-chart.ts";
 import { dex, slugify } from "../lib/dex.ts";
-import { plainWords } from "./wording.ts";
+import { FIELD_ABILITIES, plainWords } from "./wording.ts";
 
 const moveById = new Map(
   dex.moves
@@ -61,7 +61,11 @@ export function buildAbilities(ids: Iterable<string>): Ability[] {
     .map((id) => {
       const ability = abilityById.get(id);
       if (!ability) throw new Error(`Unknown ability id: ${id}`);
-      return { id, name: ability.name, effect: plainWords(ability.shortDesc || ability.desc) };
+      return {
+        id,
+        name: ability.name,
+        effect: FIELD_ABILITIES[id] ?? plainWords(ability.shortDesc || ability.desc),
+      };
     })
     .sort((a, b) => a.name.localeCompare(b.name, "en"));
 }
