@@ -9,6 +9,7 @@ import { TypePicker } from "@/components/types/type-picker";
 import { defensiveProfile } from "@/lib/game/matchup";
 import { effectiveness, TYPES, type TypeName } from "@/lib/game/type-chart";
 import { describeWalls, findTyping, findWalls, type RosterEntry } from "@/lib/game/type-tools";
+import { pokedexPath } from "@/lib/pokedex-path";
 
 const EXAMPLES = 12;
 
@@ -38,9 +39,7 @@ export function DefenceLab({ roster }: { roster: RosterEntry[] }) {
               {matches.slice(0, EXAMPLES).map((entry) => (
                 <li key={entry.id}>
                   <Link
-                    href={
-                      entry.baseId ? `/pokedex/${entry.baseId}#${entry.id}` : `/pokedex/${entry.id}`
-                    }
+                    href={pokedexPath(entry)}
                     title={entry.name}
                     className="block rounded-md hover:bg-sunken"
                   >

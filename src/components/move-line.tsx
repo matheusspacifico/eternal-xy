@@ -9,7 +9,7 @@ interface MoveLineProps {
   type?: TypeName;
 }
 
-export function describePower(move: Move): string {
+function describePower(move: Move): string {
   if (move.category === "Status") return "Status";
   return `${move.category} ${move.power ?? "varies"}`;
 }

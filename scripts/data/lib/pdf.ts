@@ -54,7 +54,7 @@ export async function readPdfLines(path: string): Promise<TextLine[]> {
 }
 
 /** Straightens typographic quotes and collapses runs of whitespace. */
-export function normalizeText(text: string): string {
+function normalizeText(text: string): string {
   return text
     .replace(/[\u2018\u2019]/g, "'")
     .replace(/[\u201c\u201d]/g, '"')

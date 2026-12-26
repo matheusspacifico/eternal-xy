@@ -109,7 +109,7 @@
     outline-offset: 2px;
   }
 
-  /* Only focusPlace() sets this: the focus marks where to read on, not something to press. */
+  /* Headings and result counts take focus to mark where to read on. They are nothing to press. */
   [tabindex="-1"]:focus {
     outline: none;
   }

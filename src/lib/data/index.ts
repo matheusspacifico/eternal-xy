@@ -91,7 +91,7 @@ export interface WildLocation {
   section: string | null;
   table: EncounterTable;
   encounter: Encounter;
-  /** Total rate when the docs list the species more than once in the same table. */
+  /** Total rate, because a table can list a species in several colours, sizes or hordes. */
   rate: number;
 }
 

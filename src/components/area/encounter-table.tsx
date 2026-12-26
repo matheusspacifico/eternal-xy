@@ -6,6 +6,7 @@ import { getSpecies } from "@/lib/data";
 import { getItem } from "@/lib/data/items";
 import { findRepelTrick, tableAccess } from "@/lib/game/access";
 import { chapterLabel } from "@/lib/game/chapters";
+import { describeLevels } from "@/lib/game/levels";
 import type { Area, Encounter, EncounterTable } from "@/lib/game/model";
 
 export function EncounterTableView({ area, table }: { area: Area; table: EncounterTable }) {
@@ -42,10 +43,6 @@ export function EncounterTableView({ area, table }: { area: Area; table: Encount
       )}
     </section>
   );
-}
-
-export function describeLevels([min, max]: [number, number]): string {
-  return min === max ? `Level ${min}` : `Level ${min} to ${max}`;
 }
 
 function EncounterRow({ encounter, isHorde }: { encounter: Encounter; isHorde: boolean }) {

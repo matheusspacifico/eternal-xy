@@ -1,7 +1,6 @@
 import type { ReactNode } from "react";
 import { cn } from "@/lib/cn";
-
-export type PlaceKind = "route" | "town" | "landmark";
+import type { PlaceKind } from "@/lib/game/model";
 
 const SIZES = {
   sm: "gap-2 px-3 py-1.5 text-base",

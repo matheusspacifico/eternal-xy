@@ -16,7 +16,7 @@ import { requireMove, requireSpecies } from "../lib/dex.ts";
  * slightly against you, so that a win doesn't hang on a lucky one.
  */
 
-export const gen = Generations.get(6);
+const gen = Generations.get(6);
 
 /** How far your hits fall short of the average, and theirs exceed it. Rolls vary by about 8%. */
 const BAD_LUCK = 0.05;
@@ -26,7 +26,7 @@ const MAX_TURNS = 12;
 type Stat = "atk" | "def" | "spa" | "spd" | "spe";
 type Stages = Partial<Record<Stat, number>>;
 
-export interface Attack {
+interface Attack {
   id: string;
   accuracy: number;
   /** Its type once Pixilate and the like have had their say. */

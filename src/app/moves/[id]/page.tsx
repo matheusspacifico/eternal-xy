@@ -7,8 +7,9 @@ import { Sprite } from "@/components/pokemon-image";
 import { TypeChip } from "@/components/type-chip";
 import { findMove, machineByMove, moves } from "@/lib/data";
 import { findItem } from "@/lib/data/items";
-import { isUsedByOpponent, learnersOf, type LevelLearner } from "@/lib/data/learners";
+import { learnersOf, type LevelLearner } from "@/lib/data/learners";
 import type { Species } from "@/lib/game/model";
+import { pokedexPath } from "@/lib/pokedex-path";
 
 type Props = PageProps<"/moves/[id]">;
 
@@ -77,12 +78,6 @@ export default async function MovePage({ params }: Props) {
           <LearnerGrid learners={byReminder} />
         </Section>
       )}
-      {!machine && byLevel.length + byReminder.length === 0 && (
-        <p className="mt-10">
-          No Pokémon you can own learns it.
-          {isUsedByOpponent(move.id) && " Only an opponent uses it."}
-        </p>
-      )}
     </>
   );
 }
@@ -129,17 +124,16 @@ function LearnerGrid({ learners, showLevel }: { learners: LevelLearner[]; showLe
   );
 }
 
-/** A forme is described on the page of its base form. */
-function pathTo({ id, baseId }: Species): string {
-  return baseId ? `/pokedex/${baseId}#${id}` : `/pokedex/${id}`;
-}
-
 function SpeciesGrid({ species }: { species: Species[] }) {
   return (
     <ul className="flex flex-wrap gap-0.5">
       {species.map((entry) => (
         <li key={entry.id}>
-          <Link href={pathTo(entry)} title={entry.name} className="block rounded-md hover:bg-panel">
+          <Link
+            href={pokedexPath(entry)}
+            title={entry.name}
+            className="block rounded-md hover:bg-panel"
+          >
             <Sprite id={entry.sprite} alt={entry.name} className="size-11" />
           </Link>
         </li>
@@ -151,7 +145,7 @@ function SpeciesGrid({ species }: { species: Species[] }) {
 function SpeciesLink({ species, children }: { species: Species; children?: ReactNode }) {
   return (
     <Link
-      href={pathTo(species)}
+      href={pokedexPath(species)}
       className="group flex items-center gap-2 rounded-md p-1 hover:bg-panel"
     >
       <Sprite id={species.sprite} className="size-11" />

@@ -5,7 +5,7 @@ import { useEffect, useRef } from "react";
 import { PageLink } from "@/components/page-link";
 import { cn } from "@/lib/cn";
 
-export const SECTIONS = [
+const SECTIONS = [
   { href: "/", label: "Journey" },
   { href: "/areas", label: "Areas" },
   { href: "/battles", label: "Battles" },

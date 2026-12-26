@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { describeLevels, EncounterTableView } from "@/components/area/encounter-table";
+import { EncounterTableView } from "@/components/area/encounter-table";
 import { MissingPage } from "@/components/missing-page";
 import { PlaceSign } from "@/components/place-sign";
 import { areas, battles, findArea, getSpecies } from "@/lib/data";
@@ -9,6 +9,7 @@ import { specials } from "@/lib/data/specials";
 import { story } from "@/lib/data/story-battles";
 import { Sprite } from "@/components/pokemon-image";
 import { chapterLabel } from "@/lib/game/chapters";
+import { describeLevels } from "@/lib/game/levels";
 import type { Area } from "@/lib/game/model";
 
 type Props = PageProps<"/areas/[id]">;

@@ -1,6 +1,6 @@
 import "server-only";
 
-import { battles, getLearnset, machineByMove, species } from "@/lib/data";
+import { getLearnset, machineByMove, species } from "@/lib/data";
 import type { LevelUpMove, Species } from "@/lib/game/model";
 
 export interface LevelLearner {
@@ -55,10 +55,4 @@ export function learnersOf(moveId: string): Learners {
     byReminder,
     byMachine: machine ? learners.filter((learner) => usesMachine(learner, machine)) : [],
   };
-}
-
-export function isUsedByOpponent(moveId: string): boolean {
-  return battles.some(({ variants }) =>
-    variants.some(({ party }) => party.some(({ moves }) => moves.includes(moveId))),
-  );
 }

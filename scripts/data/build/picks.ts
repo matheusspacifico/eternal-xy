@@ -77,7 +77,7 @@ export function battlesToPlan(battles: Battle[], story: StoryChapter[]): Battle[
 
 // --- Where you are when the battle starts ----------------------------------------------------
 
-export interface Progress {
+interface Progress {
   chapter: number;
   /** Places of this chapter behind you. "Lumiose City, north half" counts as Lumiose City. */
   passed: Set<string>;
@@ -85,7 +85,7 @@ export interface Progress {
   won: Set<string>;
 }
 
-export function progressBefore(battleId: string, story: StoryChapter[]): Progress {
+function progressBefore(battleId: string, story: StoryChapter[]): Progress {
   const won = new Set<string>();
   const before = new Set<string>();
   for (const { chapter, stops } of story) {
@@ -125,7 +125,7 @@ function hasSource({ place, detail, chapter }: ItemSource, now: Progress): boole
 
 // --- What you can own by then ----------------------------------------------------------------
 
-export interface Origin {
+interface Origin {
   from: string;
   place: string;
   chapter: number;
@@ -136,7 +136,7 @@ export interface Origin {
 }
 
 /** Everything that can be on your team when the battle starts, with where its family is caught. */
-export function ownedBefore(
+function ownedBefore(
   now: Progress,
   level: number,
   data: PickData,
@@ -240,7 +240,7 @@ function isItemReached(name: string, now: Progress, data: PickData): boolean {
   );
 }
 
-export function knownMoves(
+function knownMoves(
   id: string,
   now: Progress,
   level: number,

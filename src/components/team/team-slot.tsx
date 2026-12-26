@@ -6,6 +6,7 @@ import { TypeChip, TypeChips } from "@/components/type-chip";
 import { Combobox } from "@/components/ui/combobox";
 import { moveTypeFor } from "@/lib/game/matchup";
 import { isTypeUnknown, type Fighter, type TeamMove } from "@/lib/game/team";
+import { pokedexPath } from "@/lib/pokedex-path";
 import type { TeamMember } from "@/lib/store/guide-store";
 import type { TeamData, TeamSpecies } from "@/lib/team/team-data";
 
@@ -23,8 +24,6 @@ interface TeamSlotProps {
 /** One of your Pokémon, editable in place. */
 export function TeamSlot({ member, species, fighter, data, onChange, onRemove }: TeamSlotProps) {
   const free = species.moves.filter((move) => !member.moves.includes(move.id));
-  // Formes are described on the page of the species they belong to.
-  const page = species.baseId ? `${species.baseId}#${species.id}` : species.id;
 
   return (
     <article className="rounded-xl bg-panel p-3 sm:p-4">
@@ -32,7 +31,7 @@ export function TeamSlot({ member, species, fighter, data, onChange, onRemove }:
         <Sprite id={fighter.sprite} className="size-16" />
         <div className="min-w-0 flex-1">
           <h3 className="text-lg">
-            <Link href={`/pokedex/${page}`} className="hover:underline">
+            <Link href={pokedexPath(species)} className="hover:underline">
               {fighter.name}
             </Link>
           </h3>

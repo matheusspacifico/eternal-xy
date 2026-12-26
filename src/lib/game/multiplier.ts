@@ -20,10 +20,10 @@ export function describeMultiplier(value: number): string {
   return `${Number(value.toFixed(2))} times the damage`;
 }
 
-export type Heat = "4" | "2" | "1" | "half" | "quarter" | "0";
+type Heat = "4" | "2" | "1" | "half" | "quarter" | "0";
 
 /** Buckets in-between values (Filter's 1.5×, Dry Skin's 2.5×) with their nearest neighbour. */
-export function heat(value: number): Heat {
+function heat(value: number): Heat {
   if (value === 0) return "0";
   if (value >= 3) return "4";
   if (value > 1) return "2";

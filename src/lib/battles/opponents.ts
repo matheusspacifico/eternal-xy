@@ -3,6 +3,7 @@ import "server-only";
 import { getAbility, getMove, getSpecies } from "@/lib/data";
 import { getItem } from "@/lib/data/items";
 import { listWarnings, teamWeather, type Opponent } from "@/lib/game/battle-analysis";
+import { describeLevels } from "@/lib/game/levels";
 import type { BattleFormat, PartyMember } from "@/lib/game/model";
 
 export function opponentsOf(party: PartyMember[], format: BattleFormat): Opponent[] {
@@ -28,7 +29,5 @@ export function warningsFor(party: Opponent[]) {
 
 export function levelRange(party: PartyMember[]): string {
   const levels = party.map((member) => member.level);
-  const low = Math.min(...levels);
-  const high = Math.max(...levels);
-  return low === high ? `Level ${low}` : `Level ${low} to ${high}`;
+  return describeLevels([Math.min(...levels), Math.max(...levels)]);
 }

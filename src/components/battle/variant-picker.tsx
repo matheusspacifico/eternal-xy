@@ -18,7 +18,7 @@ const STARTERS: { id: Starter; label: string }[] = [
   { id: "froakie", label: "Froakie" },
 ];
 
-export function variantPath(battleId: string, rival: Rival | null, starter: Starter | null) {
+function variantPath(battleId: string, rival: Rival | null, starter: Starter | null) {
   return `/battles/${battleId}/${[rival, starter].filter(Boolean).join("-")}`;
 }
 

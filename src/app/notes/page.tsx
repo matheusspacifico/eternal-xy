@@ -1,8 +1,8 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import type { ReactNode } from "react";
-import { describeLevels as sentenceCaseLevels } from "@/components/area/encounter-table";
 import { areas, baseSpecies, battles, getSpecies } from "@/lib/data";
+import { describeLevels as sentenceCaseLevels } from "@/lib/game/levels";
 
 export const metadata: Metadata = {
   title: "Notes",

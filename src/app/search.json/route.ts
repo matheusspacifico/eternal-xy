@@ -2,6 +2,7 @@ import { areas, battles, moves, species } from "@/lib/data";
 import { items } from "@/lib/data/items";
 import { story } from "@/lib/data/story-battles";
 import { stopId } from "@/lib/journey/stop-id";
+import { pokedexPath } from "@/lib/pokedex-path";
 import type { SearchEntry } from "@/lib/search/search";
 
 /** What the game calls the battles listed here as "Your rival". */
@@ -24,7 +25,7 @@ export function GET() {
     ...species.map((s) => ({
       kind: "Pokémon" as const,
       name: s.name,
-      href: `/pokedex/${s.baseId ?? s.id}${s.baseId ? `#${s.id}` : ""}`,
+      href: pokedexPath(s),
       types: s.types,
       sprite: s.sprite,
     })),
