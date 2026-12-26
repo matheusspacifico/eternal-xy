@@ -47,7 +47,8 @@ export function score(query: string, name: string): number {
   const words = name.split(" ");
   if (query.split(" ").every((part) => words.some((word) => word.startsWith(part)))) return 50;
   // Another number is another thing, not a typo.
-  return query.length >= 4 && !/\d/.test(query) && isNearMiss(query, name) ? NEAR_MISS : 0;
+  const hasItsNumbers = (query.match(/\d+/g) ?? []).every((number) => isPartOf(number, name));
+  return query.length >= 4 && hasItsNumbers && isNearMiss(query, name) ? NEAR_MISS : 0;
 }
 
 /** Forgives one wrong, missing, extra or swapped letter: "gyrados", "sceptlie". */

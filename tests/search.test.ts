@@ -47,6 +47,7 @@ describe("search", () => {
   it("forgives one typo", () => {
     expect(names("gyrados")).toEqual(["Gyarados"]);
     expect(names("earthqauke")).toEqual(["Earthquake"]);
+    expect(names("rotue 2")).toEqual(["Route 2"]);
   });
 
   it("doesn't take another number for a typo", () => {
