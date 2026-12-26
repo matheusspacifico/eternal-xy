@@ -7,6 +7,8 @@ export interface SearchEntry {
   name: string;
   href: string;
   detail?: string;
+  /** Other words that find it. They are never shown, and count for less than the name. */
+  terms?: string;
   types?: TypeName[];
   sprite?: number;
 }
@@ -23,6 +25,9 @@ export function normalize(text: string): string {
 /** Ties go to whatever people look up most in the middle of a playthrough. */
 const KIND_ORDER: SearchKind[] = ["Pokémon", "Area", "Battle", "Move", "Item"];
 
+const NEAR_MISS = 15;
+const BY_TERMS = 20;
+
 /** 0 means no match. */
 export function score(query: string, name: string): number {
   if (!query) return 0;
@@ -33,7 +38,7 @@ export function score(query: string, name: string): number {
   // Every typed word starts some word of the name, in any order: "x charizard".
   const words = name.split(" ");
   if (query.split(" ").every((part) => words.some((word) => word.startsWith(part)))) return 50;
-  return query.length >= 4 && isNearMiss(query, name) ? 15 : 0;
+  return query.length >= 4 && isNearMiss(query, name) ? NEAR_MISS : 0;
 }
 
 /** Forgives one wrong, missing, extra or swapped letter: "gyrados", "sceptlie". */
@@ -63,17 +68,27 @@ function withinOneEdit(a: string, b: string): boolean {
   );
 }
 
+/** What the extra terms find comes after every name, but before a name that takes a typo. */
+function rate(query: string, { name, terms }: SearchEntry): number {
+  const byName = score(query, normalize(name));
+  if (!terms || byName > NEAR_MISS) return byName;
+  return score(query, normalize(`${name} ${terms}`)) > NEAR_MISS ? BY_TERMS : byName;
+}
+
 export function search(entries: SearchEntry[], rawQuery: string, limit = 30): SearchEntry[] {
   const query = normalize(rawQuery);
   return entries
-    .map((entry) => ({ entry, points: score(query, normalize(entry.name)) }))
+    .map((entry) => ({ entry, points: rate(query, entry) }))
     .filter(({ points }) => points > 0)
     .sort(
       (a, b) =>
         b.points - a.points ||
         KIND_ORDER.indexOf(a.entry.kind) - KIND_ORDER.indexOf(b.entry.kind) ||
-        a.entry.name.length - b.entry.name.length ||
-        a.entry.name.localeCompare(b.entry.name, "en"),
+        // Battles found by their place stay in story order.
+        (a.points === BY_TERMS
+          ? 0
+          : a.entry.name.length - b.entry.name.length ||
+            a.entry.name.localeCompare(b.entry.name, "en")),
     )
     .slice(0, limit)
     .map(({ entry }) => entry);

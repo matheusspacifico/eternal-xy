@@ -171,8 +171,8 @@ export function SiteSearch() {
             )}
             {!failed && deferredQuery && entries && results.length === 0 && (
               <p className="p-3">
-                Nothing matches “{deferredQuery}”. Only Pokémon, moves and items that exist in
-                X&nbsp;and&nbsp;Y are listed.
+                Nothing in the guide matches “{deferredQuery}”. You can search for Pokémon, places,
+                trainers, moves and items.
               </p>
             )}
             <ul id={listId} role="listbox" aria-label="Results">

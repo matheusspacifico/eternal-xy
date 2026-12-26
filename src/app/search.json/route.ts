@@ -1,6 +1,16 @@
 import { areas, battles, moves, species } from "@/lib/data";
 import { items } from "@/lib/data/items";
+import { story } from "@/lib/data/story-battles";
+import { stopId } from "@/lib/journey/stop-id";
 import type { SearchEntry } from "@/lib/search/search";
+
+/** What the game calls the battles listed here as "Your rival". */
+const RIVAL_NAMES = ["Calem", "Serena"];
+
+/** Towns and landmarks without a page of their own, which only the journey shows. */
+const journeyPlaces = story.flatMap(({ chapter, stops }) =>
+  stops.flatMap((stop) => ("place" in stop && !stop.area ? [{ place: stop.place, chapter }] : [])),
+);
 
 /** The search index, fetched the first time the search box is touched. */
 export function GET() {
@@ -18,11 +28,18 @@ export function GET() {
       href: `/areas/${area.id}`,
       detail: area.subtitle ?? undefined,
     })),
-    ...battles.map((battle) => ({
+    ...journeyPlaces.map(({ place, chapter }) => ({
+      kind: "Area" as const,
+      name: place,
+      href: `/#${stopId(place)}`,
+      detail: `Journey, chapter ${chapter}`,
+    })),
+    ...battles.map(({ id, name, role, place, variants }) => ({
       kind: "Battle" as const,
-      name: battle.name,
-      href: `/battles/${battle.id}`,
-      detail: `${battle.role}, ${battle.place}`,
+      name,
+      href: `/battles/${id}`,
+      detail: `${role}, ${place}`,
+      terms: [role, place, ...(variants.some(({ rival }) => rival) ? RIVAL_NAMES : [])].join(" "),
     })),
     ...moves.map((move) => ({
       kind: "Move" as const,
