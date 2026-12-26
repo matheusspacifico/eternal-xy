@@ -18,7 +18,7 @@ export function EvolutionLine({ root, current }: EvolutionLineProps) {
       <div className="sm:hidden">
         <Branch id={root} current={current} />
       </div>
-      <div className="relative hidden overflow-x-auto pb-1 sm:block">
+      <div className="relative -m-1.5 hidden overflow-x-auto p-1.5 sm:block">
         <Stage id={root} current={current} />
       </div>
     </>

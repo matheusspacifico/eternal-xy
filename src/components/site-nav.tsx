@@ -21,21 +21,30 @@ function isCurrent(href: string, pathname: string) {
   return href === "/" ? pathname === "/" : pathname === href || pathname.startsWith(`${href}/`);
 }
 
+/** On a phone the row scrolls. This brings one of its links into view. */
+function center(link: HTMLElement) {
+  const strip = link.closest("ul")!;
+  strip.scrollLeft = link.offsetLeft - (strip.clientWidth - link.offsetWidth) / 2;
+}
+
 export function SiteNav({ className }: { className?: string }) {
   const pathname = usePathname();
   const list = useRef<HTMLUListElement>(null);
 
-  // On a phone the row scrolls; bring the current section into view after moving to it.
   useEffect(() => {
-    const strip = list.current;
-    const current = strip?.querySelector<HTMLElement>('[aria-current="page"]');
-    if (!strip || !current) return;
-    strip.scrollLeft = current.offsetLeft - (strip.clientWidth - current.offsetWidth) / 2;
+    const current = list.current?.querySelector<HTMLElement>('[aria-current="page"]');
+    if (current) center(current);
   }, [pathname]);
 
   return (
     <nav aria-label="Sections" className={className}>
-      <ul ref={list} className="relative flex [scrollbar-width:none] gap-1 overflow-x-auto">
+      {/* The padding leaves room for the focus ring, which the scrolling row would cut off. */}
+      <ul
+        ref={list}
+        // Only for the keyboard: moving a link under a finger would lose the tap.
+        onFocus={(event) => event.target.matches(":focus-visible") && center(event.target)}
+        className="relative -m-1.5 flex [scrollbar-width:none] gap-1 overflow-x-auto p-1.5"
+      >
         {SECTIONS.map(({ href, label }) => {
           const current = isCurrent(href, pathname);
           return (
