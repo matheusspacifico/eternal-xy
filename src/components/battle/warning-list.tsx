@@ -16,18 +16,12 @@ export function WarningList({ warnings, party }: { warnings: Warning[]; party: O
           <div key={label}>
             <dt className="font-bold">{label}</dt>
             <dd>
-              {entries.map(({ opponent, because }, i) => {
-                const { species } = party[opponent]!;
-                return (
-                  <span key={opponent}>
-                    {i > 0 && "; "}
-                    <JumpLink to={`slot-${opponent + 1}`} className="link">
-                      {species.name}
-                    </JumpLink>{" "}
-                    ({because})
-                  </span>
-                );
-              })}
+              {[...Map.groupBy(entries, ({ because }) => because)].map(([because, group], i) => (
+                <span key={because}>
+                  {i > 0 && "; "}
+                  <Names party={party} slots={group.map(({ opponent }) => opponent)} /> ({because})
+                </span>
+              ))}
               . <span className="text-muted">{advice}</span>
             </dd>
           </div>
@@ -35,4 +29,16 @@ export function WarningList({ warnings, party }: { warnings: Warning[]; party: O
       </dl>
     </section>
   );
+}
+
+/** "Surskit, Joltik and Dustox", each linked to its card. */
+function Names({ party, slots }: { party: Opponent[]; slots: number[] }) {
+  return slots.map((slot, i) => (
+    <span key={slot}>
+      {i > 0 && (i === slots.length - 1 ? " and " : ", ")}
+      <JumpLink to={`slot-${slot + 1}`} className="link">
+        {party[slot]!.species.name}
+      </JumpLink>
+    </span>
+  ));
 }
