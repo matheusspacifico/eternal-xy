@@ -1,4 +1,5 @@
-import { effectiveness, typeMultiplier, TYPES, type TypeName } from "./type-chart.ts";
+import type { MoveTrait } from "./model.ts";
+import { effectiveness, TYPES, type TypeName } from "./type-chart.ts";
 
 export interface Defender {
   types: readonly TypeName[];
@@ -38,16 +39,34 @@ const SUPER_EFFECTIVE_GUARD: Record<string, string> = {
   "solid-rock": "Solid Rock",
 };
 
+const TRAIT_IMMUNITY: Record<string, { trait: MoveTrait; name: string }> = {
+  bulletproof: { trait: "ball", name: "Bulletproof" },
+  soundproof: { trait: "sound", name: "Soundproof" },
+};
+
+/** Attackers with one of these hit as if the target had no ability. */
+const IGNORES_ABILITIES = new Set(["mold-breaker", "teravolt", "turboblaze"]);
+
+/** Ids can come from an edited save, and every object answers to names like "constructor". */
+function lookUp<T>(table: Record<string, T>, id: string | null | undefined): T | undefined {
+  return id && Object.hasOwn(table, id) ? table[id] : undefined;
+}
+
 /**
  * What one attacking type does to a Pokémon once its ability and held item are counted.
  * One-use items such as type-resist berries are left out: they change a single hit, so the
  * interface lists them as warnings instead of folding them into the number.
  */
 export function defend(attacking: TypeName, defender: Defender): Matchup {
+  return applyDefences(attacking, effectiveness(attacking, defender.types), defender);
+}
+
+/** Takes the type chart's answer and applies what the target holds and its ability, in that order. */
+function applyDefences(attacking: TypeName, chart: number, defender: Defender): Matchup {
   const { ability, item } = defender;
   const grounded = item === "iron-ball";
 
-  let multiplier = effectiveness(attacking, defender.types);
+  let multiplier = chart;
   let because: string | undefined;
 
   if (attacking === "Ground") {
@@ -61,22 +80,23 @@ export function defend(attacking: TypeName, defender: Defender): Matchup {
     }
   }
 
-  const immunity = ability ? ABILITY_IMMUNITY[ability] : undefined;
+  const immunity = lookUp(ABILITY_IMMUNITY, ability);
   if (immunity?.type === attacking && !(ability === "levitate" && grounded)) {
     return multiplier === 0
       ? { type: attacking, multiplier }
       : { type: attacking, multiplier: 0, because: immunity.name };
   }
 
-  const scale = ability ? ABILITY_SCALE[ability] : undefined;
+  const scale = lookUp(ABILITY_SCALE, ability);
   if (scale?.types.includes(attacking) && multiplier > 0) {
     multiplier *= scale.by;
     because = scale.name;
   }
 
-  if (ability && SUPER_EFFECTIVE_GUARD[ability] && multiplier > 1) {
+  const guard = lookUp(SUPER_EFFECTIVE_GUARD, ability);
+  if (guard && multiplier > 1) {
     multiplier *= 0.75;
-    because = SUPER_EFFECTIVE_GUARD[ability];
+    because = guard;
   }
 
   if (ability === "wonder-guard" && multiplier <= 1 && multiplier > 0) {
@@ -98,39 +118,70 @@ const SKIN_ABILITY: Record<string, TypeName> = {
   refrigerate: "Ice",
 };
 
+/** Moves that settle their own type, so abilities that change types leave them alone. */
+const OWN_TYPE = new Set([
+  "hidden-power",
+  "judgment",
+  "natural-gift",
+  "techno-blast",
+  "weather-ball",
+]);
+
 export interface AttackingMove {
   id: string;
   type: TypeName;
   category: "Physical" | "Special" | "Status";
+  traits?: MoveTrait[];
 }
 
 /** The type a move really has when this Pokémon uses it. */
 export function moveTypeFor(move: AttackingMove, attackerAbility?: string | null): TypeName {
+  if (OWN_TYPE.has(move.id)) return move.type;
   if (attackerAbility === "normalize") return "Normal";
-  if (move.type === "Normal" && attackerAbility && SKIN_ABILITY[attackerAbility]) {
-    return SKIN_ABILITY[attackerAbility]!;
-  }
+  if (move.type === "Normal") return lookUp(SKIN_ABILITY, attackerAbility) ?? "Normal";
   return move.type;
 }
 
-/** Damage multiplier of a specific move, including the two moves that bend the chart. */
+/** Damage multiplier of a specific move, including the moves and abilities that bend the chart. */
 export function moveMatchup(
   move: AttackingMove,
   defender: Defender,
   attackerAbility?: string | null,
 ): Matchup {
   const type = moveTypeFor(move, attackerAbility);
-  const base = defend(type, defender);
-  if (base.multiplier === 0) return base;
+  const target = IGNORES_ABILITIES.has(attackerAbility ?? "")
+    ? { ...defender, ability: null }
+    : defender;
+
+  const immunity = lookUp(TRAIT_IMMUNITY, target.ability);
+  if (immunity && move.traits?.includes(immunity.trait)) {
+    return { type, multiplier: 0, because: immunity.name };
+  }
+
+  const chart = chartFor(move, type, target.types, attackerAbility);
+  const matchup = applyDefences(type, chart, target);
+  if (move.traits?.includes("fixed") && matchup.multiplier > 0) return { type, multiplier: 1 };
+  if (attackerAbility === "tinted-lens" && chart < 1) {
+    return { ...matchup, multiplier: matchup.multiplier * 2 };
+  }
+  return matchup;
+}
+
+/** The type chart's answer for a move. Scrappy and two moves rewrite it. */
+function chartFor(
+  move: AttackingMove,
+  type: TypeName,
+  types: readonly TypeName[],
+  attackerAbility?: string | null,
+): number {
+  const without = (ignored: TypeName) => types.filter((other) => other !== ignored);
 
   // Freeze-Dry treats Water as a weakness instead of a resistance.
-  if (move.id === "freeze-dry" && defender.types.includes("Water")) {
-    return { type, multiplier: base.multiplier * 4, because: "Freeze-Dry" };
+  if (move.id === "freeze-dry" && types.includes("Water")) {
+    return 2 * effectiveness(type, without("Water"));
   }
   // Flying Press is Fighting and Flying at once.
-  if (move.id === "flying-press") {
-    const flying = defender.types.reduce((n, t) => n * typeMultiplier("Flying", t), 1);
-    return { type, multiplier: base.multiplier * flying, because: "Flying Press" };
-  }
-  return base;
+  const second = move.id === "flying-press" ? effectiveness("Flying", types) : 1;
+  const scrappy = attackerAbility === "scrappy" && (type === "Normal" || type === "Fighting");
+  return second * effectiveness(type, scrappy ? without("Ghost") : types);
 }
