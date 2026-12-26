@@ -248,10 +248,15 @@ const RULES: WarningRule[] = [
     },
   },
   {
-    label: "Throws your damage back",
+    label: "Throws physical hits back",
+    advice: "Counter returns twice the damage, so use special moves against it.",
+    moves: ["counter"],
+  },
+  {
+    label: "Throws any hit back",
     advice:
-      "Counter returns physical hits only, so use special moves against it. Metal Burst returns any hit: do a little damage first, then knock it out in one blow.",
-    moves: ["counter", "metal-burst"],
+      "Metal Burst returns one and a half times the damage. Do a little first, then knock it out in one blow.",
+    moves: ["metal-burst"],
   },
   {
     label: "Takes you down with it",
@@ -379,11 +384,31 @@ const RULES: WarningRule[] = [
     moves: ["reflect", "light-screen"],
   },
   {
-    label: "Changes the weather",
+    label: "Brings sun",
     advice:
-      "It lasts 5 turns, or 8 with the matching rock. Sun strengthens Fire and halves Water, and rain does the opposite. Hail hurts everyone but Ice types and lets Blizzard always hit. Sand hurts everyone but Rock, Ground and Steel types and raises a Rock type's Sp. Def by half.",
-    abilities: ["drought", "drizzle", "snow-warning", "sand-stream"],
-    moves: ["sunny-day", "rain-dance", "hail"],
+      "It lasts 5 turns, or 8 with a Heat Rock. Fire moves get half again as strong and Water moves do half.",
+    abilities: ["drought"],
+    moves: ["sunny-day"],
+  },
+  {
+    label: "Brings rain",
+    advice:
+      "It lasts 5 turns, or 8 with a Damp Rock. Water moves get half again as strong, Fire moves do half, and Thunder never misses.",
+    abilities: ["drizzle"],
+    moves: ["rain-dance"],
+  },
+  {
+    label: "Brings hail",
+    advice:
+      "It lasts 5 turns, or 8 with an Icy Rock. It hurts everyone but Ice types, and Blizzard never misses.",
+    abilities: ["snow-warning"],
+    moves: ["hail"],
+  },
+  {
+    label: "Brings a sandstorm",
+    advice:
+      "It lasts 5 turns, or 8 with a Smooth Rock. It hurts everyone but Rock, Ground and Steel types, and raises a Rock type's Sp. Def by half.",
+    abilities: ["sand-stream"],
   },
   {
     label: "Strengthens its Electric moves",
