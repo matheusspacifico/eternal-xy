@@ -7,6 +7,9 @@ import { SPECIES_ENTRIES, speciesId, type Reference } from "./species.ts";
 /** PokéAPI keeps this move's older spelling. */
 export const canonicalMove = (id: string) => (id === "vice-grip" ? "vise-grip" : id);
 
+/** The reference lists cover base formes only. These are the moves the hack gave another one. */
+const ADDED_TO_FORMES = new Set(["wormadam-sandy earth-power", "wormadam-trash gunk-shot"]);
+
 export function buildLearnsets(
   raw: RawLearnset[],
   game: GameData,
@@ -22,16 +25,18 @@ export function buildLearnsets(
       const entry = forme === 0 ? base : byName.get(`${base.name} ${forme}`);
       if (!entry) throw new Error(`No level-up list for ${species.name}`);
 
+      const id = speciesId(species);
       const vanilla = new Set((reference.levelUp[num] ?? []).map(canonicalMove));
+      const isAdded = (move: string) =>
+        forme === 0 ? !vanilla.has(move) : ADDED_TO_FORMES.has(`${id} ${move}`);
       const learnset: Learnset = {
         levelUp: entry.moves.map(([level, name]) => {
           const move = slugify(requireMove(name).name);
-          // The reference lists cover base forms only, so formes carry no "added" marks.
-          return forme === 0 && !vanilla.has(move) ? { level, move, added: true } : { level, move };
+          return isAdded(move) ? { level, move, added: true } : { level, move };
         }),
         machines: game.species[forme === 0 ? String(num) : `${num}-${forme}`]!.machines,
       };
-      return [speciesId(species), learnset];
+      return [id, learnset];
     }),
   );
 }
