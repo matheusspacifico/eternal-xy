@@ -2,7 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import { updateGuide, useGuide, type GuideState } from "@/lib/store/guide-store";
-import { readSaveLink, toSaveLink } from "@/lib/store/save-link";
+import { isSaveLink, readSaveLink, toSaveLink } from "@/lib/store/save-link";
 
 /** Copies a link that carries your progress to another device. */
 export function CopySaveLink() {
@@ -46,26 +46,27 @@ export function CopySaveLink() {
 /** Offers to load a save when the page was opened from such a link. */
 export function SaveLinkPrompt() {
   const dialog = useRef<HTMLDialogElement>(null);
-  const [incoming, setIncoming] = useState<GuideState | null>(null);
+  /** The link that opened the page. Its save is null when part of the link is missing. */
+  const [link, setLink] = useState<{ save: GuideState | null } | null>(null);
 
   useEffect(() => {
     const check = () => {
-      const save = readSaveLink(window.location.hash);
-      if (!save) return;
-      setIncoming(save);
-      dialog.current?.showModal();
+      const { hash, pathname } = window.location;
+      if (!isSaveLink(hash)) return;
+      setLink({ save: readSaveLink(hash) });
       // Take the save out of the address so a reload or a bookmark doesn't bring it back.
-      window.history.replaceState(window.history.state, "", window.location.pathname);
+      window.history.replaceState(window.history.state, "", pathname);
     };
     check();
     window.addEventListener("hashchange", check);
     return () => window.removeEventListener("hashchange", check);
   }, []);
 
-  const load = () => {
-    if (incoming) updateGuide(() => incoming);
-    dialog.current?.close();
-  };
+  useEffect(() => {
+    if (link && !dialog.current?.open) dialog.current?.showModal();
+  }, [link]);
+
+  const close = () => dialog.current?.close();
 
   return (
     <dialog
@@ -73,15 +74,27 @@ export function SaveLinkPrompt() {
       aria-labelledby="save-link-title"
       className="m-auto w-[min(28rem,calc(100%-2rem))] rounded-xl bg-panel p-6 text-ink backdrop:bg-black/50"
     >
+      {link?.save && <LoadSave save={link.save} onDone={close} />}
+      {link && !link.save && <IncompleteLink onDone={close} />}
+    </dialog>
+  );
+}
+
+function LoadSave({ save, onDone }: { save: GuideState; onDone: () => void }) {
+  const wins = save.beaten.length;
+  const load = () => {
+    updateGuide(() => save);
+    onDone();
+  };
+  return (
+    <>
       <h2 id="save-link-title" className="text-2xl">
         Load the progress in this link?
       </h2>
-      {incoming && (
-        <p className="mt-2">
-          It has {incoming.beaten.length} battles won, {incoming.caught.length} Pokémon caught and{" "}
-          {incoming.team.length} on the team. It replaces whatever is saved on this device.
-        </p>
-      )}
+      <p className="mt-2">
+        It has {wins} {wins === 1 ? "battle" : "battles"} won, {save.caught.length} Pokémon caught
+        and {save.team.length} on the team. It replaces whatever is saved on this device.
+      </p>
       <div className="mt-5 flex flex-wrap gap-2">
         <button
           type="button"
@@ -92,12 +105,33 @@ export function SaveLinkPrompt() {
         </button>
         <button
           type="button"
-          onClick={() => dialog.current?.close()}
+          onClick={onDone}
           className="min-h-10 rounded-md px-4 font-bold ring-2 ring-line ring-inset hover:ring-link"
         >
           Keep mine
         </button>
       </div>
-    </dialog>
+    </>
+  );
+}
+
+function IncompleteLink({ onDone }: { onDone: () => void }) {
+  return (
+    <>
+      <h2 id="save-link-title" className="text-2xl">
+        This link is incomplete
+      </h2>
+      <p className="mt-2">
+        Part of it was cut off on the way, so nothing was loaded. Copy it again on your other device
+        and open the whole link.
+      </p>
+      <button
+        type="button"
+        onClick={onDone}
+        className="mt-5 min-h-10 rounded-md bg-ink px-4 font-bold text-ground hover:opacity-90"
+      >
+        Close
+      </button>
+    </>
   );
 }

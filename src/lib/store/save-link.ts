@@ -12,11 +12,17 @@ export function toSaveLink(origin: string, state: GuideState): string {
   return `${origin}/${PREFIX}${encoded}`;
 }
 
-/** Reads a save back out of a link, or returns null when there is none or it is damaged. */
+export function isSaveLink(hash: string): boolean {
+  return hash.startsWith(PREFIX);
+}
+
+/** Reads a save back out of a link, or returns null when there is none or part of it is missing. */
 export function readSaveLink(hash: string): GuideState | null {
-  if (!hash.startsWith(PREFIX)) return null;
+  if (!isSaveLink(hash)) return null;
+  // Chat apps can stick a full stop or a bracket to the end; an encoded save ends in neither.
+  const encoded = /^[\w-]*[a-z0-9]/i.exec(hash.slice(PREFIX.length))?.[0] ?? "";
   try {
-    const binary = atob(hash.slice(PREFIX.length).replaceAll("-", "+").replaceAll("_", "/"));
+    const binary = atob(encoded.replaceAll("-", "+").replaceAll("_", "/"));
     const json = new TextDecoder().decode(Uint8Array.from(binary, (c) => c.charCodeAt(0)));
     JSON.parse(json); // parseState turns nonsense into an empty save; a broken link should not.
     return parseState(json);

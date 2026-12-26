@@ -24,6 +24,22 @@ describe("save links", () => {
     expect(readSaveLink("#save=bm90IGpzb24")).toBeNull();
   });
 
+  it("reads nothing out of a link that lost a part", () => {
+    const { hash } = new URL(toSaveLink("https://example.com", save));
+    for (const damaged of [
+      hash.slice(0, -1),
+      hash.slice(0, 40),
+      hash.slice(0, 40) + hash.slice(41),
+    ])
+      expect(readSaveLink(damaged), damaged).toBeNull();
+  });
+
+  it("ignores punctuation a message put behind the link", () => {
+    const { href } = new URL(toSaveLink("https://example.com", save));
+    for (const added of [".", ")", "),", "_", "…", "%20"])
+      expect(readSaveLink(new URL(href + added).hash), added).toEqual(save);
+  });
+
   it("drops anything that isn't part of a save", () => {
     const state = parseState('{"beaten":["viola",7],"team":[{"species":1}],"rival":"gary","x":1}');
     expect(state).toEqual({ beaten: ["viola"], caught: [], team: [], rival: null, starter: null });
