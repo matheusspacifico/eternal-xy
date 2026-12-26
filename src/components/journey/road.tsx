@@ -1,8 +1,9 @@
 "use client";
 
 import Link from "next/link";
-import { BeatenToggle, CheckIcon, dropDoubleTap } from "@/components/beaten-toggle";
+import { BeatenToggle, CheckIcon } from "@/components/beaten-toggle";
 import { BattleFace } from "@/components/journey/battle-face";
+import { dropDoubleTap } from "@/components/journey/double-tap";
 import { useJourney, useVariant } from "@/components/journey/use-journey";
 import { PlaceSign } from "@/components/place-sign";
 import { TypeChips } from "@/components/type-chip";

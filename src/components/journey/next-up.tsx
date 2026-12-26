@@ -3,8 +3,9 @@
 import Link from "next/link";
 import { useRef } from "react";
 import { ChoiceFields } from "@/components/battle/variant-picker";
-import { BeatenToggle, dropDoubleTap } from "@/components/beaten-toggle";
+import { BeatenToggle } from "@/components/beaten-toggle";
 import { BattleFace } from "@/components/journey/battle-face";
+import { dropDoubleTap, noteMove } from "@/components/journey/double-tap";
 import { useJourney, useVariant } from "@/components/journey/use-journey";
 import { Sprite } from "@/components/pokemon-image";
 import { CopySaveLink } from "@/components/save-transfer";
@@ -108,9 +109,11 @@ function NextBattle({
   const { variant, isKnown, href } = useVariant(battle);
   const heading = useRef<HTMLHeadingElement>(null);
 
-  // The last answer takes the question away, and the focus must not go with it.
-  const keepFocus = (choices: Choices) => {
-    if (chooseVariant(battle.variants, choices).open.length === 0) heading.current?.focus();
+  // The last answer swaps the question for the team, and the button you pressed goes with it.
+  const onPick = (choices: Choices) => {
+    if (chooseVariant(battle.variants, choices).open.length > 0) return;
+    heading.current?.focus();
+    noteMove();
   };
 
   return (
@@ -138,7 +141,7 @@ function NextBattle({
       ) : (
         <div className="mt-3 space-y-2.5">
           <p className="text-sm">{explainChoices(variant)}</p>
-          <ChoiceFields team={variant} chosen={state} onPick={keepFocus} />
+          <ChoiceFields team={variant} chosen={state} onPick={onPick} />
         </div>
       )}
       <div className="mt-5 flex flex-wrap gap-2">

@@ -1,6 +1,7 @@
 "use client";
 
-import { useRef, useState, type MouseEvent } from "react";
+import { useRef, useState } from "react";
+import { noteMove } from "@/components/journey/double-tap";
 import { cn } from "@/lib/cn";
 import { updateGuide, useGuide } from "@/lib/store/guide-store";
 import { toggleWin } from "@/lib/store/progress";
@@ -20,18 +21,6 @@ interface Change {
   after: string[];
 }
 
-let lastPress = -Infinity;
-
-/**
- * Drops a second tap within half a second of a tick. For the journey, where a tick moves everything
- * along and puts another battle or a link under your finger.
- */
-export function dropDoubleTap(event: MouseEvent) {
-  if (event.timeStamp - lastPress > 500) return;
-  event.preventDefault();
-  event.stopPropagation();
-}
-
 /** Marks a battle as won, which is what moves you along the journey. */
 export function BeatenToggle({ battleId, name, implies, className }: BeatenToggleProps) {
   const { state, ready } = useGuide();
@@ -44,15 +33,15 @@ export function BeatenToggle({ battleId, name, implies, className }: BeatenToggl
     change?.battleId === battleId && change.after === state.beaten ? change.before : null;
   const alsoMarked = beaten && before ? state.beaten.length - before.length - 1 : 0;
 
-  const press = ({ timeStamp }: MouseEvent) => {
-    lastPress = timeStamp;
+  const press = () => {
     const after = before ?? toggleWin(state.beaten, battleId, implies);
     updateGuide((guide) => ({ ...guide, beaten: after }));
     setChange({ battleId, before: state.beaten, after });
+    noteMove();
   };
 
-  const undo = (event: MouseEvent) => {
-    press(event);
+  const undo = () => {
+    press();
     button.current?.focus();
   };
 
