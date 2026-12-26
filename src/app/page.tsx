@@ -11,7 +11,7 @@ export default function JourneyPage() {
         Every stop in Pokémon Eternal X, Legal version, in the order you reach it: what to catch,
         what to pick up, and who is waiting to fight you.
       </p>
-      <div className="mt-8 grid items-start gap-10 lg:mt-12 lg:grid-cols-[1fr_22rem]">
+      <div className="mt-8 grid grid-cols-1 items-start gap-10 lg:mt-12 lg:grid-cols-[minmax(0,1fr)_22rem]">
         <div className="lg:order-2 lg:self-stretch">
           <NextUp chapters={chapters} />
         </div>

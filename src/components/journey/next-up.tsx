@@ -57,7 +57,7 @@ export function NextUp({ chapters }: { chapters: JourneyChapter[] }) {
               key={battle.id}
               title={battle.badge!}
               style={won ? typeStyle(battle.specialty!) : undefined}
-              className="grid size-8 place-items-center rounded-full bg-sunken text-muted"
+              className="grid aspect-square w-8 place-items-center rounded-full bg-sunken text-muted"
             >
               <TypeIcon type={battle.specialty!} className={won ? "size-5" : "size-5 opacity-35"} />
               <span className="sr-only">
