@@ -58,8 +58,6 @@
   --color-field: var(--field);
   --color-link: var(--link);
   --color-marker: var(--marker);
-  --color-route: var(--sign-route);
-  --color-landmark: var(--sign-landmark);
 
   --text-xs: 0.8125rem;
   --text-xs--line-height: 1.35;

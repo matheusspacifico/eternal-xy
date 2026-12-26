@@ -12,7 +12,6 @@ const text = localFont({
   variable: "--font-faune-text",
   src: [
     { path: "./fonts/Faune-TextRegular.woff2", weight: "400", style: "normal" },
-    { path: "./fonts/Faune-TextItalic.woff2", weight: "400", style: "italic" },
     { path: "./fonts/Faune-TextBold.woff2", weight: "700", style: "normal" },
   ],
 });
@@ -29,7 +28,6 @@ const numerals = localFont({
   src: "./fonts/Faune-DisplayBoldItalic.woff2",
   weight: "700",
   style: "italic",
-  preload: false,
 });
 
 const host = process.env.VERCEL_PROJECT_PRODUCTION_URL;
