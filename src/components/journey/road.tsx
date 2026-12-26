@@ -14,7 +14,7 @@ import type { JourneyBattle, JourneyChapter, JourneyPlace } from "@/lib/journey/
 export function Road({ chapters }: { chapters: JourneyChapter[] }) {
   const { beaten, next } = useJourney(chapters);
   return (
-    <ol className="road pb-6">
+    <ol className="road pb-6 before:[overflow-anchor:none] after:[overflow-anchor:none]">
       {chapters.map((chapter) => (
         <li key={chapter.number} className="pt-10 first:pt-0">
           <header className="road-stop flex min-h-15 items-center">
