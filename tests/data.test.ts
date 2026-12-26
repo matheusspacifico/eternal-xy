@@ -1,8 +1,12 @@
 import { describe, expect, it } from "vitest";
+import game from "../data/extracted/game.json";
+import pdfChanges from "../data/extracted/pokemon-changes.json";
 import {
   abilities,
   areas,
   battles,
+  evolutionsFrom,
+  familyRoot,
   findMove,
   findSpecies,
   getArea,
@@ -12,7 +16,8 @@ import {
   machineMoves,
   species,
 } from "../src/lib/data";
-import { findItem } from "../src/lib/data/items";
+import { firstChapter } from "../src/lib/data/availability";
+import { findItem, getItem, items } from "../src/lib/data/items";
 
 const tables = areas.flatMap((area) =>
   area.sections.flatMap((section) =>
@@ -114,5 +119,61 @@ describe("species", () => {
   it("teaches the hack's new TM moves", () => {
     expect(machineMoves.tm51).toBe("sucker-punch");
     expect(getLearnset("pangoro").machines).toContain("tm51");
+  });
+});
+
+describe("items", () => {
+  it("never sends you off to trade: nothing needs one in this hack", () => {
+    for (const { name, effect } of items) expect(effect, name).not.toMatch(/\btraded?\b/);
+    expect(getItem("protector").effect).toBe("Use it to evolve Rhydon into Rhyperior.");
+  });
+
+  it("quotes the shop prices the game charges", () => {
+    const prices = game.prices as Record<string, number>;
+    for (const { id, name, category, sources } of items) {
+      const price = prices[category === "machine" ? id.toUpperCase() : name];
+      for (const { place, detail } of sources) {
+        const quoted = /Poké Mart/.test(place + detail) && /₽([\d,]+)/.exec(detail);
+        if (quoted) expect(Number(quoted[1]!.replaceAll(",", "")), `${name}, ${place}`).toBe(price);
+      }
+    }
+  });
+
+  it("only lists what a wild Pokémon can really be carrying", () => {
+    expect(getSpecies("snorlax").heldItems).toEqual([{ item: "sitrus-berry", rate: 100 }]);
+    expect(getSpecies("linoone").heldItems).toEqual([]);
+  });
+});
+
+describe("when you can have a Pokémon", () => {
+  it("opens the roads that need no badge as soon as you can walk them", () => {
+    expect(firstChapter("hawlucha")).toBe(2); // Route 10, before Grant
+    expect(firstChapter("slowpoke")).toBe(3); // the grass at the start of Route 12
+    expect(firstChapter("gible")).toBe(4); // Route 13, before Ramos
+    expect(firstChapter("probopass")).toBe(4);
+  });
+
+  it("waits for a Ditto when the parent has no gender", () => {
+    expect(firstChapter("magnemite")).toBe(firstChapter("ditto"));
+    expect(firstChapter("voltorb")).toBe(firstChapter("ditto"));
+  });
+});
+
+describe("the Notes page", () => {
+  it("names every experience group the creator's PDF gets wrong", () => {
+    const withDescendants = (id: string): string[] => [
+      id,
+      ...evolutionsFrom(id).flatMap(({ to }) => withDescendants(to)),
+    ];
+    const idOf = (name: string) => species.find((s) => s.name === name)!.id;
+    const wrong = [
+      ...pdfChanges.fastGroup.map((name) => [name, "fast"] as const),
+      ...pdfChanges.mediumFastGroup.map((name) => [name, "medium-fast"] as const),
+    ].flatMap(([name, group]) =>
+      withDescendants(familyRoot(idOf(name))).filter((id) => getSpecies(id).growth !== group),
+    );
+    expect(wrong.sort()).toEqual(
+      ["azumarill", "azurill", "breloom", "dunsparce", "marill", "shroomish", "sudowoodo"].sort(),
+    );
   });
 });

@@ -80,7 +80,7 @@
   {
     "id": "korrina-1",
     "name": "Korrina",
-    "role": "Gym Leader, first meeting",
+    "role": "Gym Leader, first battle",
     "group": "friend",
     "place": "Geosenge Town",
     "chapter": 3,
@@ -99,7 +99,7 @@
       [329, 330, 331],
       [581, 582, 583]
     ],
-    "tip": "The winner gets the Mega Ring, and the gym only opens afterwards."
+    "tip": "The winner may challenge Korrina for the Mega Ring. Her gym only opens afterwards."
   },
   {
     "id": "korrina",
@@ -570,7 +570,7 @@
     "chapter": 2,
     "trainer": 254,
     "art": "viola",
-    "tip": "Gym Leaders start visiting the Battle Chateau on Route 7 once your rank is Marquis or Marchioness."
+    "tip": "A Gym Leader visits the Battle Chateau on Route 7 once you have beaten their gym and your rank is at least Marquis or Marchioness."
   },
   {
     "id": "viola-chateau-2",
@@ -581,7 +581,7 @@
     "chapter": 10,
     "trainer": 262,
     "art": "viola",
-    "tip": "Gym Leaders start visiting the Battle Chateau on Route 7 once your rank is Marquis or Marchioness."
+    "tip": "Gym Leaders bring this team to the Battle Chateau on Route 7 once you are Champion and your rank is at least Duke or Duchess."
   },
   {
     "id": "grant-chateau-1",
@@ -589,10 +589,10 @@
     "role": "Battle Chateau, first team",
     "group": "chateau",
     "place": "Battle Chateau, Route 7",
-    "chapter": 2,
+    "chapter": 3,
     "trainer": 261,
     "art": "grant",
-    "tip": "Gym Leaders start visiting the Battle Chateau on Route 7 once your rank is Marquis or Marchioness."
+    "tip": "A Gym Leader visits the Battle Chateau on Route 7 once you have beaten their gym and your rank is at least Marquis or Marchioness."
   },
   {
     "id": "grant-chateau-2",
@@ -603,7 +603,7 @@
     "chapter": 10,
     "trainer": 279,
     "art": "grant",
-    "tip": "Gym Leaders start visiting the Battle Chateau on Route 7 once your rank is Marquis or Marchioness."
+    "tip": "Gym Leaders bring this team to the Battle Chateau on Route 7 once you are Champion and your rank is at least Duke or Duchess."
   },
   {
     "id": "korrina-chateau-1",
@@ -611,10 +611,10 @@
     "role": "Battle Chateau, first team",
     "group": "chateau",
     "place": "Battle Chateau, Route 7",
-    "chapter": 2,
+    "chapter": 4,
     "trainer": 255,
     "art": "korrina",
-    "tip": "Gym Leaders start visiting the Battle Chateau on Route 7 once your rank is Marquis or Marchioness."
+    "tip": "A Gym Leader visits the Battle Chateau on Route 7 once you have beaten their gym and your rank is at least Marquis or Marchioness."
   },
   {
     "id": "korrina-chateau-2",
@@ -625,7 +625,7 @@
     "chapter": 10,
     "trainer": 263,
     "art": "korrina",
-    "tip": "Gym Leaders start visiting the Battle Chateau on Route 7 once your rank is Marquis or Marchioness."
+    "tip": "Gym Leaders bring this team to the Battle Chateau on Route 7 once you are Champion and your rank is at least Duke or Duchess."
   },
   {
     "id": "ramos-chateau-1",
@@ -633,10 +633,10 @@
     "role": "Battle Chateau, first team",
     "group": "chateau",
     "place": "Battle Chateau, Route 7",
-    "chapter": 2,
+    "chapter": 5,
     "trainer": 256,
     "art": "ramos",
-    "tip": "Gym Leaders start visiting the Battle Chateau on Route 7 once your rank is Marquis or Marchioness."
+    "tip": "A Gym Leader visits the Battle Chateau on Route 7 once you have beaten their gym and your rank is at least Marquis or Marchioness."
   },
   {
     "id": "ramos-chateau-2",
@@ -647,7 +647,7 @@
     "chapter": 10,
     "trainer": 264,
     "art": "ramos",
-    "tip": "Gym Leaders start visiting the Battle Chateau on Route 7 once your rank is Marquis or Marchioness."
+    "tip": "Gym Leaders bring this team to the Battle Chateau on Route 7 once you are Champion and your rank is at least Duke or Duchess."
   },
   {
     "id": "clemont-chateau-1",
@@ -655,10 +655,10 @@
     "role": "Battle Chateau, first team",
     "group": "chateau",
     "place": "Battle Chateau, Route 7",
-    "chapter": 2,
+    "chapter": 6,
     "trainer": 257,
     "art": "clemont",
-    "tip": "Gym Leaders start visiting the Battle Chateau on Route 7 once your rank is Marquis or Marchioness."
+    "tip": "A Gym Leader visits the Battle Chateau on Route 7 once you have beaten their gym and your rank is at least Marquis or Marchioness."
   },
   {
     "id": "clemont-chateau-2",
@@ -669,7 +669,7 @@
     "chapter": 10,
     "trainer": 265,
     "art": "clemont",
-    "tip": "Gym Leaders start visiting the Battle Chateau on Route 7 once your rank is Marquis or Marchioness."
+    "tip": "Gym Leaders bring this team to the Battle Chateau on Route 7 once you are Champion and your rank is at least Duke or Duchess."
   },
   {
     "id": "valerie-chateau-1",
@@ -677,10 +677,10 @@
     "role": "Battle Chateau, first team",
     "group": "chateau",
     "place": "Battle Chateau, Route 7",
-    "chapter": 2,
+    "chapter": 7,
     "trainer": 258,
     "art": "valerie",
-    "tip": "Gym Leaders start visiting the Battle Chateau on Route 7 once your rank is Marquis or Marchioness."
+    "tip": "A Gym Leader visits the Battle Chateau on Route 7 once you have beaten their gym and your rank is at least Marquis or Marchioness."
   },
   {
     "id": "valerie-chateau-2",
@@ -691,7 +691,7 @@
     "chapter": 10,
     "trainer": 266,
     "art": "valerie",
-    "tip": "Gym Leaders start visiting the Battle Chateau on Route 7 once your rank is Marquis or Marchioness."
+    "tip": "Gym Leaders bring this team to the Battle Chateau on Route 7 once you are Champion and your rank is at least Duke or Duchess."
   },
   {
     "id": "olympia-chateau-1",
@@ -699,10 +699,10 @@
     "role": "Battle Chateau, first team",
     "group": "chateau",
     "place": "Battle Chateau, Route 7",
-    "chapter": 2,
+    "chapter": 8,
     "trainer": 259,
     "art": "olympia",
-    "tip": "Gym Leaders start visiting the Battle Chateau on Route 7 once your rank is Marquis or Marchioness."
+    "tip": "A Gym Leader visits the Battle Chateau on Route 7 once you have beaten their gym and your rank is at least Marquis or Marchioness."
   },
   {
     "id": "olympia-chateau-2",
@@ -713,7 +713,7 @@
     "chapter": 10,
     "trainer": 267,
     "art": "olympia",
-    "tip": "Gym Leaders start visiting the Battle Chateau on Route 7 once your rank is Marquis or Marchioness."
+    "tip": "Gym Leaders bring this team to the Battle Chateau on Route 7 once you are Champion and your rank is at least Duke or Duchess."
   },
   {
     "id": "wulfric-chateau-1",
@@ -721,10 +721,10 @@
     "role": "Battle Chateau, first team",
     "group": "chateau",
     "place": "Battle Chateau, Route 7",
-    "chapter": 2,
+    "chapter": 9,
     "trainer": 260,
     "art": "wulfric",
-    "tip": "Gym Leaders start visiting the Battle Chateau on Route 7 once your rank is Marquis or Marchioness."
+    "tip": "A Gym Leader visits the Battle Chateau on Route 7 once you have beaten their gym and your rank is at least Marquis or Marchioness."
   },
   {
     "id": "wulfric-chateau-2",
@@ -735,7 +735,7 @@
     "chapter": 10,
     "trainer": 268,
     "art": "wulfric",
-    "tip": "Gym Leaders start visiting the Battle Chateau on Route 7 once your rank is Marquis or Marchioness."
+    "tip": "Gym Leaders bring this team to the Battle Chateau on Route 7 once you are Champion and your rank is at least Duke or Duchess."
   },
   {
     "id": "malva-chateau",
@@ -746,7 +746,7 @@
     "chapter": 10,
     "trainer": 273,
     "art": "malva",
-    "tip": "The Elite Four and the Champion start visiting the Battle Chateau on Route 7 once your rank is Duke or Duchess."
+    "tip": "The Elite Four start visiting the Battle Chateau on Route 7 once you are Champion and your rank is at least Duke or Duchess."
   },
   {
     "id": "siebold-chateau",
@@ -757,7 +757,7 @@
     "chapter": 10,
     "trainer": 275,
     "art": "siebold",
-    "tip": "The Elite Four and the Champion start visiting the Battle Chateau on Route 7 once your rank is Duke or Duchess."
+    "tip": "The Elite Four start visiting the Battle Chateau on Route 7 once you are Champion and your rank is at least Duke or Duchess."
   },
   {
     "id": "drasna-chateau",
@@ -768,7 +768,7 @@
     "chapter": 10,
     "trainer": 274,
     "art": "drasna",
-    "tip": "The Elite Four and the Champion start visiting the Battle Chateau on Route 7 once your rank is Duke or Duchess."
+    "tip": "The Elite Four start visiting the Battle Chateau on Route 7 once you are Champion and your rank is at least Duke or Duchess."
   },
   {
     "id": "wikstrom-chateau",
@@ -779,7 +779,7 @@
     "chapter": 10,
     "trainer": 272,
     "art": "wikstrom",
-    "tip": "The Elite Four and the Champion start visiting the Battle Chateau on Route 7 once your rank is Duke or Duchess."
+    "tip": "The Elite Four start visiting the Battle Chateau on Route 7 once you are Champion and your rank is at least Duke or Duchess."
   },
   {
     "id": "diantha-chateau",
@@ -790,6 +790,6 @@
     "chapter": 10,
     "trainer": 277,
     "art": "diantha",
-    "tip": "The Elite Four and the Champion start visiting the Battle Chateau on Route 7 once your rank is Duke or Duchess."
+    "tip": "Diantha starts visiting the Battle Chateau on Route 7 once you are Champion and your rank is Grand Duke or Grand Duchess."
   }
 ]

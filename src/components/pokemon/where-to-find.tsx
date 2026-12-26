@@ -1,11 +1,14 @@
 import Link from "next/link";
 import { PlaceSign } from "@/components/place-sign";
 import { evolutionInto, evolutionsFrom, getSpecies, wildLocations } from "@/lib/data";
+import { needsDitto } from "@/lib/data/availability";
 import { specialsFor } from "@/lib/data/specials";
 import { chapterLabel } from "@/lib/game/chapters";
 import type { WildLocation } from "@/lib/data";
 
 const SHOWN = 6;
+/** Without it, the parent's egg hatches into the parent's own species. */
+const INCENSE: Record<string, string> = { wynaut: "Lax Incense" };
 
 /** Every way to get one, earliest first. */
 export function WhereToFind({ id }: { id: string }) {
@@ -54,7 +57,17 @@ export function WhereToFind({ id }: { id: string }) {
           <Link href={`/pokedex/${next[0]!.to}`} className="link font-bold">
             {getSpecies(next[0]!.to).name}
           </Link>{" "}
-          at the Day Care on Route 7 and hatch the egg.
+          at the Day Care on Route 7
+          {needsDitto(next[0]!.to) && (
+            <>
+              {" "}
+              with a{" "}
+              <Link href="/pokedex/ditto" className="link font-bold">
+                Ditto
+              </Link>
+            </>
+          )}
+          {INCENSE[id] && ` while it holds a ${INCENSE[id]}`} and hatch the egg.
         </p>
       )}
     </div>

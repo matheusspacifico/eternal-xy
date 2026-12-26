@@ -1,6 +1,14 @@
 import "server-only";
 
-import { baseSpecies, battles, evolutions, getLearnset, wildLocations } from "@/lib/data";
+import {
+  baseSpecies,
+  battles,
+  evolutions,
+  getArea,
+  getLearnset,
+  getSpecies,
+  wildLocations,
+} from "@/lib/data";
 import { items } from "@/lib/data/items";
 import { specialsFor } from "@/lib/data/specials";
 import { POSTGAME } from "@/lib/game/chapters";
@@ -53,10 +61,15 @@ function evolutionChapter({ from, method }: Evolution): number {
       return levels.length > 0 ? chapterForLevel(Math.min(...levels)) : MOVE_REMINDER_CHAPTER;
     }
     case "route-13":
-      return 5;
+      return getArea("route-13").chapter;
     case "nothing":
       return 1;
   }
+}
+
+/** Pokémon that are always male, or have no gender, only breed with a Ditto. */
+export function needsDitto(id: string): boolean {
+  return !getSpecies(id).femaleEighths;
 }
 
 /**
@@ -82,7 +95,8 @@ function computeFirstChapters(): Map<string, number> {
     };
     for (const evolution of evolutions) {
       improve(evolution.to, Math.max(first.get(evolution.from)!, evolutionChapter(evolution)));
-      improve(evolution.from, Math.max(first.get(evolution.to)!, BREEDING_CHAPTER));
+      const partner = needsDitto(evolution.to) ? first.get("ditto")! : BREEDING_CHAPTER;
+      improve(evolution.from, Math.max(first.get(evolution.to)!, BREEDING_CHAPTER, partner));
     }
   }
   return first;

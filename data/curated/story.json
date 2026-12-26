@@ -77,7 +77,8 @@
       {
         "place": "Camphrier Town",
         "kind": "town",
-        "gets": ["TM46 Thief, from the girl by the servers in Cassius's house"]
+        "gets": ["TM46 Thief, from the girl by the servers in Cassius's house"],
+        "note": "Visit Shabboneau Castle at the north end of town, or you can't leave to the west."
       },
       {
         "area": "route-6",
@@ -101,7 +102,8 @@
         "battle": "trevor-1"
       },
       {
-        "area": "connecting-cave"
+        "area": "connecting-cave",
+        "note": "Use the southern entrance on Route 7. The first one you pass is a dead end until you can use Strength."
       },
       {
         "area": "route-8",
@@ -112,7 +114,8 @@
         "gets": [
           "TM94 Rock Smash, from the woman outside the Aquarium",
           "Old Rod, from the fisherman inside the Aquarium"
-        ]
+        ],
+        "note": "Go to the scientists on the right side of the Fossil Lab first, or Route 9 stays shut."
       },
       {
         "area": "route-9"
@@ -134,6 +137,9 @@
         ]
       },
       {
+        "area": "route-10"
+      },
+      {
         "battle": "grant"
       }
     ]
@@ -142,12 +148,9 @@
     "chapter": 3,
     "stops": [
       {
-        "area": "route-10"
-      },
-      {
         "place": "Geosenge Town",
         "kind": "town",
-        "note": "From two badges on, every Poké Mart also sells Ability Capsules for ₽1,000.",
+        "note": "Follow the Team Flare Grunt to the north-west corner of town, or the east exit stays blocked. From two badges on, every Poké Mart also sells Ability Capsules for ₽1,000.",
         "gets": ["TM66 Payback, from the man by the fitting room in the Pokémon Center"]
       },
       {
@@ -173,6 +176,11 @@
         "battle": "rival-tower"
       },
       {
+        "area": "route-12",
+        "note": "The fenced grass by the Shalour City gate is already open.",
+        "optional": true
+      },
+      {
         "battle": "korrina"
       }
     ]
@@ -194,7 +202,7 @@
       {
         "area": "route-12",
         "gets": [
-          "Lucario at level 32, holding Lucarionite",
+          "Lucario at level 32, holding Lucarionite, from Korrina at the top of the Tower of Mastery after the duel",
           "HM03 Surf, from your rival on the way out of Shalour City",
           "Lapras at level 35, from the Pokémon Breeder by the west gate. Keep a free slot"
         ]
@@ -215,6 +223,11 @@
       },
       {
         "battle": "rival-coumarine"
+      },
+      {
+        "area": "route-13",
+        "note": "Already open from Coumarine City. The power plant and the Lumiose gate stay shut for now.",
+        "optional": true
       },
       {
         "battle": "ramos"
@@ -308,7 +321,7 @@
         "place": "Dendemille Town",
         "kind": "town",
         "note": "The Move Reminder lives here. The hack gave 270 Pokémon extra level 1 moves, and each one costs a Heart Scale to relearn. Luvdisc always hold one.",
-        "gets": ["TM42 Facade, from the boy south-west of the windmill"]
+        "gets": ["TM42 Facade, from the boy in the house south-west of the windmill"]
       },
       {
         "area": "frost-cavern",
@@ -324,7 +337,7 @@
         "place": "Anistar City",
         "kind": "town",
         "gets": [
-          "TM10 Hidden Power, from the man next to the clothing boutique",
+          "TM10 Hidden Power, from the man in the house next to the clothing boutique",
           "TM35 Flamethrower, from the Hex Maniac in the Pokémon Center between 11:00 and 18:00"
         ]
       },
@@ -342,7 +355,7 @@
       {
         "place": "Lysandre Labs",
         "kind": "landmark",
-        "note": "Enter through Lysandre Café in Lumiose City. The beds on the west side of B1F heal your team.",
+        "note": "In Lysandre Café in Lumiose City, beat the waiter and the waitress, then check the shelf beside her for the hidden door. The beds on the west side of B1F heal your team.",
         "gets": ["TM12 Taunt, from the Grunt in the room with the beds"]
       },
       {
@@ -416,6 +429,11 @@
         "note": "Talk to Wulfric here to open his gym."
       },
       {
+        "area": "route-21",
+        "note": "Already open from Snowbelle City. Only Victory Road at the far end needs eight badges.",
+        "optional": true
+      },
+      {
         "battle": "wulfric"
       }
     ]
@@ -431,7 +449,7 @@
       },
       {
         "area": "route-21",
-        "optional": true
+        "note": "The way from Snowbelle City to Victory Road. Route 22 leads there too."
       },
       {
         "area": "victory-road",

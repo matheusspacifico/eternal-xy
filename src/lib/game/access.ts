@@ -1,32 +1,72 @@
 import type { Area, EncounterTable } from "./model.ts";
 
+export interface Gate {
+  chapter: number;
+  /** The stop on the journey that lifts it; null when it lifts as the chapter starts. */
+  place: string | null;
+  reason: string;
+}
+
 /**
  * The chapter in which each way of finding Pokémon starts to work. Rods and Rock Smash count
  * from the moment you are given them; Surf from the Rumble Badge that lets you use it.
  */
-const METHOD_CHAPTER: Record<string, { chapter: number; reason: string }> = {
-  "Rock Smash": { chapter: 2, reason: "TM94 Rock Smash is a gift in Ambrette Town" },
-  "Old Rod": { chapter: 2, reason: "the Old Rod is a gift in Ambrette Aquarium" },
-  "Good Rod": { chapter: 4, reason: "the Good Rod is a gift at the Coumarine City harbour" },
-  Surf: { chapter: 4, reason: "HM03 Surf is a gift in Shalour City, after the Rumble Badge" },
+const METHOD_GATE: Record<string, Gate> = {
+  "Rock Smash": {
+    chapter: 2,
+    place: "Ambrette Town",
+    reason: "TM94 Rock Smash is a gift in Ambrette Town",
+  },
+  "Old Rod": {
+    chapter: 2,
+    place: "Ambrette Town",
+    reason: "the Old Rod is a gift in Ambrette Aquarium",
+  },
+  "Good Rod": {
+    chapter: 4,
+    place: "Coumarine City",
+    reason: "the Good Rod is a gift at the Coumarine City harbour",
+  },
+  Surf: {
+    chapter: 4,
+    place: "Route 12",
+    reason: "HM03 Surf is a gift in Shalour City, after the Rumble Badge",
+  },
   "Super Rod": {
     chapter: 7,
+    place: "Route 16",
     reason: "the Super Rod is a gift in the fishing hut at the Lumiose end of Route 16",
   },
 };
 
-const WATERFALL = {
+const WATERFALL: Gate = {
   chapter: 9,
+  place: null,
   reason: "it lies below a waterfall, and HM05 needs the Iceberg Badge",
 };
 
+/** Before the duel you can only reach the fenced grass by the Shalour City gate. */
+const ROUTE_12: Gate = {
+  chapter: 4,
+  place: "Tower of Mastery",
+  reason:
+    "a man at the Shalour City end stops you until you have beaten Korrina at the top of the Tower of Mastery",
+};
+const OPEN_ON_ROUTE_12 = ["Grass", "Hordes"];
+
+/** Everything that has to happen before a table can be used, besides reaching the area. */
+export function gatesOn(area: Pick<Area, "id">, table: EncounterTable): Gate[] {
+  return [
+    /waterfall/i.test(table.requirement ?? "") ? WATERFALL : METHOD_GATE[table.method],
+    area.id === "route-12" && !OPEN_ON_ROUTE_12.includes(table.method) ? ROUTE_12 : undefined,
+  ].filter((gate) => gate !== undefined);
+}
+
 /** When a table's Pokémon can first be met, which may be long after you first walk through. */
-export function tableAccess(area: Pick<Area, "chapter">, table: EncounterTable) {
-  const gate = /waterfall/i.test(table.requirement ?? "")
-    ? WATERFALL
-    : METHOD_CHAPTER[table.method];
-  if (!gate || gate.chapter <= area.chapter) return { chapter: area.chapter, reason: null };
-  return gate;
+export function tableAccess(area: Pick<Area, "id" | "chapter">, table: EncounterTable) {
+  let access: { chapter: number; reason: string | null } = { chapter: area.chapter, reason: null };
+  for (const gate of gatesOn(area, table)) if (gate.chapter > access.chapter) access = gate;
+  return access;
 }
 
 export interface RepelTrick {
