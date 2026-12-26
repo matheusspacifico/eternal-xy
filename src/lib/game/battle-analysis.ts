@@ -1,8 +1,6 @@
-import { defend, moveTypeFor, type Defender, type Matchup } from "./matchup.ts";
+import { defend, moveTypeFor, type Defender, type Weather } from "./matchup.ts";
 import type { BattleFormat, Move, PartyMember, Species } from "./model.ts";
 import { TYPES, type TypeName } from "./type-chart.ts";
-
-export type Weather = "sun" | "rain" | "sand" | "hail";
 
 /** A party member with its ids resolved, as the analysis and the pages need it. */
 export interface Opponent {
@@ -15,7 +13,11 @@ export interface Opponent {
 }
 
 /** The form you fight: the AI Mega Evolves as soon as the holder comes out. */
-export function battleForm({ member, species, mega }: Omit<Opponent, "weather">): Defender {
+export function battleForm(opponent: Opponent): Defender {
+  return { ...formOf(opponent), weather: opponent.weather };
+}
+
+function formOf({ member, species, mega }: Omit<Opponent, "weather">): Defender {
   if (mega) return { types: mega.types, ability: mega.abilities[0] };
   // When the game picks the ability at random, plan for the plain type chart.
   const ability = member.abilities.length === 1 ? member.abilities[0] : null;
@@ -44,6 +46,11 @@ const LEADS: Record<BattleFormat, number> = {
   Multi: 1,
 };
 
+/** The weather an opponent brings itself. */
+export function ownWeather(opponent: Omit<Opponent, "weather">): Weather | null {
+  return WEATHER_ABILITY[formOf(opponent).ability ?? ""] ?? null;
+}
+
 /**
  * The weather each opponent fights in thanks to its own team's abilities: for everyone when a lead
  * brings it, and otherwise only while the one with the ability is out.
@@ -52,26 +59,9 @@ export function teamWeather(
   party: Omit<Opponent, "weather">[],
   format: BattleFormat,
 ): (Weather | null)[] {
-  const own = party.map((opponent) => WEATHER_ABILITY[battleForm(opponent).ability ?? ""] ?? null);
+  const own = party.map(ownWeather);
   const opening = own.slice(0, LEADS[format]).find((weather) => weather !== null) ?? null;
   return own.map((weather) => weather ?? opening);
-}
-
-const WEATHER_SCALE: Partial<Record<Weather, Partial<Record<TypeName, number>>>> = {
-  sun: { Fire: 1.5, Water: 0.5 },
-  rain: { Water: 1.5, Fire: 0.5 },
-};
-
-/** What an attacking type does to an opponent, with everything its team brings counted. */
-export function hitOn(opponent: Opponent, type: TypeName): Matchup {
-  const matchup = defend(type, battleForm(opponent));
-  const scale = opponent.weather ? WEATHER_SCALE[opponent.weather]?.[type] : undefined;
-  if (!scale || matchup.multiplier === 0) return matchup;
-  return {
-    type,
-    multiplier: matchup.multiplier * scale,
-    because: opponent.weather === "sun" ? "Sun" : "Rain",
-  };
 }
 
 const WEATHER_WORDS: Partial<Record<Weather, string>> = {
@@ -80,13 +70,13 @@ const WEATHER_WORDS: Partial<Record<Weather, string>> = {
 };
 
 /** Names the weather already counted in the numbers; null when none of it changes them. */
-export function describeWeather(party: Opponent[]): string | null {
-  const weather = party.map((opponent) => opponent.weather).find((w) => w && WEATHER_WORDS[w]);
-  if (!weather) return null;
-  const everyone = party.every((opponent) => opponent.weather === weather);
-  const owner = party.find((opponent) => opponent.weather === weather)!;
-  const whose = everyone ? "their" : `${(owner.mega ?? owner.species).name}'s`;
-  return `${whose} ${WEATHER_WORDS[weather]}`;
+export function describeWeather(
+  party: { name: string; weather?: Weather | null }[],
+): string | null {
+  const owner = party.find(({ weather }) => weather && WEATHER_WORDS[weather]);
+  if (!owner) return null;
+  const everyone = party.every(({ weather }) => weather === owner.weather);
+  return `${everyone ? "their" : `${owner.name}'s`} ${WEATHER_WORDS[owner.weather!]}`;
 }
 
 export interface AttackRating {
@@ -114,7 +104,7 @@ function weigh(multiplier: number): number {
 /** Every attacking type against the whole party, most useful first. */
 export function rateAttacks(party: Opponent[]): AttackRating[] {
   const rated = TYPES.map((type) => {
-    const multipliers = party.map((opponent) => hitOn(opponent, type).multiplier);
+    const multipliers = party.map((opponent) => defend(type, battleForm(opponent)).multiplier);
     return {
       type,
       multipliers,
@@ -138,10 +128,7 @@ export function typesToBring(party: Opponent[]): TypeName[] {
 /** Every weather a team can set up, by ability or by move, the opponent's own first. */
 function weathersAround(opponent: Opponent, party: Opponent[]): Weather[] {
   return [opponent, ...party].flatMap((member) =>
-    [
-      WEATHER_ABILITY[battleForm(member).ability ?? ""] ?? [],
-      member.moves.flatMap(({ id }) => WEATHER_MOVE[id] ?? []),
-    ].flat(),
+    [ownWeather(member) ?? [], member.moves.flatMap(({ id }) => WEATHER_MOVE[id] ?? [])].flat(),
   );
 }
 
@@ -256,7 +243,7 @@ const RULES: WarningRule[] = [
     when: (opponent, _, nameOf) => {
       const { item } = opponent.member;
       const type = item ? RESIST_BERRIES[item] : undefined;
-      if (!type || defend(type, battleForm(opponent)).multiplier <= 1) return [];
+      if (!type || defend(type, formOf(opponent)).multiplier <= 1) return [];
       return [nameOf("item", item!), type];
     },
   },

@@ -1,12 +1,16 @@
 import type { MoveTrait } from "./model.ts";
 import { effectiveness, TYPES, type TypeName } from "./type-chart.ts";
 
+export type Weather = "sun" | "rain" | "sand" | "hail";
+
 export interface Defender {
   types: readonly TypeName[];
   /** Ability id, e.g. "thick-fat". */
   ability?: string | null;
   /** Held item id, e.g. "air-balloon". */
   item?: string | null;
+  /** The weather it is hit in. */
+  weather?: Weather | null;
 }
 
 export interface Matchup {
@@ -44,6 +48,17 @@ const TRAIT_IMMUNITY: Record<string, { trait: MoveTrait; name: string }> = {
   soundproof: { trait: "sound", name: "Soundproof" },
 };
 
+interface WeatherEffect {
+  name: string;
+  scale: Partial<Record<TypeName, number>>;
+}
+
+/** Sand and hail change no type's damage. */
+const WEATHER_EFFECT: Partial<Record<Weather, WeatherEffect>> = {
+  sun: { name: "Sun", scale: { Fire: 1.5, Water: 0.5 } },
+  rain: { name: "Rain", scale: { Fire: 0.5, Water: 1.5 } },
+};
+
 /** Attackers with one of these hit as if the target had no ability. */
 const IGNORES_ABILITIES = new Set(["mold-breaker", "teravolt", "turboblaze"]);
 
@@ -53,12 +68,20 @@ function lookUp<T>(table: Record<string, T>, id: string | null | undefined): T |
 }
 
 /**
- * What one attacking type does to a Pokémon once its ability and held item are counted.
+ * What one attacking type does to a Pokémon once its ability, held item and the weather are counted.
  * One-use items such as type-resist berries are left out: they change a single hit, so the
  * interface lists them as warnings instead of folding them into the number.
  */
 export function defend(attacking: TypeName, defender: Defender): Matchup {
-  return applyDefences(attacking, effectiveness(attacking, defender.types), defender);
+  const matchup = applyDefences(attacking, effectiveness(attacking, defender.types), defender);
+  return applyWeather(matchup, defender);
+}
+
+function applyWeather(matchup: Matchup, { weather }: Defender): Matchup {
+  const effect = weather ? WEATHER_EFFECT[weather] : undefined;
+  const scale = effect?.scale[matchup.type];
+  if (!scale || matchup.multiplier === 0) return matchup;
+  return { ...matchup, multiplier: matchup.multiplier * scale, because: effect.name };
 }
 
 /** Takes the type chart's answer and applies what the target holds and its ability, in that order. */
@@ -161,10 +184,8 @@ export function moveMatchup(
   const chart = chartFor(move, type, target.types, attackerAbility);
   const matchup = applyDefences(type, chart, target);
   if (move.traits?.includes("fixed") && matchup.multiplier > 0) return { type, multiplier: 1 };
-  if (attackerAbility === "tinted-lens" && chart < 1) {
-    return { ...matchup, multiplier: matchup.multiplier * 2 };
-  }
-  return matchup;
+  const lens = attackerAbility === "tinted-lens" && chart < 1 ? 2 : 1;
+  return applyWeather({ ...matchup, multiplier: matchup.multiplier * lens }, target);
 }
 
 /** The type chart's answer for a move. Scrappy and two moves rewrite it. */

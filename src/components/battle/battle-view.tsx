@@ -10,13 +10,14 @@ import { TrainerArt } from "@/components/trainer-portrait";
 import { battles, getBattle, getSpecies, picksFor } from "@/lib/data";
 import { levelRange, opponentsOf, warningsFor } from "@/lib/battles/opponents";
 import { impliedWins } from "@/lib/data/story-battles";
-import { listThreats, rateAttacks } from "@/lib/game/battle-analysis";
+import { describeWeather, listThreats, rateAttacks } from "@/lib/game/battle-analysis";
 import type { Battle, BattleVariant } from "@/lib/game/model";
 import { Artwork } from "@/components/pokemon-image";
 
 const FORMAT_NOTES: Partial<Record<Battle["format"], string>> = {
   Double: "Double Battle: two on two, so spread moves such as Heat Wave hit both of yours.",
-  Triple: "Triple Battle: three on three, and only the middle Pokémon can reach every opponent.",
+  Triple:
+    "Triple Battle: three on three. A Pokémon on one side can't reach the far corner, except with Flying moves and pulse moves such as Dark Pulse and Aura Sphere.",
   Rotation:
     "Rotation Battle: three in the ring, one fighting, and either side can rotate each turn.",
 };
@@ -24,6 +25,9 @@ const FORMAT_NOTES: Partial<Record<Battle["format"], string>> = {
 /** The full plan for one battle. Rival battles come in six versions of this page. */
 export function BattleView({ battle, variant }: { battle: Battle; variant: BattleVariant }) {
   const party = opponentsOf(variant.party, battle.format);
+  const weather = describeWeather(
+    party.map(({ species, mega, weather }) => ({ name: (mega ?? species).name, weather })),
+  );
   const partner = battle.partner ? getBattle(battle.partner) : null;
   const rivalName = variant.rival === "calem" ? "Calem" : "Serena";
   const name = variant.rival ? rivalName : battle.name;
@@ -73,6 +77,7 @@ export function BattleView({ battle, variant }: { battle: Battle; variant: Battl
           </h2>
           <p className="mt-1 mb-3 text-muted">
             Damage each attacking type does, counting abilities, held items and Mega Evolutions.
+            {weather && ` It also counts ${weather}.`}
           </p>
           <AttackTable party={party} ratings={rateAttacks(party)} />
         </section>

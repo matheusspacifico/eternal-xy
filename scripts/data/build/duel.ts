@@ -5,7 +5,7 @@ import {
   Move as CalcMove,
   Pokemon as CalcPokemon,
 } from "@smogon/calc";
-import type { Weather } from "../../../src/lib/game/battle-analysis.ts";
+import type { Weather } from "../../../src/lib/game/matchup.ts";
 import type { Move } from "../../../src/lib/game/model.ts";
 import { effectiveness, type TypeName } from "../../../src/lib/game/type-chart.ts";
 import { requireMove, requireSpecies } from "../lib/dex.ts";

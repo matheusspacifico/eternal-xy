@@ -1,11 +1,7 @@
 import { gatesOn, tableAccess } from "../../../src/lib/game/access.ts";
-import {
-  battleForm,
-  teamWeather,
-  WEATHER_ABILITY,
-  type Weather,
-} from "../../../src/lib/game/battle-analysis.ts";
+import { ownWeather, teamWeather, WEATHER_ABILITY } from "../../../src/lib/game/battle-analysis.ts";
 import { evolutionNeed } from "../../../src/lib/game/evolution-need.ts";
+import type { Weather } from "../../../src/lib/game/matchup.ts";
 import type {
   Area,
   Battle,
@@ -301,7 +297,7 @@ function toBosses(
     };
     return {
       fighter: makeFighter((mega ?? species).id, build, moves),
-      own: WEATHER_ABILITY[battleForm(opponents[i]!).ability ?? ""] ?? null,
+      own: ownWeather(opponents[i]!),
       around: around[i]!,
     };
   });

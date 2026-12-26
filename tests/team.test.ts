@@ -65,6 +65,14 @@ describe("team matchups", () => {
     expect(bestHit(digger, floater)?.matchup.multiplier).toBe(0);
   });
 
+  it("counts the weather their team brings, in both directions", () => {
+    const ninetales = fighter("Ninetales", ["Fire"], known("heat-wave"), { weather: "sun" });
+    const blastoise = fighter("Blastoise", ["Water"], known("surf"));
+    const { deals, takes } = exchange(blastoise, ninetales);
+    expect(deals?.matchup).toEqual({ type: "Water", multiplier: 1, because: "Sun" });
+    expect(takes?.matchup).toEqual({ type: "Fire", multiplier: 0.75, because: "Sun" });
+  });
+
   it("counts every strike of a multi-hit move", () => {
     const heracross = fighter(
       "Mega Heracross",

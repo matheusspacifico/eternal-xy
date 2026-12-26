@@ -61,8 +61,8 @@ export interface Exchange {
 export function exchange(mine: Fighter, theirs: Fighter): Exchange {
   return {
     deals: bestHit(mine, theirs),
-    // What a move costs its user doesn't make the first hit on you any softer.
-    takes: bestHit(theirs, mine, () => 1),
+    // Their weather falls on you too. What a move costs its user doesn't make its hit any softer.
+    takes: bestHit(theirs, { ...mine, weather: theirs.weather }, () => 1),
   };
 }
 

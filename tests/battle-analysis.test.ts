@@ -3,12 +3,13 @@ import { describe, expect, it } from "vitest";
 import { opponentsOf, warningsFor } from "../src/lib/battles/opponents";
 import { battles, getBattle } from "../src/lib/data";
 import {
+  battleForm,
   describeWeather,
-  hitOn,
   listThreats,
   rateAttacks,
   typesToBring,
 } from "../src/lib/game/battle-analysis";
+import { defend } from "../src/lib/game/matchup";
 
 const dex = Dex.forGen(6);
 const teams = battles.flatMap((battle) =>
@@ -87,7 +88,8 @@ describe("weather a team brings itself", () => {
   it("halves Water against Malva, whose Ninetales opens with Drought", () => {
     const party = team("malva");
     expect(party.map(({ weather }) => weather)).toEqual(Array(6).fill("sun"));
-    expect(party.map((opponent) => hitOn(opponent, "Water").multiplier)).toEqual(Array(6).fill(1));
+    const water = party.map((opponent) => defend("Water", battleForm(opponent)));
+    expect(water).toEqual(Array(6).fill({ type: "Water", multiplier: 1, because: "Sun" }));
     expect(typesToBring(party)).not.toContain("Water");
   });
 
@@ -103,10 +105,12 @@ describe("weather a team brings itself", () => {
   });
 
   it("says so, but only when it changes the numbers", () => {
-    expect(describeWeather(team("malva"))).toMatch(/^their sun, which halves Water/);
-    expect(describeWeather(team("siebold"))).toMatch(/^their rain, which halves Fire/);
-    expect(describeWeather(team("diantha"))).toBeNull();
-    expect(describeWeather(team("viola"))).toBeNull();
+    const said = (id: string) =>
+      describeWeather(team(id).map(({ species, weather }) => ({ name: species.name, weather })));
+    expect(said("malva")).toMatch(/^their sun, which halves Water/);
+    expect(said("siebold")).toMatch(/^their rain, which halves Fire/);
+    expect(said("diantha")).toBeNull();
+    expect(said("viola")).toBeNull();
   });
 
   it("knows Weather Ball turns to Fire on a team with Sunny Day", () => {
