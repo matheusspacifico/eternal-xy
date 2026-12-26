@@ -69,20 +69,20 @@ function MoveTable({ first, rows }: { first: string; rows: Row[] }) {
     <table className="mt-2 w-full border-collapse text-sm sm:text-base">
       <thead>
         <tr className="text-left text-xs text-muted">
-          <th scope="col" className="w-14 py-1 font-normal">
+          <th scope="col" className="w-14 py-1 font-normal sm:w-16">
             {first}
           </th>
           <th scope="col" className="font-normal">
             Move
           </th>
-          <th scope="col" className="w-26 font-normal">
+          <th scope="col" className="w-23 font-normal sm:w-26">
             Type
           </th>
-          <th scope="col" className="w-16 text-right font-normal">
+          <th scope="col" className="w-20 text-right font-normal sm:w-24">
             Power
           </th>
-          <th scope="col" className="w-14 text-right font-normal max-sm:hidden">
-            Hits
+          <th scope="col" className="w-18 text-right font-normal max-sm:hidden">
+            Accuracy
           </th>
         </tr>
       </thead>
@@ -128,12 +128,12 @@ function MoveTable({ first, rows }: { first: string; rows: Row[] }) {
 function formatPower(move: Move) {
   if (move.category === "Status") return <span className="text-muted">Status</span>;
   return (
-    <span title={move.category}>
+    <>
       {move.power ?? "Varies"}
       <span className="sr-only"> {move.category}</span>
-      <span aria-hidden="true" className="ml-1 inline-block w-3 text-xs text-muted">
-        {move.category === "Physical" ? "P" : "S"}
+      <span aria-hidden="true" className="ml-1 inline-block w-9 text-xs text-muted">
+        {move.category === "Physical" ? "Phys." : "Spec."}
       </span>
-    </span>
+    </>
   );
 }

@@ -108,15 +108,15 @@ export function MoveBrowser({ moves }: { moves: MoveEntry[] }) {
               <TypeChip type={move.type} size="sm" />
               {move.machine && <span className="tnum text-sm text-muted">{move.machine}</span>}
             </div>
-            <dl className="tnum row-span-2 flex gap-3 text-right text-sm sm:gap-5">
+            <dl className="tnum grid grid-cols-[3rem_3.75rem_1.5rem] gap-x-2 text-right text-sm sm:row-span-2 sm:gap-x-5">
               <Figure
                 term="Power"
                 value={move.category === "Status" ? "Status" : (move.power ?? "Varies")}
               />
-              <Figure term="Hits" value={move.accuracy ? `${move.accuracy}%` : "Always"} />
+              <Figure term="Accuracy" value={move.accuracy ? `${move.accuracy}%` : "Always"} />
               <Figure term="PP" value={move.pp} />
             </dl>
-            <p className="text-sm text-muted">
+            <p className="text-sm text-muted max-sm:col-span-2">
               {move.category !== "Status" && `${move.category}. `}
               {move.effect}
             </p>
@@ -130,7 +130,7 @@ export function MoveBrowser({ moves }: { moves: MoveEntry[] }) {
 
 function Figure({ term, value }: { term: string; value: string | number }) {
   return (
-    <div className="min-w-9">
+    <div>
       <dt className="text-xs text-muted">{term}</dt>
       <dd className="font-bold">{value}</dd>
     </div>
