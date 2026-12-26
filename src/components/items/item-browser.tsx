@@ -24,6 +24,8 @@ export interface Holder {
 
 export interface ItemEntry extends Item {
   holders: Holder[];
+  /** Some opponent's Pokémon holds one. */
+  trainerHasIt: boolean;
 }
 
 const CATEGORIES: { id: ItemCategory; title: string }[] = [
@@ -193,7 +195,10 @@ function ItemRow({ item, marked }: { item: ItemEntry; marked: boolean }) {
         ))}
         <Holders holders={item.holders} />
         {item.sources.length === 0 && item.holders.length === 0 && !item.note && (
-          <p className="text-muted">No known way to get one. A trainer&apos;s Pokémon holds it.</p>
+          <p className="text-muted">
+            The guide knows no way to get one.
+            {item.trainerHasIt && " A trainer's Pokémon holds it."}
+          </p>
         )}
       </div>
     </article>

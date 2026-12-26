@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { ItemBrowser, type Holder, type ItemEntry } from "@/components/items/item-browser";
 import { ShopList } from "@/components/items/shop-list";
-import { baseSpecies, wildLocations } from "@/lib/data";
+import { baseSpecies, battles, wildLocations } from "@/lib/data";
 import { items } from "@/lib/data/items";
 import { storyBattles } from "@/lib/data/story-battles";
 
@@ -22,8 +22,16 @@ function findHolders(itemId: string): Holder[] {
     .sort((a, b) => a.chapter - b.chapter || b.rate - a.rate);
 }
 
+const heldByTrainers = new Set(
+  battles.flatMap(({ variants }) => variants.flatMap(({ party }) => party.map(({ item }) => item))),
+);
+
 export default function ItemsPage() {
-  const entries: ItemEntry[] = items.map((item) => ({ ...item, holders: findHolders(item.id) }));
+  const entries: ItemEntry[] = items.map((item) => ({
+    ...item,
+    holders: findHolders(item.id),
+    trainerHasIt: heldByTrainers.has(item.id),
+  }));
   return (
     <>
       <h1 className="text-4xl sm:text-5xl">Items</h1>
