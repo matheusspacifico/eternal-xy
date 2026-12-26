@@ -29,7 +29,8 @@ export function NextUp({ chapters }: { chapters: JourneyChapter[] }) {
   return (
     <aside
       aria-label="Your progress"
-      className="rounded-xl bg-panel p-5 lg:sticky lg:top-32"
+      // It only stays in view on screens tall enough to show all of it.
+      className="rounded-xl bg-panel p-5 lg:top-28 lg:[@media(min-height:48rem)]:sticky"
       // The server can't know your progress, so the panel fades in once it is read.
       style={{ opacity: ready ? 1 : 0, transition: "opacity 120ms" }}
     >
@@ -134,8 +135,8 @@ function NextBattle({
       {isKnown ? (
         <Team variant={variant} lent={battle.lent} />
       ) : (
-        <div className="mt-3 space-y-3">
-          <p>{explainChoices(variant)}</p>
+        <div className="mt-3 space-y-2.5">
+          <p className="text-sm">{explainChoices(variant)}</p>
           <ChoiceFields team={variant} chosen={state} onPick={keepFocus} />
         </div>
       )}

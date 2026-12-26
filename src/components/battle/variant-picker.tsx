@@ -109,7 +109,11 @@ interface ChoiceProps<T extends string> {
 function Choice<T extends string>({ label, options, selected, pathFor, onPick }: ChoiceProps<T>) {
   const labelId = useId();
   return (
-    <div role="group" aria-labelledby={labelId} className="flex flex-wrap items-center gap-3">
+    <div
+      role="group"
+      aria-labelledby={labelId}
+      className="flex flex-wrap items-center gap-x-3 gap-y-1.5"
+    >
       <span id={labelId}>{label}</span>
       <ul className="flex flex-wrap gap-1">
         {options.map((option) => {
