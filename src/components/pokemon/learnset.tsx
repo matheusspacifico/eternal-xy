@@ -128,7 +128,10 @@ function formatPower(move: Move) {
     <>
       {move.power ?? "Varies"}
       <span className="sr-only"> {move.category}</span>
-      <span aria-hidden="true" className="ml-1 inline-block w-9 text-xs text-muted">
+      <span
+        aria-hidden="true"
+        className="ml-1 inline-block w-9 text-xs text-muted max-[23rem]:block max-[23rem]:w-auto max-[23rem]:pb-1"
+      >
         {move.category === "Physical" ? "Phys." : "Spec."}
       </span>
     </>

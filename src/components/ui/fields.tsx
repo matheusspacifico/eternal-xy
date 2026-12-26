@@ -155,9 +155,12 @@ export function useTabState<T>(key: string, initial: T): [T, (value: T) => void]
   return [value, setValue];
 }
 
-/** Runs before first paint and hides the element around it when the tab holds state for a page. */
+/**
+ * Runs before first paint and hides the element around it when the tab holds state for a page. It
+ * shows it again by itself after a while, in case the rest of the scripts never arrive.
+ */
 const hideScript = (page: string) =>
-  `try{if(Object.keys(sessionStorage).some(function(k){return k.startsWith("${TAB_PREFIX}${page}-")}))document.currentScript.parentNode.style.visibility="hidden"}catch(e){}`;
+  `try{if(Object.keys(sessionStorage).some(function(k){return k.startsWith("${TAB_PREFIX}${page}-")})){var s=document.currentScript.parentNode.style;s.visibility="hidden";setTimeout(function(){s.visibility="visible"},5000)}}catch(e){}`;
 
 /**
  * Goes around a list with filters. The server builds the list without them, so on a reload this

@@ -12,8 +12,14 @@ export function useAnchor(): string {
 }
 
 function subscribe(listener: () => void) {
+  // The router changes the address without a hashchange. Older browsers don't have this event.
+  const { navigation } = window as { navigation?: EventTarget };
   window.addEventListener("hashchange", listener);
-  return () => window.removeEventListener("hashchange", listener);
+  navigation?.addEventListener("currententrychange", listener);
+  return () => {
+    window.removeEventListener("hashchange", listener);
+    navigation?.removeEventListener("currententrychange", listener);
+  };
 }
 
 /**
