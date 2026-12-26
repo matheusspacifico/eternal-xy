@@ -30,6 +30,32 @@ export function toggleWin(beaten: string[], id: string, implies: string[]): stri
   return beaten.includes(id) ? beaten.filter((other) => other !== id) : addWin(beaten, id, implies);
 }
 
+/** What one press of a battle's button did to the list of wins. */
+export interface Press {
+  id: string;
+  before: string[];
+  after: string[];
+  /** How many earlier battles it marked along with this one. */
+  alsoMarked: number;
+}
+
+/** Whether `press` was on this battle and nothing has changed the list since. */
+export function canTakeBack(press: Press | null, id: string, beaten: string[]): press is Press {
+  return press?.id === id && press.after === beaten;
+}
+
+/** Toggles a win. Straight after `last`, it puts back exactly what was there before that. */
+export function pressBattle(
+  beaten: string[],
+  id: string,
+  implies: string[],
+  last: Press | null,
+): Press {
+  const after = canTakeBack(last, id, beaten) ? last.before : toggleWin(beaten, id, implies);
+  const alsoMarked = after.includes(id) ? after.length - beaten.length - 1 : 0;
+  return { id, before: beaten, after, alsoMarked };
+}
+
 /**
  * Your wins once `last` is the last battle of the journey you won, or none of them if it is empty.
  * Only later battles of the journey are taken back: optional wins before it and everything outside

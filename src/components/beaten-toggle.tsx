@@ -4,7 +4,7 @@ import { useRef, useState } from "react";
 import { noteMove } from "@/components/journey/double-tap";
 import { cn } from "@/lib/cn";
 import { updateGuide, useGuide } from "@/lib/store/guide-store";
-import { toggleWin } from "@/lib/store/progress";
+import { canTakeBack, pressBattle, type Press } from "@/lib/store/progress";
 
 interface BeatenToggleProps {
   battleId: string;
@@ -14,29 +14,19 @@ interface BeatenToggleProps {
   className?: string;
 }
 
-/** What one press of the button did to the list of wins. */
-interface Change {
-  battleId: string;
-  before: string[];
-  after: string[];
-}
-
 /** Marks a battle as won, which is what moves you along the journey. */
 export function BeatenToggle({ battleId, name, implies, className }: BeatenToggleProps) {
   const { state, ready } = useGuide();
   const button = useRef<HTMLButtonElement>(null);
-  const [change, setChange] = useState<Change | null>(null);
+  const [last, setLast] = useState<Press | null>(null);
 
   const beaten = state.beaten.includes(battleId);
-  // The list this button's last press replaced, for as long as nothing else has changed it.
-  const before =
-    change?.battleId === battleId && change.after === state.beaten ? change.before : null;
-  const alsoMarked = beaten && before ? state.beaten.length - before.length - 1 : 0;
+  const alsoMarked = canTakeBack(last, battleId, state.beaten) ? last.alsoMarked : 0;
 
   const press = () => {
-    const after = before ?? toggleWin(state.beaten, battleId, implies);
-    updateGuide((guide) => ({ ...guide, beaten: after }));
-    setChange({ battleId, before: state.beaten, after });
+    const change = pressBattle(state.beaten, battleId, implies, last);
+    updateGuide((guide) => ({ ...guide, beaten: change.after }));
+    setLast(change);
     noteMove();
   };
 
