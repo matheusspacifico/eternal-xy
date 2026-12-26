@@ -55,7 +55,7 @@ export function TeamSlot({ member, species, fighter, data, onChange, onRemove }:
           <select
             value={member.ability ?? species.abilities[0]}
             onChange={(event) => onChange({ ...member, ability: event.target.value })}
-            className="h-10 w-full rounded-md bg-ground px-2 text-sm ring-1 ring-line"
+            className="h-10 w-full rounded-md bg-ground px-2 text-sm ring-1 ring-field"
           >
             {species.abilities.map((id) => (
               <option key={id} value={id}>
@@ -69,7 +69,7 @@ export function TeamSlot({ member, species, fighter, data, onChange, onRemove }:
           <select
             value={member.item ?? ""}
             onChange={(event) => onChange({ ...member, item: event.target.value || null })}
-            className="h-10 w-full rounded-md bg-ground px-2 text-sm ring-1 ring-line"
+            className="h-10 w-full rounded-md bg-ground px-2 text-sm ring-1 ring-field"
           >
             <option value="">None</option>
             {[...data.items].map(([id, name]) => (
