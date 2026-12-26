@@ -5,7 +5,7 @@ import { useRef } from "react";
 import { ChoiceFields } from "@/components/battle/variant-picker";
 import { BeatenToggle } from "@/components/beaten-toggle";
 import { BattleFace } from "@/components/journey/battle-face";
-import { describeLevels, useJourney, useVariant } from "@/components/journey/use-journey";
+import { useJourney, useVariant } from "@/components/journey/use-journey";
 import { Sprite } from "@/components/pokemon-image";
 import { CopySaveLink } from "@/components/save-transfer";
 import { TypeChips, typeStyle, TypeIcon } from "@/components/type-chip";
@@ -127,7 +127,7 @@ function NextBattle({
           <p className="text-sm">
             {battle.place}
             <br />
-            {describeLevels(variant.levels)}
+            {variant.levels}
           </p>
         </div>
       </div>

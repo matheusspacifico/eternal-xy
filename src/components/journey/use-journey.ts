@@ -24,7 +24,3 @@ export function useVariant({ id, variants }: JourneyBattle) {
   const href = `/battles/${id}` + (isKnown && variants.length > 1 ? `/${variant.id}` : "");
   return { variant, isKnown, href };
 }
-
-export function describeLevels([low, high]: [number, number]): string {
-  return low === high ? `Level ${low}` : `Level ${low} to ${high}`;
-}

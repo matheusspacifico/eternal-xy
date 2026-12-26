@@ -1,18 +1,19 @@
 import "server-only";
 
-import { opponentsOf } from "@/lib/battles/opponents";
+import { levelRange, opponentsOf } from "@/lib/battles/opponents";
 import { baseSpecies, getArea, getBattle, wildLocations } from "@/lib/data";
 import { impliedWins, story } from "@/lib/data/story-battles";
 import { typesToBring } from "@/lib/game/battle-analysis";
 import { CHAPTERS } from "@/lib/game/chapters";
-import type { Battle, PlaceKind, Rival, Starter } from "@/lib/game/model";
+import type { Battle, BattleFormat, PlaceKind, Rival, Starter } from "@/lib/game/model";
 import type { TypeName } from "@/lib/game/type-chart";
 
 export interface JourneyVariant {
   id: string;
   rival: Rival | null;
   starter: Starter | null;
-  levels: [number, number];
+  /** "Level 35 to 36". */
+  levels: string;
   party: { name: string; sprite: number }[];
   /** The most useful attacking types, three at most. */
   bring: TypeName[];
@@ -28,6 +29,7 @@ export interface JourneyBattle {
   art: string | null;
   badge: string | null;
   specialty: TypeName | null;
+  format: BattleFormat;
   optional: boolean;
   /** You use a borrowed Pokémon, so your own team doesn't matter. */
   lent: boolean;
@@ -88,7 +90,8 @@ function countNewSpecies(areaId: string, chapter: number): number {
   }).length;
 }
 
-function describeBattle(battle: Battle): JourneyBattle {
+/** A battle as the journey and the battles list show it. */
+export function describeBattle(battle: Battle): JourneyBattle {
   return {
     type: "battle",
     id: battle.id,
@@ -99,17 +102,17 @@ function describeBattle(battle: Battle): JourneyBattle {
     art: battle.art ?? null,
     badge: battle.badge ?? null,
     specialty: battle.specialty ?? null,
+    format: battle.format,
     optional: battle.optional ?? false,
     lent: battle.lent ?? false,
     implies: impliedWins(battle.id),
     variants: battle.variants.map(({ id, rival, starter, party }) => {
       const opponents = opponentsOf(party, battle.format);
-      const levels = party.map((member) => member.level);
       return {
         id,
         rival,
         starter,
-        levels: [Math.min(...levels), Math.max(...levels)],
+        levels: levelRange(party),
         party: opponents.map(({ species, mega }) => {
           const { name, sprite } = mega ?? species;
           return { name, sprite };

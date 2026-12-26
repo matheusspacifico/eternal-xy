@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { CheckIcon, BeatenToggle } from "@/components/beaten-toggle";
 import { BattleFace } from "@/components/journey/battle-face";
-import { describeLevels, useJourney, useVariant } from "@/components/journey/use-journey";
+import { useJourney, useVariant } from "@/components/journey/use-journey";
 import { PlaceSign } from "@/components/place-sign";
 import { TypeChips } from "@/components/type-chip";
 import { explainChoices } from "@/lib/battles/variant";
@@ -120,7 +120,7 @@ function Battle({ battle, won, isNext }: BattleProps) {
         </Link>
       </h3>
       <p className="text-sm text-muted">
-        {battle.role}. {describeLevels(variant.levels)}
+        {battle.role}. {variant.levels}
         {battle.optional && ". Optional"}
       </p>
       {!won && (
