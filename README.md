@@ -2,6 +2,8 @@
 
 A web guide for [Pokémon Eternal X](https://www.pokecommunity.com/threads/pok%C3%A9mon-eternal-x-wilting-y-version-2-67-released.362505/), Buffel Saft's difficulty hack of Pokémon X. It covers the **Legal version, 2.67**, in the order you play it.
 
+**Live at [eternal-xy.vercel.app](https://eternal-xy.vercel.app)**
+
 ![The journey page: the story drawn as a road, with signs for places and faces for battles](docs/journey.png)
 
 ## What it does
