@@ -1,7 +1,16 @@
 "use client";
 
 import { useRouter } from "next/navigation";
-import { useCallback, useDeferredValue, useEffect, useId, useMemo, useRef, useState } from "react";
+import {
+  useCallback,
+  useDeferredValue,
+  useEffect,
+  useEffectEvent,
+  useId,
+  useMemo,
+  useRef,
+  useState,
+} from "react";
 import { Sprite } from "@/components/pokemon-image";
 import { TypeChips } from "@/components/type-chip";
 import { dropAnchor, goToAnchor } from "@/lib/anchor";
@@ -82,7 +91,18 @@ export function SiteSearch() {
     router.push(entry.href);
   };
 
+  // On a slow connection Enter can come before the list does. It then counts once the list is here.
+  const isEnterWaiting = useRef(false);
+  const answerEnter = useEffectEvent((list: SearchEntry[]) => {
+    if (isEnterWaiting.current && dialog.current?.open) go(search(list, query)[0]);
+    isEnterWaiting.current = false;
+  });
+  useEffect(() => {
+    if (entries) answerEnter(entries);
+  }, [entries]);
+
   const type = (value: string) => {
+    isEnterWaiting.current = false;
     setQuery(value);
     setActive(0);
   };
@@ -97,8 +117,9 @@ export function SiteSearch() {
       document.getElementById(`${listId}-${next}`)?.scrollIntoView({ block: "nearest" });
     } else if (event.key === "Enter") {
       event.preventDefault();
+      if (!entries) isEnterWaiting.current = true;
       // The list can still be behind what you typed a moment ago.
-      go(query === deferredQuery ? results[active] : search(entries ?? [], query)[0]);
+      else go(query === deferredQuery ? results[active] : search(entries, query)[0]);
     }
   };
 
