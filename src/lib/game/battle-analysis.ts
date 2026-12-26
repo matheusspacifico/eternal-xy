@@ -53,6 +53,14 @@ export function rateAttacks(party: Opponent[]): AttackRating[] {
     .map(({ type, multipliers, strongAgainst }) => ({ type, multipliers, strongAgainst }));
 }
 
+/** Up to three attacking types worth bringing. Fewer when nothing else hits anyone hard. */
+export function typesToBring(party: Opponent[]): TypeName[] {
+  return rateAttacks(party)
+    .filter(({ strongAgainst }) => strongAgainst > 0)
+    .slice(0, 3)
+    .map(({ type }) => type);
+}
+
 export interface Threat {
   type: TypeName;
   /** Indexes into the party of everyone with a damaging move of this type. */

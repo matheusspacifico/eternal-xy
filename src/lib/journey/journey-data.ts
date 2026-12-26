@@ -3,7 +3,7 @@ import "server-only";
 import { opponentsOf } from "@/lib/battles/opponents";
 import { baseSpecies, getArea, getBattle, wildLocations } from "@/lib/data";
 import { impliedWins, story } from "@/lib/data/story-battles";
-import { rateAttacks } from "@/lib/game/battle-analysis";
+import { typesToBring } from "@/lib/game/battle-analysis";
 import { CHAPTERS } from "@/lib/game/chapters";
 import type { Battle, PlaceKind, Rival, Starter } from "@/lib/game/model";
 import type { TypeName } from "@/lib/game/type-chart";
@@ -14,7 +14,7 @@ export interface JourneyVariant {
   starter: Starter | null;
   levels: [number, number];
   party: { name: string; sprite: number }[];
-  /** The three most useful attacking types. */
+  /** The most useful attacking types, three at most. */
   bring: TypeName[];
 }
 
@@ -114,9 +114,7 @@ function describeBattle(battle: Battle): JourneyBattle {
           const { name, sprite } = mega ?? species;
           return { name, sprite };
         }),
-        bring: rateAttacks(opponents)
-          .slice(0, 3)
-          .map(({ type }) => type),
+        bring: typesToBring(opponents),
       };
     }),
   };

@@ -7,7 +7,7 @@ import { TypeChips } from "@/components/type-chip";
 import { levelRange, opponentsOf } from "@/lib/battles/opponents";
 import { battles } from "@/lib/data";
 import { impliedWins } from "@/lib/data/story-battles";
-import { rateAttacks } from "@/lib/game/battle-analysis";
+import { typesToBring } from "@/lib/game/battle-analysis";
 import { CHAPTERS } from "@/lib/game/chapters";
 import type { Battle } from "@/lib/game/model";
 
@@ -79,9 +79,7 @@ function BattleRow({ battle }: { battle: Battle }) {
   const { party } = battle.variants[0]!;
   const opponents = opponentsOf(party);
   const sprites = opponents.map(({ species, mega }) => mega ?? species);
-  const bring = rateAttacks(opponents)
-    .slice(0, 3)
-    .map(({ type }) => type);
+  const bring = typesToBring(opponents);
 
   return (
     <div className="grid items-center gap-x-5 gap-y-2 py-4 md:grid-cols-[17rem_1fr_auto]">
