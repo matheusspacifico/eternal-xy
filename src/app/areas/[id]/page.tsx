@@ -1,9 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { Suspense } from "react";
 import { describeLevels, EncounterTableView } from "@/components/area/encounter-table";
-import { PageLoading } from "@/components/page-loading";
 import { PlaceSign } from "@/components/place-sign";
 import { areas, battles, findArea, getSpecies } from "@/lib/data";
 import { itemsIn } from "@/lib/data/items";
@@ -13,6 +11,9 @@ import { chapterLabel } from "@/lib/game/chapters";
 import type { Area } from "@/lib/game/model";
 
 type Props = PageProps<"/areas/[id]">;
+
+/** Every page is built ahead, so a link can wait for the real one instead of showing a placeholder. */
+export const instant = false;
 
 export const generateStaticParams = () => areas.map(({ id }) => ({ id }));
 
@@ -25,15 +26,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   };
 }
 
-export default function AreaPage({ params }: Props) {
-  return (
-    <Suspense fallback={<PageLoading />}>
-      <AreaById params={params} />
-    </Suspense>
-  );
-}
-
-async function AreaById({ params }: Pick<Props, "params">) {
+export default async function AreaPage({ params }: Props) {
   const area = findArea((await params).id);
   if (!area) notFound();
 

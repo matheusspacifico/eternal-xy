@@ -1,12 +1,13 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
-import { Suspense } from "react";
 import { BattleView } from "@/components/battle/battle-view";
 import { VariantPicker } from "@/components/battle/variant-picker";
-import { PageLoading } from "@/components/page-loading";
 import { battles, findBattle } from "@/lib/data";
 
 type Props = PageProps<"/battles/[id]">;
+
+/** Every page is built ahead, so a link can wait for the real one instead of showing a placeholder. */
+export const instant = false;
 
 export const generateStaticParams = () => battles.map(({ id }) => ({ id }));
 
@@ -19,15 +20,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   };
 }
 
-export default function BattlePage({ params }: Props) {
-  return (
-    <Suspense fallback={<PageLoading />}>
-      <BattleById params={params} />
-    </Suspense>
-  );
-}
-
-async function BattleById({ params }: Pick<Props, "params">) {
+export default async function BattlePage({ params }: Props) {
   const battle = findBattle((await params).id);
   if (!battle) notFound();
   const variant = battle.variants[0]!;

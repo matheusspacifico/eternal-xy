@@ -1,10 +1,9 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { Suspense, type ReactNode } from "react";
+import type { ReactNode } from "react";
 import { CaughtToggle } from "@/components/caught-toggle";
 import { MatchupList } from "@/components/matchup-list";
-import { PageLoading } from "@/components/page-loading";
 import { Artwork, Sprite } from "@/components/pokemon-image";
 import { EvolutionLine } from "@/components/pokemon/evolution-line";
 import { Abilities, RaisingFacts } from "@/components/pokemon/facts";
@@ -28,6 +27,9 @@ import type { Species } from "@/lib/game/model";
 
 type Props = PageProps<"/pokedex/[id]">;
 
+/** Every page is built ahead, so a link can wait for the real one instead of showing a placeholder. */
+export const instant = false;
+
 export const generateStaticParams = () => baseSpecies.map(({ id }) => ({ id }));
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
@@ -39,15 +41,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   };
 }
 
-export default function PokemonPage({ params }: Props) {
-  return (
-    <Suspense fallback={<PageLoading />}>
-      <PokemonById params={params} />
-    </Suspense>
-  );
-}
-
-async function PokemonById({ params }: Pick<Props, "params">) {
+export default async function PokemonPage({ params }: Props) {
   const species = findSpecies((await params).id);
   if (!species || species.baseId) notFound();
 
