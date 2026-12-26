@@ -18,7 +18,7 @@ A web guide for [Pokémon Eternal X](https://www.pokecommunity.com/threads/pok%C
 
 Progress lives in your browser. There are no accounts and no tracking.
 
-![Ramos's page: attacking types compared across the team, warnings, and suggested Pokémon](docs/battle.png)
+![Viola's page: attacking types compared across the team, what to watch for, and what they hit back with](docs/battle.png)
 
 ## Where the data comes from
 
