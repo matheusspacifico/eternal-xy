@@ -5,8 +5,14 @@ import { useDeferredValue, useMemo, useState } from "react";
 import { CaughtToggle } from "@/components/caught-toggle";
 import { Sprite } from "@/components/pokemon-image";
 import { TypeChips, TypeIcon, typeStyle } from "@/components/type-chip";
-import { LoadMore, ResultCount, SearchField, Select } from "@/components/ui/fields";
-import { UntilRestored } from "@/components/ui/until-restored";
+import {
+  LoadMore,
+  ResultCount,
+  SearchField,
+  Select,
+  UntilRestored,
+  useTabState,
+} from "@/components/ui/fields";
 import { cn } from "@/lib/cn";
 import { CHAPTERS } from "@/lib/game/chapters";
 import type { Stats } from "@/lib/game/model";
@@ -14,7 +20,6 @@ import { TYPES, type TypeName } from "@/lib/game/type-chart";
 import { isPartOf, normalize } from "@/lib/search/search";
 import { useGuide } from "@/lib/store/guide-store";
 import { findPosition, type StoryBattle } from "@/lib/store/progress";
-import { useTabState } from "@/lib/store/tab-state";
 
 export interface PokedexEntry {
   id: string;

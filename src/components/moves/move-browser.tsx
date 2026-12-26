@@ -3,12 +3,17 @@
 import Link from "next/link";
 import { useDeferredValue, useMemo, useState } from "react";
 import { TypeChip } from "@/components/type-chip";
-import { LoadMore, ResultCount, SearchField, Select } from "@/components/ui/fields";
-import { UntilRestored } from "@/components/ui/until-restored";
+import {
+  LoadMore,
+  ResultCount,
+  SearchField,
+  Select,
+  UntilRestored,
+  useTabState,
+} from "@/components/ui/fields";
 import type { Move } from "@/lib/game/model";
 import { TYPES } from "@/lib/game/type-chart";
 import { isPartOf, normalize } from "@/lib/search/search";
-import { useTabState } from "@/lib/store/tab-state";
 
 export interface MoveEntry extends Omit<Move, "detail" | "priority"> {
   /** "TM26", when a machine teaches it. */

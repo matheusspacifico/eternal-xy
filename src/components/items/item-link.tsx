@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import type { ReactNode } from "react";
-import { goToAnchor } from "@/lib/anchor";
+import { goToAnchor } from "@/components/items/anchor";
 
 /** A link to an item further down the page. */
 export function ItemLink({ id, children }: { id: string; children: ReactNode }) {

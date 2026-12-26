@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Suspense, type ReactNode } from "react";
-import { NewBadge } from "@/components/new-badge";
+import { NewBadge } from "@/components/moves/new-badge";
 import { PageLoading } from "@/components/page-loading";
 import { Sprite } from "@/components/pokemon-image";
 import { TypeChip } from "@/components/type-chip";

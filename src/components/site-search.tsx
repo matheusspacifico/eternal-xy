@@ -2,9 +2,9 @@
 
 import { useRouter } from "next/navigation";
 import { useCallback, useDeferredValue, useEffect, useId, useMemo, useRef, useState } from "react";
+import { goToAnchor } from "@/components/items/anchor";
 import { Sprite } from "@/components/pokemon-image";
 import { TypeChips } from "@/components/type-chip";
-import { goToAnchor } from "@/lib/anchor";
 import { cn } from "@/lib/cn";
 import { search, type SearchEntry } from "@/lib/search/search";
 

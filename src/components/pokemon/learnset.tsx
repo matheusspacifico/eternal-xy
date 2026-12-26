@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { NewBadge } from "@/components/new-badge";
+import { NewBadge } from "@/components/moves/new-badge";
 import { TypeChip } from "@/components/type-chip";
 import { getMove, machineMoves } from "@/lib/data";
 import type { Learnset, LevelUpMove, Move } from "@/lib/game/model";

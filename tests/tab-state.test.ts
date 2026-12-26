@@ -1,5 +1,5 @@
 import { afterEach, describe, expect, it, vi } from "vitest";
-import { loadTabState } from "../src/lib/store/tab-state";
+import { loadTabState } from "../src/components/ui/fields";
 
 const holding = (getItem: () => string | null) => vi.stubGlobal("sessionStorage", { getItem });
 

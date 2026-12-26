@@ -1,6 +1,7 @@
 "use client";
 
-import { useEffect, useRef, type ReactNode } from "react";
+import { useCallback, useEffect, useRef, useSyncExternalStore, type ReactNode } from "react";
+import { useGuide } from "@/lib/store/guide-store";
 
 /** The look of every box you type in or choose from. */
 export const CONTROL = "h-11 w-full rounded-md bg-ground ring-1 ring-field";
@@ -96,5 +97,83 @@ export function LoadMore({ onVisible }: { onVisible: () => void }) {
     <button ref={marker} type="button" onClick={onVisible} className="link my-6 font-bold">
       Show more
     </button>
+  );
+}
+
+const TAB_PREFIX = "eternal-x-";
+const tabValues = new Map<string, unknown>();
+const tabListeners = new Set<() => void>();
+
+function subscribeToTab(listener: () => void) {
+  tabListeners.add(listener);
+  return () => {
+    tabListeners.delete(listener);
+  };
+}
+
+/** Reads what the tab last held. An older version of the guide may have left something else there. */
+export function loadTabState<T>(key: string, initial: T): T {
+  try {
+    const saved: unknown = JSON.parse(sessionStorage.getItem(TAB_PREFIX + key) ?? "null");
+    const isUsable =
+      typeof saved === typeof initial && Array.isArray(saved) === Array.isArray(initial);
+    return isUsable ? (saved as T) : initial;
+  } catch {
+    // Storage is blocked: the value lasts until the page is reloaded.
+    return initial;
+  }
+}
+
+function saveTabState<T>(key: string, value: T, initial: T) {
+  const saved = JSON.stringify(value);
+  try {
+    if (saved === JSON.stringify(initial)) sessionStorage.removeItem(TAB_PREFIX + key);
+    else sessionStorage.setItem(TAB_PREFIX + key, saved);
+  } catch {
+    // See loadTabState.
+  }
+}
+
+/** Works like useState, but the value lasts as long as the tab: through other pages and reloads. */
+export function useTabState<T>(key: string, initial: T): [T, (value: T) => void] {
+  const value = useSyncExternalStore(
+    subscribeToTab,
+    () => {
+      if (!tabValues.has(key)) tabValues.set(key, loadTabState(key, initial));
+      return tabValues.get(key) as T;
+    },
+    () => initial,
+  );
+  const setValue = useCallback(
+    (next: T) => {
+      tabValues.set(key, next);
+      saveTabState(key, next, initial);
+      for (const notify of tabListeners) notify();
+    },
+    [key, initial],
+  );
+  return [value, setValue];
+}
+
+/** Runs before first paint and hides the element around it when the tab holds state for a page. */
+const hideScript = (page: string) =>
+  `try{if(Object.keys(sessionStorage).some(function(k){return k.startsWith("${TAB_PREFIX}${page}-")}))document.currentScript.parentNode.style.visibility="hidden"}catch(e){}`;
+
+/**
+ * Goes around a list with filters. The server builds the list without them, so on a reload this
+ * hides it until they are back.
+ */
+export function UntilRestored({ page, children }: { page: string; children: ReactNode }) {
+  const { ready } = useGuide();
+  return (
+    <div suppressHydrationWarning style={ready ? { visibility: "visible" } : undefined}>
+      <script
+        // Only the copy in the server's HTML has to run. React warns about any other.
+        type={typeof window === "undefined" ? "text/javascript" : "text/plain"}
+        suppressHydrationWarning
+        dangerouslySetInnerHTML={{ __html: hideScript(page) }}
+      />
+      {children}
+    </div>
   );
 }
