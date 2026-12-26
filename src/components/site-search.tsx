@@ -4,7 +4,7 @@ import { useRouter } from "next/navigation";
 import { useCallback, useDeferredValue, useEffect, useId, useMemo, useRef, useState } from "react";
 import { Sprite } from "@/components/pokemon-image";
 import { TypeChips } from "@/components/type-chip";
-import { goToAnchor } from "@/lib/anchor";
+import { dropAnchor, goToAnchor } from "@/lib/anchor";
 import { cn } from "@/lib/cn";
 import { search, type SearchEntry } from "@/lib/search/search";
 
@@ -66,12 +66,20 @@ export function SiteSearch() {
     return () => window.removeEventListener("keydown", onKeyDown);
   }, [open]);
 
+  // Back would otherwise change the page behind the open search, where you can't see it.
+  useEffect(() => {
+    const close = () => dialog.current?.close();
+    window.addEventListener("popstate", close);
+    return () => window.removeEventListener("popstate", close);
+  }, []);
+
   const go = (entry: SearchEntry | undefined) => {
     if (!entry) return;
     dialog.current?.close();
     const [path, anchor] = entry.href.split("#");
-    if (path === window.location.pathname) goToAnchor(anchor);
-    else router.push(entry.href);
+    if (path === window.location.pathname) return goToAnchor(anchor);
+    dropAnchor();
+    router.push(entry.href);
   };
 
   const type = (value: string) => {
@@ -89,7 +97,8 @@ export function SiteSearch() {
       document.getElementById(`${listId}-${next}`)?.scrollIntoView({ block: "nearest" });
     } else if (event.key === "Enter") {
       event.preventDefault();
-      go(results[active]);
+      // The list can still be behind what you typed a moment ago.
+      go(query === deferredQuery ? results[active] : search(entries ?? [], query)[0]);
     }
   };
 

@@ -2,10 +2,11 @@
 
 import { usePathname } from "next/navigation";
 import { useEffect, useLayoutEffect, useRef } from "react";
-import { focusPlace } from "@/lib/focus";
+import { dropAnchor } from "@/lib/anchor";
+import { focusPlace, isShown } from "@/lib/focus";
 
 const isTyping = (element: Element) =>
-  element.matches("input, textarea, select") && element.checkVisibility();
+  element.matches("input, textarea, select") && isShown(element);
 
 /**
  * Takes focus along to the next page: to its heading, or on the way back to the link you left by.
@@ -22,11 +23,24 @@ export function PageFocus() {
     const onPopState = () => {
       returningTo.current = window.location.pathname;
     };
+    const onClick = ({ target, ctrlKey, metaKey, shiftKey }: MouseEvent) => {
+      const link = (target as Element).closest("a");
+      // With one of these keys the link opens elsewhere and this page stays.
+      if (!link || ctrlKey || metaKey || shiftKey) return;
+      const { pathname } = window.location;
+      lastFocused.current.set(pathname, new WeakRef(link));
+      if (link.pathname !== pathname) dropAnchor();
+    };
     window.addEventListener("popstate", onPopState);
-    return () => window.removeEventListener("popstate", onPopState);
+    window.addEventListener("click", onClick, true);
+    return () => {
+      window.removeEventListener("popstate", onPopState);
+      window.removeEventListener("click", onClick, true);
+    };
   }, []);
 
-  // A layout effect still sees the link that was followed. The browser drops its focus right after.
+  // A layout effect runs before the browser drops the focus of the page that goes away, unless the
+  // next page was still in the document. The link you pressed is noted above for that case.
   useLayoutEffect(() => {
     if (shown.current === pathname) return;
     const focused = document.activeElement as HTMLElement;
@@ -36,10 +50,10 @@ export function PageFocus() {
     returningTo.current = null;
 
     // A page that forwards itself while it loads isn't something you did.
-    if (isTyping(focused) || !navigator.userActivation.hasBeenActive) return;
+    if (isTyping(focused) || navigator.userActivation?.hasBeenActive === false) return;
 
     const link = returning && lastFocused.current.get(pathname)?.deref();
-    if (link && link.checkVisibility()) {
+    if (link && isShown(link)) {
       link.focus({ preventScroll: true });
     } else {
       const target = document.getElementById(window.location.hash.slice(1));

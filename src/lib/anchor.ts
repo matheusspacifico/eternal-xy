@@ -23,6 +23,12 @@ function subscribe(listener: () => void) {
   };
 }
 
+/** On the way back Chrome goes to the anchor in an address, not to where you were reading. */
+export function dropAnchor() {
+  const { hash, pathname } = window.location;
+  if (hash) window.history.replaceState(window.history.state, "", pathname);
+}
+
 /**
  * Goes to a part of the open page, or to its top, and takes focus along. The router does nothing
  * when that is already the address, and never tells the page when only the anchor changes.
@@ -33,10 +39,7 @@ export function goToAnchor(id = "") {
   window.dispatchEvent(new HashChangeEvent("hashchange"));
 
   const target = document.getElementById(id);
-  if (target) {
-    target.scrollIntoView();
-    focusPlace(target);
-  } else {
-    window.scrollTo(0, 0);
-  }
+  if (target) target.scrollIntoView();
+  else window.scrollTo(0, 0);
+  focusPlace(target ?? document.getElementById("main")!);
 }
