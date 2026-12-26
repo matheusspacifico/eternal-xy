@@ -12,9 +12,13 @@ const listOf = (id: string) =>
 
 /**
  * The formes that learn other moves by level than the Pokémon itself, such as female Meowstic. Those
- * that share a list are kept together. Mega Evolutions only last for a battle, so they don't count.
+ * that share a list are kept together. Mega Evolutions and Aegislash's Blade Forme only last for a
+ * battle and keep the moves the Pokémon had, so they don't count.
  */
 export function formesWithOwnMoves(id: string): Species[][] {
-  const own = formesOf(id).filter((forme) => !forme.megaStone && listOf(forme.id) !== listOf(id));
+  const own = formesOf(id).filter(
+    (forme) =>
+      !forme.megaStone && forme.id !== "aegislash-blade" && listOf(forme.id) !== listOf(id),
+  );
   return [...Map.groupBy(own, (forme) => listOf(forme.id)).values()];
 }

@@ -15,8 +15,9 @@ describe("formes with moves of their own", () => {
     expect(ids("gourgeist")).toEqual([["gourgeist-small", "gourgeist-large", "gourgeist-super"]]);
   });
 
-  it("ignores Mega Evolutions and lists that differ only in order", () => {
+  it("ignores forms that only last for a battle, and lists that differ only in order", () => {
     expect(ids("charizard")).toEqual([]);
+    expect(ids("aegislash")).toEqual([]);
     expect(ids("rotom")).toEqual([]);
   });
 });
