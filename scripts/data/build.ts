@@ -3,11 +3,17 @@ import { mkdir, readFile, writeFile } from "node:fs/promises";
 import { join } from "node:path";
 import { buildAreas, type AreaInfo, type ZoneInfo } from "./build/areas.ts";
 import { buildBattles, type BattleInfo } from "./build/battles.ts";
-import { buildItems, buildMachines, type CuratedItem, type CuratedMachine } from "./build/items.ts";
+import {
+  buildItems,
+  buildMachines,
+  checkDates,
+  type CuratedItem,
+  type CuratedMachine,
+} from "./build/items.ts";
 import { buildLearnsets, canonicalMove } from "./build/learnsets.ts";
 import { buildAbilities, buildMoves } from "./build/moves.ts";
 import { buildShops } from "./build/shops.ts";
-import { buildSpecials } from "./build/specials.ts";
+import { buildSpecials, reachableHeldItems } from "./build/specials.ts";
 import { buildEvolutions, buildSpecies, type Reference } from "./build/species.ts";
 import { buildStory, type ChapterInfo } from "./build/story.ts";
 import { requireMove, slugify } from "./lib/dex.ts";
@@ -40,7 +46,6 @@ const machineMoves = Object.fromEntries(
   ]),
 );
 
-const species = buildSpecies(game, reference);
 const evolutions = buildEvolutions(await read<RawEvolution[]>("data/extracted/evolutions.json"));
 const areas = buildAreas(
   await read<RawArea[]>("data/extracted/wild.json"),
@@ -48,6 +53,9 @@ const areas = buildAreas(
   await read<AreaInfo>("data/curated/areas.json"),
   await read<ZoneInfo[]>("data/curated/zones.json"),
 );
+const specials = buildSpecials(await read<SpecialEncounter[]>("data/curated/specials.json"), game);
+const species = reachableHeldItems(buildSpecies(game, reference), areas, specials, game);
+const speciesName = new Map(species.map(({ id, name }) => [id, name]));
 const battles = buildBattles(
   await read<BattleInfo[]>("data/curated/battles.json"),
   game,
@@ -84,10 +92,12 @@ const otherItems = buildItems(
     ...species.flatMap((s) => s.heldItems.map(({ item }) => item)),
   ],
   await read<CuratedItem[]>("data/curated/items.json"),
+  evolutions,
+  (id) => speciesName.get(id)!,
 );
 
 const items = [...machines, ...otherItems];
-const specials = buildSpecials(await read<SpecialEncounter[]>("data/curated/specials.json"));
+checkDates(items, areas);
 const story = buildStory(await read<ChapterInfo[]>("data/curated/story.json"), areas, battles);
 
 await mkdir(join(ROOT, "src/data"), { recursive: true });

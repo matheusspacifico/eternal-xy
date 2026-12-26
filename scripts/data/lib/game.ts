@@ -64,6 +64,13 @@ export interface GameZone {
   };
 }
 
+/** A Pokémon the game hands you, or one that stands on the map waiting to be fought. */
+export interface GameSpecial {
+  species: number;
+  level: number;
+  item: string | null;
+}
+
 export interface GameData {
   /** Keyed by National Dex number, or "number-forme" for alternate formes. */
   species: Record<string, GameSpecies>;
@@ -71,5 +78,7 @@ export interface GameData {
   evolutions: { method: number; parameter: number; into: string }[][];
   trainers: GameTrainer[];
   encounters: GameZone[];
+  gifts: GameSpecial[];
+  statics: GameSpecial[];
   prices: Record<string, number>;
 }

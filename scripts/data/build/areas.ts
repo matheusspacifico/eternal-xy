@@ -82,6 +82,7 @@ export function buildAreas(
           requirement: doc?.requirement ?? null,
           encounters,
           correction: doc ? describeCorrection(doc, encounters) : null,
+          documentedLevels: doc ? findLevelMistake(doc, encounters) : null,
         });
       }
 
@@ -94,6 +95,7 @@ export function buildAreas(
           requirement: null,
           encounters,
           correction: doc ? describeCorrection(doc, encounters) : null,
+          documentedLevels: doc ? findLevelMistake(doc, encounters) : null,
         });
       }
 
@@ -108,7 +110,6 @@ export function buildAreas(
       subtitle: subtitle ?? null,
       ...known,
       sections,
-      note: null,
     };
   });
 }
@@ -148,6 +149,14 @@ function buildHorde({ rate, members }: GameHorde): Encounter {
 function levelSpan(encounters: Encounter[]): [number, number] {
   const levels = encounters.flatMap((encounter) => encounter.levels);
   return [Math.min(...levels), Math.max(...levels)];
+}
+
+/** The PDF's level range when it is wrong. It leaves out the 1% legendaries on purpose. */
+function findLevelMistake(doc: RawMethod, encounters: Encounter[]): [number, number] | null {
+  if (!doc.levels) return null;
+  const [low, high = low] = doc.levels.split("-").map(Number) as [number, number?];
+  const spans = [encounters, encounters.filter(({ rate }) => rate > 1)].map(levelSpan);
+  return spans.some(([min, max]) => min === low && max === high) ? null : [low, high];
 }
 
 /** Terminus Cave's shared "All Areas" table applies to every floor that has no table of its own. */

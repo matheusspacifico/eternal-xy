@@ -248,7 +248,7 @@
       {
         "place": "Route 21",
         "detail": "South-west area below the Victory Road gate, at the end of the five-boulder puzzle. Needs Cut, Strength and Surf.",
-        "chapter": 9,
+        "chapter": 8,
         "hack": false
       }
     ]
@@ -585,7 +585,7 @@
       },
       {
         "place": "Kiloude City",
-        "detail": "Pokémon Center, right-hand Poké Mart clerk, ₽80,000.",
+        "detail": "Pokémon Center, right-hand Poké Mart clerk, ₽50,000.",
         "chapter": 10,
         "hack": false
       }
@@ -669,7 +669,7 @@
       {
         "place": "Route 13",
         "detail": "Far west: grind the rail west of the north gate and the next one north of it, smash the rock and follow the narrow path to its end. Needs Rock Smash. Wait for the wind to drop before you take the rails.",
-        "chapter": 5,
+        "chapter": 4,
         "hack": false
       }
     ]
@@ -1118,7 +1118,7 @@
       },
       {
         "place": "Kiloude City",
-        "detail": "Pokémon Center, right-hand Poké Mart clerk, ₽50,000.",
+        "detail": "Pokémon Center, right-hand Poké Mart clerk, ₽30,000.",
         "chapter": 10,
         "hack": false
       }

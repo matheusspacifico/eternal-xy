@@ -12,7 +12,7 @@
       {
         "place": "Route 13",
         "detail": "Behind the central building in the east part of the desert. It is hidden, so use the Dowsing Machine.",
-        "chapter": 5,
+        "chapter": 4,
         "hack": false
       },
       {
@@ -139,7 +139,7 @@
       {
         "place": "Route 13",
         "detail": "West of the Lumiose gate, at the end of the zigzag grind rail. Needs Roller Skates.",
-        "chapter": 5,
+        "chapter": 4,
         "hack": false
       },
       {
@@ -967,7 +967,8 @@
         "chapter": 2,
         "hack": false
       }
-    ]
+    ],
+    "effect": "Doubles the prize money when the holder takes part in the battle."
   },
   {
     "name": "Big Root",
@@ -1176,7 +1177,7 @@
       {
         "place": "Route 13",
         "detail": "In the rock by the first grind rail, in the north-west. It is hidden, so use the Dowsing Machine.",
-        "chapter": 5,
+        "chapter": 4,
         "hack": false
       },
       {
@@ -1210,7 +1211,7 @@
       {
         "place": "Route 13",
         "detail": "Far north-east corner, by the grind rail. Needs Roller Skates.",
-        "chapter": 5,
+        "chapter": 4,
         "hack": false
       },
       {
@@ -1263,7 +1264,8 @@
         "hack": false
       }
     ],
-    "note": "Worth having in this hack: Golem, Alakazam, Machamp, Gengar, Conkeldurr and Gigalith all evolve through happiness now."
+    "note": "Worth having in this hack: Golem, Alakazam, Machamp, Gengar, Conkeldurr and Gigalith all evolve through happiness now.",
+    "effect": "The holder's friendship grows faster, which speeds up evolutions by happiness."
   },
   {
     "name": "Mystic Water",
@@ -1596,7 +1598,7 @@
         "hack": false
       }
     ],
-    "note": "The old man in the Stone Emporium sells only one of the two Kanto stones you didn't get before you enter the Hall of Fame, and which one depends on your pick. This is the one gap in the document's promise that every Mega Stone comes before the Elite Four."
+    "note": "The old man in the Stone Emporium sells only one of the two Kanto stones you didn't get before you enter the Hall of Fame, and which one depends on your pick. This is the one gap in the creator's promise that every Mega Stone comes before the Elite Four."
   },
   {
     "name": "Charizardite X",
@@ -1621,7 +1623,7 @@
         "hack": false
       }
     ],
-    "note": "The old man in the Stone Emporium sells only one of the two Kanto stones you didn't get before you enter the Hall of Fame, and which one depends on your pick. This is the one gap in the document's promise that every Mega Stone comes before the Elite Four."
+    "note": "The old man in the Stone Emporium sells only one of the two Kanto stones you didn't get before you enter the Hall of Fame, and which one depends on your pick. This is the one gap in the creator's promise that every Mega Stone comes before the Elite Four."
   },
   {
     "name": "Charizardite Y",
@@ -1658,7 +1660,7 @@
         "hack": false
       }
     ],
-    "note": "The old man in the Stone Emporium sells only one of the two Kanto stones you didn't get before you enter the Hall of Fame, and which one depends on your pick. This is the one gap in the document's promise that every Mega Stone comes before the Elite Four."
+    "note": "The old man in the Stone Emporium sells only one of the two Kanto stones you didn't get before you enter the Hall of Fame, and which one depends on your pick. This is the one gap in the creator's promise that every Mega Stone comes before the Elite Four."
   },
   {
     "name": "Alakazite",
@@ -1978,5 +1980,89 @@
       }
     ],
     "note": "Buy a few before you step onto Route 2, so you can catch the Torchic there."
+  },
+  {
+    "name": "Hyper Potion",
+    "sources": [
+      {
+        "place": "Every Poké Mart",
+        "detail": "Main counter, ₽1,200, once you have two badges.",
+        "chapter": 3,
+        "hack": false
+      }
+    ]
+  },
+  {
+    "name": "Max Revive",
+    "sources": [
+      {
+        "place": "Poké Ball Factory",
+        "detail": "In the maze on the east side.",
+        "chapter": 7,
+        "hack": false
+      },
+      {
+        "place": "Route 16",
+        "detail": "Hidden just above the entrance to the Lost Hotel, so use the Dowsing Machine.",
+        "chapter": 7,
+        "hack": false
+      },
+      {
+        "place": "Route 19",
+        "detail": "Among the stone pillars in the middle of the route, south of Hex Maniac Josette.",
+        "chapter": 8,
+        "hack": false
+      }
+    ]
+  },
+  {
+    "name": "Nugget",
+    "sources": [
+      {
+        "place": "Dendemille Town",
+        "detail": "Hidden in the field by the eastern exit, so use the Dowsing Machine.",
+        "chapter": 7,
+        "hack": false
+      },
+      {
+        "place": "Kiloude City",
+        "detail": "On the ground east of the Battle Maison.",
+        "chapter": 10,
+        "hack": false
+      }
+    ]
+  },
+  {
+    "name": "Silk Scarf",
+    "sources": [
+      {
+        "place": "Coumarine City",
+        "detail": "The old man in the house by the lighthouse.",
+        "chapter": 4,
+        "hack": false
+      }
+    ]
+  },
+  {
+    "name": "Charti Berry",
+    "sources": [
+      {
+        "place": "Cyllage City",
+        "detail": "The boy in the house out on the sea, on the way to Route 9. Needs Surf.",
+        "chapter": 4,
+        "hack": false
+      }
+    ]
+  },
+  {
+    "name": "Colbur Berry",
+    "sources": [
+      {
+        "place": "Route 18",
+        "detail": "Psychic Inver's house across the bridge: a possible prize for his daily Inverse Battle.",
+        "chapter": 8,
+        "hack": false
+      }
+    ]
   }
 ]

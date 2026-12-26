@@ -1,6 +1,7 @@
 import type { Ability, Move, MoveTrait } from "../../../src/lib/game/model.ts";
 import type { TypeName } from "../../../src/lib/game/type-chart.ts";
 import { dex, slugify } from "../lib/dex.ts";
+import { plainWords } from "./wording.ts";
 
 const moveById = new Map(
   dex.moves
@@ -22,9 +23,6 @@ const FIXED_DAMAGE = new Set([
   ...["night-shade", "psywave", "seismic-toss", "sonic-boom", "super-fang"],
   ...["fissure", "guillotine", "horn-drill", "sheer-cold"],
 ]);
-
-/** The source data spells it without the accent. */
-export const accent = (text: string) => text.replace(/\bPokemon\b/g, "Pokémon");
 
 /** Only the moves something in the guide can use, so the list has no dead ends. */
 export function buildMoves(ids: Iterable<string>): Move[] {
@@ -51,8 +49,8 @@ export function buildMoves(ids: Iterable<string>): Move[] {
         priority: move.priority,
         ...(move.multihit && { hits: [hits[0]!, hits.at(-1)!] as [number, number] }),
         ...(traits.length > 0 && { traits }),
-        effect: accent(move.shortDesc || move.desc),
-        detail: move.desc && move.desc !== move.shortDesc ? accent(move.desc) : null,
+        effect: plainWords(move.shortDesc || move.desc),
+        detail: move.desc && move.desc !== move.shortDesc ? plainWords(move.desc) : null,
       };
     })
     .sort((a, b) => a.name.localeCompare(b.name, "en"));
@@ -63,7 +61,7 @@ export function buildAbilities(ids: Iterable<string>): Ability[] {
     .map((id) => {
       const ability = abilityById.get(id);
       if (!ability) throw new Error(`Unknown ability id: ${id}`);
-      return { id, name: ability.name, effect: accent(ability.shortDesc || ability.desc) };
+      return { id, name: ability.name, effect: plainWords(ability.shortDesc || ability.desc) };
     })
     .sort((a, b) => a.name.localeCompare(b.name, "en"));
 }

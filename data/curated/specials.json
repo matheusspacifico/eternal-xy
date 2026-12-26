@@ -29,7 +29,8 @@
     "place": "Lumiose City",
     "detail": "One of the three Pokémon Professor Sycamore offers, holding an Eviolite.",
     "level": "15",
-    "chapter": 2
+    "chapter": 2,
+    "after": "sycamore-1"
   },
   {
     "species": "Charmander",
@@ -37,7 +38,8 @@
     "place": "Lumiose City",
     "detail": "One of the three Pokémon Professor Sycamore offers, holding an Eviolite.",
     "level": "15",
-    "chapter": 2
+    "chapter": 2,
+    "after": "sycamore-1"
   },
   {
     "species": "Squirtle",
@@ -45,7 +47,8 @@
     "place": "Lumiose City",
     "detail": "One of the three Pokémon Professor Sycamore offers, holding an Eviolite.",
     "level": "15",
-    "chapter": 2
+    "chapter": 2,
+    "after": "sycamore-1"
   },
   {
     "species": "Lucario",
@@ -53,7 +56,8 @@
     "place": "Shalour City",
     "detail": "A gift from Korrina at the top of the Tower of Mastery, holding Lucarionite.",
     "level": "32",
-    "chapter": 4
+    "chapter": 4,
+    "after": "korrina-2"
   },
   {
     "species": "Lapras",

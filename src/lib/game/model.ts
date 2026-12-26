@@ -112,6 +112,8 @@ export interface EncounterTable {
   encounters: Encounter[];
   /** What the creator's PDF says instead, when it disagrees with the game. */
   correction: string | null;
+  /** The same for the levels alone. */
+  documentedLevels: [min: number, max: number] | null;
 }
 
 export interface AreaSection {
@@ -142,7 +144,6 @@ export interface Area {
   kind: PlaceKind;
   chapter: number;
   sections: AreaSection[];
-  note: string | null;
 }
 
 /** A Pokémon you could already have that should do well against a team. */
@@ -206,7 +207,7 @@ export interface ItemSource {
   place: string;
   /** How you get it there: the shop, the person, the spot, the price. */
   detail: string;
-  /** Chapter it first becomes available in; 10 is after the credits, null is any time. */
+  /** Chapter it first becomes available in; 10 is after the credits, null when it is down to luck. */
   chapter: number | null;
   /** True when the hack added this source, false when it is unchanged from X. */
   hack: boolean;
@@ -240,6 +241,8 @@ export interface SpecialEncounter {
   /** "15", or "10 to 12" when it varies. */
   level: string | null;
   chapter: number;
+  /** The battle you have to finish before you get it. */
+  after?: string;
 }
 
 /** A place on the journey, with what to know and what to pick up there. */

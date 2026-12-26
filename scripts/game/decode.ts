@@ -4,7 +4,7 @@
  *
  *   node scripts/game/decode.ts "<pack>/Game Files/Legal version/luma/titles/0004000000055D00"
  */
-import { writeFileSync } from "node:fs";
+import { readFileSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import { decompress, readGarc } from "./garc.ts";
 import { readText } from "./text.ts";
@@ -238,6 +238,29 @@ const encounters = encounterFiles.slice(0, -1).flatMap((file, index) => {
   return [{ index, place: names.place[zones[zone]! + 0x100 * (zones[zone + 1]! & 1)]!, tables }];
 });
 
+// --- Gifts and one-time encounters -----------------------------------------------------------
+
+/** These two tables sit inside the field code, at the same place in every copy of X and Y. */
+const fieldCode = viewOf(readFileSync(join(folder, "romfs/DllField.cro")));
+const heldItem = (id: number) => (id > 0 ? names.item[id]! : null);
+
+const gifts = Array.from({ length: 19 }, (_, i) => {
+  const at = 0xf805c + i * 0x18;
+  return {
+    species: fieldCode.getUint16(at, true),
+    level: fieldCode.getUint8(at + 5),
+    item: heldItem(fieldCode.getInt32(at + 0xc, true)),
+  };
+});
+const statics = Array.from({ length: 13 }, (_, i) => {
+  const at = 0xee46c + i * 0xc;
+  return {
+    species: fieldCode.getUint16(at, true),
+    level: fieldCode.getUint8(at + 3),
+    item: heldItem(fieldCode.getInt16(at + 4, true)),
+  };
+});
+
 // --- Prices ----------------------------------------------------------------------------------
 
 const itemData = archive("2/2/0");
@@ -249,7 +272,7 @@ const prices = Object.fromEntries(
   }),
 );
 
-const output = { species, levelUp, evolutions, trainers, encounters, prices };
+const output = { species, levelUp, evolutions, trainers, encounters, gifts, statics, prices };
 const target = join(import.meta.dirname, "../../data/extracted/game.json");
 writeFileSync(target, `${JSON.stringify(output)}\n`);
 for (const [key, value] of Object.entries(output)) {
