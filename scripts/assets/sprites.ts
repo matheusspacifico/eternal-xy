@@ -6,7 +6,7 @@
 import { access, mkdir, readFile, writeFile } from "node:fs/promises";
 import { join } from "node:path";
 import sharp, { type Sharp } from "sharp";
-import type { Item, Move, Species } from "../../src/lib/game/model.ts";
+import type { Battle, Item, Move, Species } from "../../src/lib/game/model.ts";
 
 const COMMIT = "d7b009d97244ac1454f6ef44ed808ad5b9f8edab";
 const SPRITES = `https://raw.githubusercontent.com/PokeAPI/sprites/${COMMIT}/sprites`;
@@ -17,8 +17,9 @@ const ARTWORK_SIZE = 320;
 const ROOT = join(import.meta.dirname, "../..");
 const read = async <T>(name: string) =>
   JSON.parse(await readFile(join(ROOT, `src/data/${name}.json`), "utf8")) as T;
-const [species, items, moves, machineMoves] = await Promise.all([
+const [species, battles, items, moves, machineMoves] = await Promise.all([
   read<Species[]>("species"),
+  read<Battle[]>("battles"),
   read<Item[]>("items"),
   read<Move[]>("moves"),
   read<Record<string, string>>("machine-moves"),
@@ -37,17 +38,27 @@ const artwork = (input: Buffer) =>
     .resize(ARTWORK_SIZE, ARTWORK_SIZE, { fit: "inside" })
     .webp({ quality: 78, effort: 6 });
 
-const jobs: Job[] = [...new Set(species.map((s) => s.sprite))].flatMap((id) => [
+/** Battles without a portrait show the last Pokémon of the team. No other forme has artwork on a page. */
+const aces = battles
+  .filter(({ art }) => !art)
+  .flatMap(({ variants }) => variants.map(({ party }) => party.at(-1)!))
+  .map(({ species, mega }) => mega ?? species);
+
+const jobs: Job[] = species.flatMap(({ id: name, baseId, sprite: id }) => [
   {
     target: `sprites/${id}.webp`,
     url: `${BASE}/versions/generation-vi/x-y/${id}.png`,
     convert: pixelArt,
   },
-  {
-    target: `artwork/${id}.webp`,
-    url: `${BASE}/other/official-artwork/${id}.png`,
-    convert: artwork,
-  },
+  ...(!baseId || aces.includes(name)
+    ? [
+        {
+          target: `artwork/${id}.webp`,
+          url: `${BASE}/other/official-artwork/${id}.png`,
+          convert: artwork,
+        },
+      ]
+    : []),
 ]);
 
 for (const item of items) {
