@@ -1,0 +1,850 @@
+[
+  {
+    "id": "shauna-1",
+    "name": "Shauna",
+    "role": "Friend",
+    "group": "friend",
+    "place": "Aquacorde Town",
+    "chapter": 1,
+    "byStarter": [
+      137,
+      138,
+      139
+    ],
+    "tip": "The first battle of the game, one Pokémon each."
+  },
+  {
+    "id": "viola",
+    "name": "Viola",
+    "role": "Gym Leader",
+    "group": "gym",
+    "place": "Santalune City Gym",
+    "chapter": 1,
+    "trainer": 6,
+    "badge": "Bug Badge",
+    "specialty": "Bug",
+    "art": "viola",
+    "doc": "Leader Viola",
+    "tip": "The Hiker in the house west of the fountain in Santalune City trades you a Level 10 Farfetch'd for a Bunnelby, which makes this fight much easier."
+  },
+  {
+    "id": "sycamore-1",
+    "name": "Professor Sycamore",
+    "role": "Professor",
+    "group": "friend",
+    "place": "Sycamore Pokémon Lab, Lumiose City",
+    "chapter": 2,
+    "trainer": 327,
+    "tip": "You get your Kanto starter whether you win or lose."
+  },
+  {
+    "id": "tierno-1",
+    "name": "Tierno",
+    "role": "Friend",
+    "group": "friend",
+    "place": "Route 5",
+    "chapter": 2,
+    "trainer": 573
+  },
+  {
+    "id": "tierno-2",
+    "name": "Tierno",
+    "role": "Friend",
+    "group": "friend",
+    "place": "Route 7",
+    "chapter": 2,
+    "trainer": 438,
+    "partner": "trevor-1",
+    "tip": "A Multi Battle with your rival on your side."
+  },
+  {
+    "id": "trevor-1",
+    "name": "Trevor",
+    "role": "Friend",
+    "group": "friend",
+    "place": "Route 7",
+    "chapter": 2,
+    "trainer": 439,
+    "partner": "tierno-2",
+    "tip": "A Multi Battle with your rival on your side."
+  },
+  {
+    "id": "grant",
+    "name": "Grant",
+    "role": "Gym Leader",
+    "group": "gym",
+    "place": "Cyllage City Gym",
+    "chapter": 2,
+    "trainer": 76,
+    "badge": "Cliff Badge",
+    "specialty": "Rock",
+    "art": "grant",
+    "doc": "Leader Grant"
+  },
+  {
+    "id": "korrina-1",
+    "name": "Korrina",
+    "role": "Gym Leader, first meeting",
+    "group": "friend",
+    "place": "Geosenge Town",
+    "chapter": 3,
+    "trainer": 613,
+    "art": "korrina",
+    "tip": "She stops you at the east exit, long before her gym."
+  },
+  {
+    "id": "rival-tower",
+    "name": "Your rival",
+    "role": "Rival",
+    "group": "friend",
+    "place": "Tower of Mastery, Shalour City",
+    "chapter": 3,
+    "byRival": [
+      [
+        329,
+        330,
+        331
+      ],
+      [
+        581,
+        582,
+        583
+      ]
+    ],
+    "tip": "The winner gets the Mega Ring, and the gym only opens afterwards."
+  },
+  {
+    "id": "korrina",
+    "name": "Korrina",
+    "role": "Gym Leader",
+    "group": "gym",
+    "place": "Shalour City Gym",
+    "chapter": 3,
+    "trainer": 21,
+    "badge": "Rumble Badge",
+    "specialty": "Fighting",
+    "art": "korrina",
+    "doc": "Leader Korrina"
+  },
+  {
+    "id": "korrina-2",
+    "name": "Korrina",
+    "role": "Gym Leader, Mega Lucario duel",
+    "group": "friend",
+    "place": "Tower of Mastery, Shalour City",
+    "chapter": 4,
+    "trainer": 188,
+    "art": "korrina",
+    "tip": "One on one, using the Lucario she lends you. You keep it afterwards, along with its Lucarionite."
+  },
+  {
+    "id": "rival-coumarine",
+    "name": "Your rival",
+    "role": "Rival",
+    "group": "friend",
+    "place": "Coumarine City",
+    "chapter": 4,
+    "byRival": [
+      [
+        184,
+        185,
+        186
+      ],
+      [
+        578,
+        579,
+        580
+      ]
+    ],
+    "tip": "Your rival waits right in front of the gym."
+  },
+  {
+    "id": "ramos",
+    "name": "Ramos",
+    "role": "Gym Leader",
+    "group": "gym",
+    "place": "Coumarine City Gym",
+    "chapter": 4,
+    "trainer": 22,
+    "badge": "Plant Badge",
+    "specialty": "Grass",
+    "art": "ramos",
+    "doc": "Leader Ramos"
+  },
+  {
+    "id": "aliana-1",
+    "name": "Aliana",
+    "role": "Team Flare scientist",
+    "group": "flare",
+    "place": "Kalos Power Plant",
+    "chapter": 5,
+    "trainer": 175,
+    "doc": "Team Flare Aliana 1",
+    "art": "aliana"
+  },
+  {
+    "id": "clemont",
+    "name": "Clemont",
+    "role": "Gym Leader",
+    "group": "gym",
+    "place": "Lumiose City Gym",
+    "chapter": 5,
+    "trainer": 23,
+    "badge": "Voltage Badge",
+    "specialty": "Electric",
+    "art": "clemont",
+    "doc": "Leader Clemont"
+  },
+  {
+    "id": "rival-route-14",
+    "name": "Your rival",
+    "role": "Rival",
+    "group": "friend",
+    "place": "Route 14",
+    "chapter": 6,
+    "byRival": [
+      [
+        332,
+        333,
+        334
+      ],
+      [
+        584,
+        585,
+        586
+      ]
+    ],
+    "tip": "It starts as soon as you walk onto the route."
+  },
+  {
+    "id": "valerie",
+    "name": "Valerie",
+    "role": "Gym Leader",
+    "group": "gym",
+    "place": "Laverre City Gym",
+    "chapter": 6,
+    "trainer": 24,
+    "badge": "Fairy Badge",
+    "specialty": "Fairy",
+    "art": "valerie",
+    "doc": "Leader Valerie"
+  },
+  {
+    "id": "celosia-1",
+    "name": "Celosia",
+    "role": "Team Flare scientist",
+    "group": "flare",
+    "place": "Poké Ball Factory",
+    "chapter": 7,
+    "trainer": 348,
+    "doc": "Team Flare Celosia 1",
+    "art": "celosia",
+    "partner": "bryony-1"
+  },
+  {
+    "id": "bryony-1",
+    "name": "Bryony",
+    "role": "Team Flare scientist",
+    "group": "flare",
+    "place": "Poké Ball Factory",
+    "chapter": 7,
+    "trainer": 350,
+    "doc": "Team Flare Bryony 1",
+    "art": "bryony",
+    "partner": "celosia-1"
+  },
+  {
+    "id": "mable-1",
+    "name": "Mable",
+    "role": "Team Flare scientist",
+    "group": "flare",
+    "place": "Frost Cavern",
+    "chapter": 7,
+    "trainer": 346,
+    "doc": "Team Flare Mable 1",
+    "art": "mable"
+  },
+  {
+    "id": "rival-anistar",
+    "name": "Your rival",
+    "role": "Rival",
+    "group": "friend",
+    "place": "Anistar City",
+    "chapter": 7,
+    "byRival": [
+      [
+        335,
+        336,
+        337
+      ],
+      [
+        587,
+        588,
+        589
+      ]
+    ],
+    "tip": "Dragonite has Multiscale and a Weakness Policy. Chip it with a weak hit first to break Multiscale, then finish it in one blow."
+  },
+  {
+    "id": "olympia",
+    "name": "Olympia",
+    "role": "Gym Leader",
+    "group": "gym",
+    "place": "Anistar City Gym",
+    "chapter": 7,
+    "trainer": 25,
+    "badge": "Psychic Badge",
+    "specialty": "Psychic",
+    "art": "olympia",
+    "doc": "Leader Olympia"
+  },
+  {
+    "id": "lysandre-1",
+    "name": "Lysandre",
+    "role": "Team Flare boss",
+    "group": "flare",
+    "place": "Lysandre Labs",
+    "chapter": 8,
+    "trainer": 303,
+    "doc": "Team Flare Lysandre 1",
+    "art": "lysandre"
+  },
+  {
+    "id": "aliana-2",
+    "name": "Aliana",
+    "role": "Team Flare scientist",
+    "group": "flare",
+    "place": "Lysandre Labs",
+    "chapter": 8,
+    "trainer": 344,
+    "doc": "Team Flare Aliana 2",
+    "art": "aliana"
+  },
+  {
+    "id": "celosia-2",
+    "name": "Celosia",
+    "role": "Team Flare scientist",
+    "group": "flare",
+    "place": "Lysandre Labs",
+    "chapter": 8,
+    "trainer": 349,
+    "doc": "Team Flare Celosia 2",
+    "art": "celosia",
+    "optional": true,
+    "tip": "Optional. Celosia and Bryony fight you back to back with no chance to heal in between, so save first."
+  },
+  {
+    "id": "bryony-2",
+    "name": "Bryony",
+    "role": "Team Flare scientist",
+    "group": "flare",
+    "place": "Lysandre Labs",
+    "chapter": 8,
+    "trainer": 351,
+    "doc": "Team Flare Bryony 2",
+    "art": "bryony",
+    "optional": true,
+    "tip": "Optional. She follows straight after Celosia, with no chance to heal in between."
+  },
+  {
+    "id": "mable-2",
+    "name": "Mable",
+    "role": "Team Flare scientist",
+    "group": "flare",
+    "place": "Lysandre Labs",
+    "chapter": 8,
+    "trainer": 347,
+    "doc": "Team Flare Mable 2",
+    "art": "mable",
+    "tip": "Beating her gets you the Elevator Key."
+  },
+  {
+    "id": "xerosic",
+    "name": "Xerosic",
+    "role": "Team Flare scientist",
+    "group": "flare",
+    "place": "Lysandre Labs",
+    "chapter": 8,
+    "trainer": 345,
+    "doc": "Team Flare Xerosic",
+    "art": "xerosic"
+  },
+  {
+    "id": "lysandre-2",
+    "name": "Lysandre",
+    "role": "Team Flare boss",
+    "group": "flare",
+    "place": "Team Flare Secret HQ, Geosenge Town",
+    "chapter": 8,
+    "trainer": 525,
+    "doc": "Team Flare Lysandre 2",
+    "art": "lysandre",
+    "tip": "Several Multi Battles against Grunts and Admins follow this one."
+  },
+  {
+    "id": "lysandre-3",
+    "name": "Lysandre",
+    "role": "Team Flare boss, final battle",
+    "group": "flare",
+    "place": "Team Flare Secret HQ, Geosenge Town",
+    "chapter": 8,
+    "trainer": 526,
+    "doc": "Team Flare Boss Lysandre",
+    "art": "lysandre",
+    "tip": "It comes right after the Xerneas encounter. Save before you approach Xerneas."
+  },
+  {
+    "id": "sycamore-2",
+    "name": "Professor Sycamore",
+    "role": "Professor",
+    "group": "friend",
+    "place": "Couriway Town",
+    "chapter": 8,
+    "trainer": 328
+  },
+  {
+    "id": "shauna-2",
+    "name": "Shauna",
+    "role": "Friend",
+    "group": "friend",
+    "place": "Route 19",
+    "chapter": 8,
+    "byStarter": [
+      321,
+      322,
+      323
+    ],
+    "tip": "The first of three battles in a row on the bridge. Tierno follows without a chance to heal."
+  },
+  {
+    "id": "tierno-3",
+    "name": "Tierno",
+    "role": "Friend",
+    "group": "friend",
+    "place": "Route 19",
+    "chapter": 8,
+    "trainer": 324,
+    "tip": "The second of three in a row, straight after Shauna."
+  },
+  {
+    "id": "trevor-2",
+    "name": "Trevor",
+    "role": "Friend",
+    "group": "friend",
+    "place": "Route 19",
+    "chapter": 8,
+    "trainer": 325,
+    "tip": "The last of three in a row. Trevor heals your team first."
+  },
+  {
+    "id": "wulfric",
+    "name": "Wulfric",
+    "role": "Gym Leader",
+    "group": "gym",
+    "place": "Snowbelle City Gym",
+    "chapter": 8,
+    "trainer": 26,
+    "badge": "Iceberg Badge",
+    "specialty": "Ice",
+    "art": "wulfric",
+    "doc": "Leader Wulfric",
+    "tip": "The gym stays shut until you have found him in Pokémon Village, past Route 20."
+  },
+  {
+    "id": "rival-victory-road",
+    "name": "Your rival",
+    "role": "Rival",
+    "group": "friend",
+    "place": "Victory Road",
+    "chapter": 9,
+    "byRival": [
+      [
+        341,
+        342,
+        343
+      ],
+      [
+        593,
+        594,
+        595
+      ]
+    ],
+    "tip": "In the open stretch between the second and third caves. A Pokémon Ranger nearby heals you."
+  },
+  {
+    "id": "malva",
+    "name": "Malva",
+    "role": "Elite Four",
+    "group": "league",
+    "place": "Pokémon League",
+    "chapter": 9,
+    "trainer": 269,
+    "specialty": "Fire",
+    "art": "malva",
+    "doc": "Elite Four Malva",
+    "tip": "You can take the Elite Four in any order, but you can't leave between them."
+  },
+  {
+    "id": "siebold",
+    "name": "Siebold",
+    "role": "Elite Four",
+    "group": "league",
+    "place": "Pokémon League",
+    "chapter": 9,
+    "trainer": 271,
+    "specialty": "Water",
+    "art": "siebold",
+    "doc": "Elite Four Siebold",
+    "tip": "Bring at least three Pokémon: the game crashes if you enter a Triple Battle with fewer."
+  },
+  {
+    "id": "drasna",
+    "name": "Drasna",
+    "role": "Elite Four",
+    "group": "league",
+    "place": "Pokémon League",
+    "chapter": 9,
+    "trainer": 270,
+    "specialty": "Dragon",
+    "art": "drasna",
+    "doc": "Elite Four Drasna",
+    "tip": "You can take the Elite Four in any order, but you can't leave between them."
+  },
+  {
+    "id": "wikstrom",
+    "name": "Wikstrom",
+    "role": "Elite Four",
+    "group": "league",
+    "place": "Pokémon League",
+    "chapter": 9,
+    "trainer": 187,
+    "specialty": "Steel",
+    "art": "wikstrom",
+    "doc": "Elite Four Wikstrom",
+    "tip": "You can take the Elite Four in any order, but you can't leave between them."
+  },
+  {
+    "id": "diantha",
+    "name": "Diantha",
+    "role": "Champion",
+    "group": "league",
+    "place": "Pokémon League",
+    "chapter": 9,
+    "trainer": 276,
+    "art": "diantha",
+    "doc": "Champion Diantha"
+  },
+  {
+    "id": "az",
+    "name": "AZ",
+    "role": "Final battle",
+    "group": "league",
+    "place": "Lumiose City",
+    "chapter": 9,
+    "trainer": 602,
+    "art": "az",
+    "doc": "Pokémon Trainer AZ"
+  },
+  {
+    "id": "rival-kiloude",
+    "name": "Your rival",
+    "role": "Rival",
+    "group": "postgame",
+    "place": "Kiloude City",
+    "chapter": 10,
+    "byRival": [
+      [
+        519,
+        520,
+        521
+      ],
+      [
+        599,
+        600,
+        601
+      ]
+    ],
+    "tip": "Dragonite has Multiscale and a Weakness Policy. Chip it with a weak hit first to break Multiscale, then finish it in one blow."
+  },
+  {
+    "id": "malva-looker",
+    "name": "Malva",
+    "role": "Looker Bureau story",
+    "group": "postgame",
+    "place": "Hotel Richissime, Lumiose City",
+    "chapter": 10,
+    "trainer": 507,
+    "art": "malva"
+  },
+  {
+    "id": "essentia-1",
+    "name": "Essentia",
+    "role": "Looker Bureau story, battle 1 of 4",
+    "group": "postgame",
+    "place": "Lysandre Labs",
+    "chapter": 10,
+    "trainer": 511,
+    "tip": "Four battles in a row."
+  },
+  {
+    "id": "essentia-2",
+    "name": "Essentia",
+    "role": "Looker Bureau story, battle 2 of 4",
+    "group": "postgame",
+    "place": "Lysandre Labs",
+    "chapter": 10,
+    "trainer": 512,
+    "tip": "Four battles in a row."
+  },
+  {
+    "id": "essentia-3",
+    "name": "Essentia",
+    "role": "Looker Bureau story, battle 3 of 4",
+    "group": "postgame",
+    "place": "Lysandre Labs",
+    "chapter": 10,
+    "trainer": 513,
+    "tip": "Four battles in a row."
+  },
+  {
+    "id": "essentia-4",
+    "name": "Essentia",
+    "role": "Looker Bureau story, battle 4 of 4",
+    "group": "postgame",
+    "place": "Lysandre Labs",
+    "chapter": 10,
+    "trainer": 514,
+    "tip": "Four battles in a row."
+  },
+  {
+    "id": "viola-chateau-1",
+    "name": "Viola",
+    "role": "Battle Chateau, first team",
+    "group": "chateau",
+    "place": "Battle Chateau, Route 7",
+    "chapter": 2,
+    "trainer": 254,
+    "art": "viola",
+    "tip": "Gym Leaders start visiting the Battle Chateau on Route 7 once your rank is Marquis or Marchioness."
+  },
+  {
+    "id": "viola-chateau-2",
+    "name": "Viola",
+    "role": "Battle Chateau, second team",
+    "group": "chateau",
+    "place": "Battle Chateau, Route 7",
+    "chapter": 10,
+    "trainer": 262,
+    "art": "viola",
+    "tip": "Gym Leaders start visiting the Battle Chateau on Route 7 once your rank is Marquis or Marchioness."
+  },
+  {
+    "id": "grant-chateau-1",
+    "name": "Grant",
+    "role": "Battle Chateau, first team",
+    "group": "chateau",
+    "place": "Battle Chateau, Route 7",
+    "chapter": 2,
+    "trainer": 261,
+    "art": "grant",
+    "tip": "Gym Leaders start visiting the Battle Chateau on Route 7 once your rank is Marquis or Marchioness."
+  },
+  {
+    "id": "grant-chateau-2",
+    "name": "Grant",
+    "role": "Battle Chateau, second team",
+    "group": "chateau",
+    "place": "Battle Chateau, Route 7",
+    "chapter": 10,
+    "trainer": 279,
+    "art": "grant",
+    "tip": "Gym Leaders start visiting the Battle Chateau on Route 7 once your rank is Marquis or Marchioness."
+  },
+  {
+    "id": "korrina-chateau-1",
+    "name": "Korrina",
+    "role": "Battle Chateau, first team",
+    "group": "chateau",
+    "place": "Battle Chateau, Route 7",
+    "chapter": 2,
+    "trainer": 255,
+    "art": "korrina",
+    "tip": "Gym Leaders start visiting the Battle Chateau on Route 7 once your rank is Marquis or Marchioness."
+  },
+  {
+    "id": "korrina-chateau-2",
+    "name": "Korrina",
+    "role": "Battle Chateau, second team",
+    "group": "chateau",
+    "place": "Battle Chateau, Route 7",
+    "chapter": 10,
+    "trainer": 263,
+    "art": "korrina",
+    "tip": "Gym Leaders start visiting the Battle Chateau on Route 7 once your rank is Marquis or Marchioness."
+  },
+  {
+    "id": "ramos-chateau-1",
+    "name": "Ramos",
+    "role": "Battle Chateau, first team",
+    "group": "chateau",
+    "place": "Battle Chateau, Route 7",
+    "chapter": 2,
+    "trainer": 256,
+    "art": "ramos",
+    "tip": "Gym Leaders start visiting the Battle Chateau on Route 7 once your rank is Marquis or Marchioness."
+  },
+  {
+    "id": "ramos-chateau-2",
+    "name": "Ramos",
+    "role": "Battle Chateau, second team",
+    "group": "chateau",
+    "place": "Battle Chateau, Route 7",
+    "chapter": 10,
+    "trainer": 264,
+    "art": "ramos",
+    "tip": "Gym Leaders start visiting the Battle Chateau on Route 7 once your rank is Marquis or Marchioness."
+  },
+  {
+    "id": "clemont-chateau-1",
+    "name": "Clemont",
+    "role": "Battle Chateau, first team",
+    "group": "chateau",
+    "place": "Battle Chateau, Route 7",
+    "chapter": 2,
+    "trainer": 257,
+    "art": "clemont",
+    "tip": "Gym Leaders start visiting the Battle Chateau on Route 7 once your rank is Marquis or Marchioness."
+  },
+  {
+    "id": "clemont-chateau-2",
+    "name": "Clemont",
+    "role": "Battle Chateau, second team",
+    "group": "chateau",
+    "place": "Battle Chateau, Route 7",
+    "chapter": 10,
+    "trainer": 265,
+    "art": "clemont",
+    "tip": "Gym Leaders start visiting the Battle Chateau on Route 7 once your rank is Marquis or Marchioness."
+  },
+  {
+    "id": "valerie-chateau-1",
+    "name": "Valerie",
+    "role": "Battle Chateau, first team",
+    "group": "chateau",
+    "place": "Battle Chateau, Route 7",
+    "chapter": 2,
+    "trainer": 258,
+    "art": "valerie",
+    "tip": "Gym Leaders start visiting the Battle Chateau on Route 7 once your rank is Marquis or Marchioness."
+  },
+  {
+    "id": "valerie-chateau-2",
+    "name": "Valerie",
+    "role": "Battle Chateau, second team",
+    "group": "chateau",
+    "place": "Battle Chateau, Route 7",
+    "chapter": 10,
+    "trainer": 266,
+    "art": "valerie",
+    "tip": "Gym Leaders start visiting the Battle Chateau on Route 7 once your rank is Marquis or Marchioness."
+  },
+  {
+    "id": "olympia-chateau-1",
+    "name": "Olympia",
+    "role": "Battle Chateau, first team",
+    "group": "chateau",
+    "place": "Battle Chateau, Route 7",
+    "chapter": 2,
+    "trainer": 259,
+    "art": "olympia",
+    "tip": "Gym Leaders start visiting the Battle Chateau on Route 7 once your rank is Marquis or Marchioness."
+  },
+  {
+    "id": "olympia-chateau-2",
+    "name": "Olympia",
+    "role": "Battle Chateau, second team",
+    "group": "chateau",
+    "place": "Battle Chateau, Route 7",
+    "chapter": 10,
+    "trainer": 267,
+    "art": "olympia",
+    "tip": "Gym Leaders start visiting the Battle Chateau on Route 7 once your rank is Marquis or Marchioness."
+  },
+  {
+    "id": "wulfric-chateau-1",
+    "name": "Wulfric",
+    "role": "Battle Chateau, first team",
+    "group": "chateau",
+    "place": "Battle Chateau, Route 7",
+    "chapter": 2,
+    "trainer": 260,
+    "art": "wulfric",
+    "tip": "Gym Leaders start visiting the Battle Chateau on Route 7 once your rank is Marquis or Marchioness."
+  },
+  {
+    "id": "wulfric-chateau-2",
+    "name": "Wulfric",
+    "role": "Battle Chateau, second team",
+    "group": "chateau",
+    "place": "Battle Chateau, Route 7",
+    "chapter": 10,
+    "trainer": 268,
+    "art": "wulfric",
+    "tip": "Gym Leaders start visiting the Battle Chateau on Route 7 once your rank is Marquis or Marchioness."
+  },
+  {
+    "id": "malva-chateau",
+    "name": "Malva",
+    "role": "Battle Chateau",
+    "group": "chateau",
+    "place": "Battle Chateau, Route 7",
+    "chapter": 10,
+    "trainer": 273,
+    "art": "malva",
+    "tip": "The Elite Four and the Champion start visiting the Battle Chateau on Route 7 once your rank is Duke or Duchess."
+  },
+  {
+    "id": "siebold-chateau",
+    "name": "Siebold",
+    "role": "Battle Chateau",
+    "group": "chateau",
+    "place": "Battle Chateau, Route 7",
+    "chapter": 10,
+    "trainer": 275,
+    "art": "siebold",
+    "tip": "The Elite Four and the Champion start visiting the Battle Chateau on Route 7 once your rank is Duke or Duchess."
+  },
+  {
+    "id": "drasna-chateau",
+    "name": "Drasna",
+    "role": "Battle Chateau",
+    "group": "chateau",
+    "place": "Battle Chateau, Route 7",
+    "chapter": 10,
+    "trainer": 274,
+    "art": "drasna",
+    "tip": "The Elite Four and the Champion start visiting the Battle Chateau on Route 7 once your rank is Duke or Duchess."
+  },
+  {
+    "id": "wikstrom-chateau",
+    "name": "Wikstrom",
+    "role": "Battle Chateau",
+    "group": "chateau",
+    "place": "Battle Chateau, Route 7",
+    "chapter": 10,
+    "trainer": 272,
+    "art": "wikstrom",
+    "tip": "The Elite Four and the Champion start visiting the Battle Chateau on Route 7 once your rank is Duke or Duchess."
+  },
+  {
+    "id": "diantha-chateau",
+    "name": "Diantha",
+    "role": "Battle Chateau",
+    "group": "chateau",
+    "place": "Battle Chateau, Route 7",
+    "chapter": 10,
+    "trainer": 277,
+    "art": "diantha",
+    "tip": "The Elite Four and the Champion start visiting the Battle Chateau on Route 7 once your rank is Duke or Duchess."
+  }
+]

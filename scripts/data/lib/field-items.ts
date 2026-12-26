@@ -1,0 +1,25 @@
+/** Items with no use in battle, which the battle-focused item data leaves out. */
+export const FIELD_ITEMS: Record<string, string> = {
+  "Tiny Mushroom": "Only good for selling.",
+  "Big Mushroom": "Only good for selling.",
+  Pearl: "Only good for selling.",
+  "Big Pearl": "Only good for selling.",
+  Stardust: "Only good for selling.",
+  "Star Piece": "Only good for selling.",
+  Nugget: "Only good for selling.",
+  "Big Nugget": "Only good for selling.",
+  "Pretty Wing": "Only good for selling.",
+  "Heart Scale": "The Move Reminder in Dendemille Town takes one for each move.",
+  Everstone:
+    "Stops the holder from evolving. When a parent holds it at the Day Care, its Nature is passed on.",
+  "Lucky Egg": "The holder earns 50% more Exp. Points.",
+  "Smoke Ball": "The holder can always run from wild Pokémon.",
+  "Cleanse Tag": "Wild Pokémon appear less often while the first Pokémon in the party holds it.",
+  Honey: "Used in a place with wild Pokémon, it starts a horde encounter if the area has hordes.",
+  Potion: "Restores 20 HP.",
+  "Hyper Potion": "Restores 200 HP.",
+  Revive: "Revives a fainted Pokémon with half its HP.",
+  "Max Revive": "Revives a fainted Pokémon with full HP.",
+  "Moomoo Milk": "Restores 100 HP.",
+  "Sacred Ash": "Revives and fully heals the whole party, once.",
+};
