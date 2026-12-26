@@ -108,7 +108,7 @@ export function Combobox<T extends Option>({
         <div
           // Keeps focus in the box: losing it would close the list before the click arrives.
           onMouseDown={(event) => event.preventDefault()}
-          className="absolute inset-x-0 top-full z-20 mt-1 flex max-h-80 flex-col rounded-md bg-panel p-1 shadow-lg ring-1 ring-line"
+          className="absolute inset-x-0 top-full z-20 mt-1 flex max-h-88 flex-col rounded-md bg-panel p-1 shadow-lg ring-1 ring-line"
         >
           {shown.length > 0 && (
             <ul
