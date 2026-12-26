@@ -98,6 +98,8 @@ export function Combobox<T extends Option>({
           id={listId}
           role="listbox"
           aria-label={label}
+          // Keeps focus in the box: losing it would close the list before the click arrives.
+          onMouseDown={(event) => event.preventDefault()}
           className="absolute inset-x-0 top-full z-20 mt-1 max-h-80 overflow-y-auto rounded-md bg-panel p-1 shadow-lg ring-1 ring-line"
         >
           {matches.map((option, i) => (
@@ -106,11 +108,7 @@ export function Combobox<T extends Option>({
               id={`${listId}-${i}`}
               role="option"
               aria-selected={i === active}
-              // Fires before the input's blur, which would close the list first.
-              onPointerDown={(event) => {
-                event.preventDefault();
-                pick(option);
-              }}
+              onClick={() => pick(option)}
               onPointerMove={() => setActive(i)}
               className={cn("cursor-pointer rounded px-2 py-1.5", i === active && "bg-sunken")}
             >
