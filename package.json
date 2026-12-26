@@ -16,7 +16,8 @@
     "format": "prettier --write .",
     "typecheck": "next typegen && tsc --noEmit",
     "test": "vitest run",
-    "data": "node scripts/data/extract.ts && node scripts/data/build.ts && node scripts/data/picks.ts",
+    "data": "node scripts/data/build.ts && node scripts/data/picks.ts",
+    "data:docs": "node scripts/data/extract.ts",
     "data:game": "node scripts/game/decode.ts",
     "data:reference": "node scripts/data/reference.ts",
     "assets": "node scripts/assets/doc-images.ts && node scripts/assets/sprites.ts"

@@ -100,4 +100,7 @@ async function worker() {
 
 await Promise.all(Array.from({ length: PARALLEL }, worker));
 console.log(`saved ${saved}, failed ${failures.length}`);
-if (failures.length > 0) console.warn(failures.join("\n"));
+if (failures.length > 0) {
+  console.error(failures.join("\n"));
+  process.exitCode = 1;
+}

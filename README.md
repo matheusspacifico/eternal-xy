@@ -31,18 +31,18 @@ The guide started from the PDFs the hack's creator published. They contain typos
 | `data/reference/` | A pinned snapshot of vanilla data from PokéAPI                                           |
 | `src/data/`       | All of the above joined and validated. This is what the site reads                       |
 
-The build fails if a name doesn't resolve, a Pokémon's stats stop matching Gen 6, or the journey skips an area.
+The build fails if a name doesn't resolve, a Pokémon's stats stop matching Gen 6, a gift isn't in the game's own tables, or the journey skips an area.
 
 ### Rebuilding it
 
 The creator's files are not redistributed here. To rebuild from scratch:
 
-1. Put the eight documents from the creator's Google Drive in `sources/`.
+1. Put the eight documents from the creator's Google Drive in `sources/` and run `pnpm data:docs`.
 2. Decode the game files from the hack's release:
    `pnpm data:game "<release>/Game Files/Legal version/luma/titles/0004000000055D00"`
 3. Run `pnpm data`, then `pnpm assets` for the images.
 
-`pnpm data` alone is enough after editing anything in `data/curated/`.
+After editing anything in `data/curated/`, `pnpm data` is enough, and it needs none of the creator's files. It takes about a minute, because it plays out every suggested matchup.
 
 ## Development
 

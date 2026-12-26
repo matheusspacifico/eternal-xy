@@ -6,6 +6,7 @@ import { mkdir, readFile } from "node:fs/promises";
 import { join } from "node:path";
 import sharp from "sharp";
 import { extractImages, getDocumentProxy } from "unpdf";
+import type { BattleInfo } from "../data/build/battles.ts";
 import type { RawTrainer } from "../data/parsers/trainers.ts";
 import type { RawArea } from "../data/parsers/wild.ts";
 import { slugify } from "../data/lib/dex.ts";
@@ -47,12 +48,14 @@ async function trainerArt() {
   const out = join(ROOT, "public/images/trainers");
   await mkdir(out, { recursive: true });
   const trainers = await json<RawTrainer[]>("data/extracted/trainers.json");
-  const battles = await json<Record<string, { art: string }>>("data/curated/battles.json");
+  const battles = await json<BattleInfo[]>("data/curated/battles.json");
   const document = await pdf("Important Trainer Parties, Legal.pdf");
 
   const done = new Set<string>();
   for (const trainer of trainers) {
-    const { art } = battles[trainer.title]!;
+    const art = battles.find((battle) => battle.doc === trainer.title)?.art;
+    if (!art)
+      throw new Error(`data/curated/battles.json has no portrait name for ${trainer.title}`);
     if (done.has(art)) continue;
     // Party pictures are 120×120; the portrait is the one that is not.
     const portrait = (await extractImages(document, trainer.page))
