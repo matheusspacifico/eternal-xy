@@ -2,6 +2,8 @@ import Link from "next/link";
 import { Sprite } from "@/components/pokemon-image";
 import { cn } from "@/lib/cn";
 import { evolutionsFrom, getSpecies } from "@/lib/data";
+import { items } from "@/lib/data/items";
+import { evolutionNeed } from "@/lib/game/evolution-need";
 import type { Evolution } from "@/lib/game/model";
 
 interface EvolutionLineProps {
@@ -87,9 +89,28 @@ function Member({ id, current }: { id: string; current: boolean }) {
 }
 
 function Step({ evolution }: { evolution: Evolution }) {
+  const { method } = evolution;
+  const need = evolutionNeed(method);
+  const item = need.kind === "item" ? items.find(({ name }) => name === need.name) : undefined;
+  const [before, after] = item ? method.split(item.name) : [method];
   return (
     <div className="text-sm leading-snug">
-      {evolution.method}
+      {before}
+      {item && (
+        <Link href={`/items#${item.id}`} className="link">
+          {item.name}
+        </Link>
+      )}
+      {after}
+      {method.includes("happiness") && (
+        <span className="mt-0.5 block text-xs text-muted">
+          High means 220 of 255. It grows faster with a{" "}
+          <Link href="/items#soothe-bell" className="link">
+            Soothe Bell
+          </Link>
+          .
+        </span>
+      )}
       {evolution.vanilla && (
         <span className="mt-0.5 block text-xs text-muted">
           New in this hack. {describeVanilla(evolution)}

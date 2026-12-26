@@ -1,6 +1,6 @@
 import Link from "next/link";
 import type { ReactNode } from "react";
-import { evolutionsFrom, getAbility, wildLocations } from "@/lib/data";
+import { evolutionsFrom, familyRoot, getAbility, wildLocations } from "@/lib/data";
 import { getItem } from "@/lib/data/items";
 import { specialsFor } from "@/lib/data/specials";
 import { defend } from "@/lib/game/matchup";
@@ -16,7 +16,15 @@ const GROWTH: Record<GrowthRate, { name: string; total: string }> = {
   fluctuating: { name: "Fluctuating", total: "1,640,000" },
 };
 
+const familyFrom = (id: string): string[] => [
+  id,
+  ...evolutionsFrom(id).flatMap(({ to }) => familyFrom(to)),
+];
+
 export function Abilities({ species }: { species: Species }) {
+  const inHordes = familyFrom(familyRoot(species.id)).some((id) =>
+    wildLocations(id).some(({ table }) => table.method === "Hordes"),
+  );
   const isNew = (id: string) => species.vanillaAbilities && !species.vanillaAbilities.includes(id);
   return (
     <dl className="space-y-2">
@@ -29,7 +37,11 @@ export function Abilities({ species }: { species: Species }) {
       ))}
       {species.hiddenAbility && (
         <AbilityRow id={species.hiddenAbility} species={species}>
-          <span className="text-muted"> Hidden: only some Pokémon in hordes have it.</span>
+          <span className="text-muted">
+            {inHordes
+              ? " Hidden: only some Pokémon in hordes have it."
+              : " Hidden: only Pokémon in hordes can have it, and this family never appears in one."}
+          </span>
         </AbilityRow>
       )}
     </dl>

@@ -70,6 +70,10 @@ export default function NotesPage() {
               "Every species needs a single egg cycle. Wild Togepi, Azurill, Chingling and Riolu also start with double the original friendship, so they evolve sooner.",
             ],
             [
+              "High happiness means 220 of 255",
+              "Walking and levelling up raise it, faster with a Soothe Bell. The woman next door to the Pokémon Center in Cyllage City adds some once a day, and a girl in Laverre City's Pokémon Fan Club tells you how far along the first Pokémon in your party is.",
+            ],
+            [
               "Use Honey or Sweet Scent for hordes",
               "Many Pokémon appear only in hordes, and hordes are the only place to find abilities that are still hidden.",
             ],
