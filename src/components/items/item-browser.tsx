@@ -1,9 +1,11 @@
 "use client";
 
 import Link from "next/link";
-import { useDeferredValue, useMemo } from "react";
+import { useCallback, useDeferredValue, useEffect, useMemo, useRef } from "react";
 import { ResultCount, SearchField, Select } from "@/components/ui/fields";
 import { UntilRestored } from "@/components/ui/until-restored";
+import { useAnchor } from "@/lib/anchor";
+import { cn } from "@/lib/cn";
 import { CHAPTERS, chapterLabel } from "@/lib/game/chapters";
 import type { Item, ItemCategory } from "@/lib/game/model";
 import { isPartOf, normalize } from "@/lib/search/search";
@@ -51,6 +53,7 @@ export function ItemBrowser({ items, battles }: { items: ItemEntry[]; battles: S
   const [query, setQuery] = useTabState("items-query", "");
   const [category, setCategory] = useTabState("items-kind", "all");
   const [when, setWhen] = useTabState("items-when", "any");
+  const target = useAnchor();
 
   const { chapter: currentChapter } = findPosition(battles, state.beaten);
   const latest = when === "any" ? Infinity : when === "now" ? currentChapter : Number(when);
@@ -68,17 +71,27 @@ export function ItemBrowser({ items, battles }: { items: ItemEntry[]; battles: S
   );
 
   const filtered = query !== "" || category !== "all" || when !== "any";
-  const clear = () => {
+  const clear = useCallback(() => {
     setQuery("");
     setCategory("all");
     setWhen("any");
+  }, [setQuery, setCategory, setWhen]);
+
+  const isTarget = ({ id }: ItemEntry) => id === target;
+  useUncovered(target, items.some(isTarget) && !results.some(isTarget), clear);
+
+  // Filtering means moving on from the item in the address. Left there, it would undo the filters
+  // on a reload.
+  const refine = (set: (value: string) => void) => (value: string) => {
+    if (target) window.history.replaceState(null, "", window.location.pathname);
+    set(value);
   };
 
   return (
     <UntilRestored page="items">
       <div className="grid gap-3 rounded-xl bg-panel p-4 sm:grid-cols-[2fr_1fr_1fr]">
-        <SearchField label="Name or TM number" value={query} onChange={setQuery} />
-        <Select label="Kind" value={category} onChange={setCategory}>
+        <SearchField label="Name or TM number" value={query} onChange={refine(setQuery)} />
+        <Select label="Kind" value={category} onChange={refine(setCategory)}>
           <option value="all">All</option>
           {CATEGORIES.map(({ id, title }) => (
             <option key={id} value={id}>
@@ -86,7 +99,7 @@ export function ItemBrowser({ items, battles }: { items: ItemEntry[]; battles: S
             </option>
           ))}
         </Select>
-        <Select label="You can have it" value={when} onChange={setWhen}>
+        <Select label="You can have it" value={when} onChange={refine(setWhen)}>
           <option value="any">At any point</option>
           <option value="now">By now (chapter {currentChapter})</option>
           {CHAPTERS.map(({ number, title }) => (
@@ -113,7 +126,7 @@ export function ItemBrowser({ items, battles }: { items: ItemEntry[]; battles: S
             <ul className="mt-1 divide-y divide-line">
               {inCategory.map((item) => (
                 <li key={item.id}>
-                  <ItemRow item={item} />
+                  <ItemRow item={item} marked={item.id === target} />
                 </li>
               ))}
             </ul>
@@ -124,11 +137,29 @@ export function ItemBrowser({ items, battles }: { items: ItemEntry[]; battles: S
   );
 }
 
-function ItemRow({ item }: { item: ItemEntry }) {
+/** Filters set earlier can hide the item you came for. Clears them, then goes to it. */
+function useUncovered(target: string, hidden: boolean, clear: () => void) {
+  const uncovering = useRef(false);
+  useEffect(() => {
+    if (hidden) {
+      uncovering.current = true;
+      clear();
+    } else if (uncovering.current) {
+      uncovering.current = false;
+      document.getElementById(target)?.scrollIntoView();
+    }
+  }, [target, hidden, clear]);
+}
+
+function ItemRow({ item, marked }: { item: ItemEntry; marked: boolean }) {
   return (
     <article
       id={item.id}
-      className="grid scroll-mt-32 gap-x-8 gap-y-2 py-4 target:-mx-3 target:rounded-lg target:bg-panel target:px-3 md:grid-cols-[2fr_3fr]"
+      aria-current={marked ? "true" : undefined}
+      className={cn(
+        "grid scroll-mt-32 gap-x-8 gap-y-2 py-4 md:grid-cols-[2fr_3fr]",
+        marked && "-mx-3 rounded-lg bg-panel px-3",
+      )}
     >
       <div className="flex gap-3">
         <span className="grid size-10 shrink-0 place-items-center">

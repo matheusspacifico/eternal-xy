@@ -4,6 +4,7 @@ import { useRouter } from "next/navigation";
 import { useCallback, useDeferredValue, useEffect, useId, useMemo, useRef, useState } from "react";
 import { Sprite } from "@/components/pokemon-image";
 import { TypeChips } from "@/components/type-chip";
+import { goToAnchor } from "@/lib/anchor";
 import { cn } from "@/lib/cn";
 import { search, type SearchEntry } from "@/lib/search/search";
 
@@ -68,7 +69,9 @@ export function SiteSearch() {
   const go = (entry: SearchEntry | undefined) => {
     if (!entry) return;
     dialog.current?.close();
-    router.push(entry.href);
+    const [path, anchor] = entry.href.split("#");
+    if (path === window.location.pathname) goToAnchor(anchor);
+    else router.push(entry.href);
   };
 
   const type = (value: string) => {
