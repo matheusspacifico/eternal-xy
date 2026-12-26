@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import { Sprite } from "@/components/pokemon-image";
 import { MatchupBoard } from "@/components/team/matchup-board";
 import { TeamSlot } from "@/components/team/team-slot";
@@ -57,6 +57,8 @@ export function TeamPlanner({ groups, order }: TeamPlannerProps) {
   return <Planner saved={state.team} data={data} groups={groups} order={order} />;
 }
 
+const DOUBLE_PRESS_MS = 400;
+
 interface PlannerProps extends TeamPlannerProps {
   saved: TeamMember[];
   data: TeamData;
@@ -78,6 +80,12 @@ function Planner({ saved, data, groups, order }: PlannerProps) {
     if (unknown > 0) updateGuide((guide) => ({ ...guide, team: knownMembers(guide.team, data) }));
   }, [unknown, data]);
 
+  // The second half of a double press lands on whatever moved under it, which has to stay.
+  const changedAt = useRef(0);
+  useEffect(() => {
+    changedAt.current = performance.now();
+  }, [saved]);
+
   return (
     <>
       <h2 className="sr-only">Your Pokémon</h2>
@@ -90,7 +98,10 @@ function Planner({ saved, data, groups, order }: PlannerProps) {
             fighter={fighters[index]!}
             data={data}
             onChange={(next) => setTeam((all) => all.map((old, i) => (i === index ? next : old)))}
-            onRemove={() => setTeam((all) => all.filter((_, i) => i !== index))}
+            onRemove={(event) => {
+              if (event.timeStamp - changedAt.current < DOUBLE_PRESS_MS) return;
+              setTeam((all) => all.filter((_, i) => i !== index));
+            }}
           />
         ))}
         {team.length < TEAM_SIZE && (

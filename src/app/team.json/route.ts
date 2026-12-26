@@ -23,6 +23,15 @@ const APPLIANCE_MOVES: Record<string, string[]> = {
   "rotom-mow": ["leaf-storm"],
 };
 
+/** Formes a Pokémon switches to and from. It keeps what it learned in the other one. */
+const KEEPS_BASE_MOVES = new Set([
+  "deoxys-attack",
+  "deoxys-defense",
+  "deoxys-speed",
+  "meloetta-pirouette",
+  "shaymin-sky",
+]);
+
 const abilitiesOf = ({ abilities, hiddenAbility }: Species) =>
   hiddenAbility ? [...abilities, hiddenAbility] : abilities;
 
@@ -36,6 +45,7 @@ function movesOf({ id, baseId }: Species): string[] {
       ...levelUp.map(({ move }) => move),
       ...machines.map((machine) => machineMoves[machine]!),
       ...(previous ? movesOf(getSpecies(previous.from)) : []),
+      ...(KEEPS_BASE_MOVES.has(id) ? movesOf(getSpecies(baseId!)) : []),
     ]),
   ];
 }

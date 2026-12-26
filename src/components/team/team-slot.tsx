@@ -17,7 +17,7 @@ interface TeamSlotProps {
   fighter: Fighter;
   data: TeamData;
   onChange: (member: TeamMember) => void;
-  onRemove: () => void;
+  onRemove: (event: React.MouseEvent) => void;
 }
 
 /** One of your Pokémon, editable in place. */
