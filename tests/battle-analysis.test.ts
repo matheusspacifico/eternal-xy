@@ -43,9 +43,10 @@ describe("what to watch for", () => {
     ["Reverses who goes first", (m) => m.pseudoWeather],
     ["Punishes switching in", (m) => /spikes|rock|web/.test(m.sideCondition ?? "")],
     ["Can double its Speed", (m) => m.sideCondition === "tailwind"],
-    ["Halves your damage for a while", (m) => ["reflect", "lightscreen"].includes(m.id)],
+    ["Weakens your damage for a while", (m) => ["reflect", "lightscreen"].includes(m.id)],
     ["Throws your damage back", (m) => ["counter", "mirrorcoat", "metalburst"].includes(m.id)],
-    ["Takes you down with it", (m) => m.id === "destinybond" || m.selfdestruct === "always"],
+    ["Takes you down with it", (m) => m.id === "destinybond"],
+    ["Can blow itself up", (m) => m.selfdestruct === "always"],
   ];
 
   it.each(patterns)("%s: names everyone it should", (label, matches) => {

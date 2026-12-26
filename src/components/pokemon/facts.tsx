@@ -1,7 +1,8 @@
 import Link from "next/link";
 import type { ReactNode } from "react";
-import { evolutionsFrom, getAbility } from "@/lib/data";
+import { evolutionsFrom, getAbility, wildLocations } from "@/lib/data";
 import { getItem } from "@/lib/data/items";
+import { specialsFor } from "@/lib/data/specials";
 import { defend } from "@/lib/game/matchup";
 import type { GrowthRate, Species } from "@/lib/game/model";
 import { TYPES } from "@/lib/game/type-chart";
@@ -70,6 +71,8 @@ export function RaisingFacts({ species }: { species: Species }) {
   const needsHappiness = evolutionsFrom(species.id).some(({ method }) =>
     method.includes("happiness"),
   );
+  // Only one you catch or are given starts at its own number: a hatched one always has 120.
+  const catchable = wildLocations(species.id).length > 0 || specialsFor(species.id).length > 0;
   return (
     <dl className="grid grid-cols-[auto_1fr] gap-x-5 gap-y-2">
       <Fact term="Exp. to level 100">
@@ -85,7 +88,7 @@ export function RaisingFacts({ species }: { species: Species }) {
         {species.catchRate <= 45 && <span className="text-muted">, hard to catch</span>}
       </Fact>
       <Fact term="Gender">{describeGender(species.femaleEighths)}</Fact>
-      {(species.friendship > 70 || (species.friendship < 70 && needsHappiness)) && (
+      {catchable && (species.friendship > 70 || (species.friendship < 70 && needsHappiness)) && (
         <Fact term="Friendship">
           Starts at {species.friendship} instead of 70, so happiness takes{" "}
           {species.friendship > 70 ? "less" : "more"} time to build.

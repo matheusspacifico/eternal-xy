@@ -18,7 +18,7 @@ export function battleForm(opponent: Opponent): Defender {
 }
 
 function formOf({ member, species, mega }: Omit<Opponent, "weather">): Defender {
-  if (mega) return { types: mega.types, ability: mega.abilities[0] };
+  if (mega) return { types: mega.types, ability: mega.abilities[0], item: member.item };
   // When the game picks the ability at random, plan for the plain type chart.
   const ability = member.abilities.length === 1 ? member.abilities[0] : null;
   return { types: species.types, ability, item: member.item };
@@ -249,17 +249,24 @@ const RULES: WarningRule[] = [
   },
   {
     label: "Throws your damage back",
-    advice: "Counter answers physical moves only, so use special ones. Metal Burst answers both.",
+    advice:
+      "Counter returns physical hits only, so use special moves against it. Metal Burst returns any hit: do a little damage first, then knock it out in one blow.",
     moves: ["counter", "metal-burst"],
   },
   {
     label: "Takes you down with it",
     advice: "Once it gets low, finish it with something you can spare.",
-    moves: ["destiny-bond", "explosion"],
+    moves: ["destiny-bond"],
+  },
+  {
+    label: "Can blow itself up",
+    advice: "Explosion can come on any turn, so knock it out fast. Ghost types don't feel it.",
+    moves: ["explosion"],
   },
   {
     label: "Has a one-hit knockout move",
-    advice: "It lands 3 times in 10, and never on a Pokémon with Sturdy or a higher level.",
+    advice:
+      "Flying types and Pokémon with Levitate, Sturdy or a higher level are safe. On the rest it lands 3 times in 10, and more often the further you are below its level.",
     moves: ["fissure"],
   },
   {
@@ -295,7 +302,7 @@ const RULES: WarningRule[] = [
       "withdraw",
       "work-up",
     ],
-    abilities: ["speed-boost", "moxie"],
+    abilities: ["speed-boost"],
     when: (opponent, _, nameOf) => {
       const { types, ability } = battleForm(opponent);
       const boosts =
@@ -308,6 +315,12 @@ const RULES: WarningRule[] = [
         ...(curse ? [nameOf("move", "curse")] : []),
       ];
     },
+  },
+  {
+    label: "Gets stronger with every knockout",
+    advice:
+      "Each Pokémon of yours it knocks out raises its Attack, so don't send in one it can finish off.",
+    abilities: ["moxie"],
   },
   {
     label: "Can move before you",
@@ -350,7 +363,8 @@ const RULES: WarningRule[] = [
   },
   {
     label: "Blocks ball and bomb moves",
-    advice: "Shadow Ball, Sludge Bomb, Energy Ball, Seed Bomb, Focus Blast and Aura Sphere fail.",
+    advice:
+      "Shadow Ball, Sludge Bomb, Energy Ball, Seed Bomb, Focus Blast, Aura Sphere, Gyro Ball and Electro Ball fail, among others.",
     abilities: ["bulletproof"],
   },
   {
@@ -359,15 +373,15 @@ const RULES: WarningRule[] = [
     moves: ["powder"],
   },
   {
-    label: "Halves your damage for a while",
+    label: "Weakens your damage for a while",
     advice:
-      "Reflect weakens physical moves and Light Screen special ones, for 5 turns, or 8 with Light Clay. Brick Break clears both.",
+      "Reflect halves physical moves and Light Screen special ones, for 5 turns, or 8 with Light Clay. In a Multi Battle they take off a third. Brick Break clears both.",
     moves: ["reflect", "light-screen"],
   },
   {
     label: "Changes the weather",
     advice:
-      "It lasts 5 turns, or 8 with the matching rock. Sun strengthens Fire and halves Water, and rain does the opposite.",
+      "It lasts 5 turns, or 8 with the matching rock. Sun strengthens Fire and halves Water, and rain does the opposite. Hail hurts everyone but Ice types and lets Blizzard always hit. Sand hurts everyone but Rock, Ground and Steel types and raises a Rock type's Sp. Def by half.",
     abilities: ["drought", "drizzle", "snow-warning", "sand-stream"],
     moves: ["sunny-day", "rain-dance", "hail"],
   },
@@ -383,14 +397,16 @@ const RULES: WarningRule[] = [
   },
   {
     label: "Punishes contact",
-    advice: "Use special moves or physical moves that don't make contact.",
+    advice:
+      "Use moves that don't make contact. Most special moves are safe, but a few touch it too, such as Draining Kiss, Grass Knot, Infestation and Petal Dance.",
     items: ["rocky-helmet"],
     abilities: ["iron-barbs", "rough-skin", "flame-body", "static"],
     moves: ["spiky-shield", "kings-shield"],
   },
   {
     label: "Stops you from switching",
-    advice: "Only Flying types, Ghost types and Pokémon with Levitate can leave.",
+    advice:
+      "Flying types, Ghost types and Pokémon with Levitate can still leave, and so can anyone with U-turn, Volt Switch or Baton Pass.",
     abilities: ["arena-trap"],
   },
 ];

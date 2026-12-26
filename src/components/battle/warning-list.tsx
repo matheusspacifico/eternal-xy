@@ -37,7 +37,7 @@ function Names({ party, slots }: { party: Opponent[]; slots: number[] }) {
     <span key={slot}>
       {i > 0 && (i === slots.length - 1 ? " and " : ", ")}
       <JumpLink to={`slot-${slot + 1}`} className="link">
-        {party[slot]!.species.name}
+        {(party[slot]!.mega ?? party[slot]!.species).name}
       </JumpLink>
     </span>
   ));

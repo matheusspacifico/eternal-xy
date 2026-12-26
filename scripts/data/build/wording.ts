@@ -6,7 +6,8 @@ const REPLACEMENTS: [RegExp, string][] = [
   [/\bsuper ?effective\b/g, "super-effective"],
   [/\bSuper ?effective\b/g, "Super-effective"],
   // "the foe(s) Sp. Atk" → "the target's Sp. Atk"
-  [/\b(?:the )?foe\(s\)(?= (?:Attack|Defense|Sp\.|Speed|accuracy|evasion|Berry))/g, "the target's"],
+  [/\b(?:the )?foe\(s\)(?= (?:Attack|Defense|Sp\.|Speed|accuracy|evasi|Berry))/g, "the target's"],
+  [/\bHits foe\(s\)/g, "Hits adjacent opponents"],
   [/\b(?:the )?foe\(s\)/g, "the target"],
   [/\bfoes\b/g, "opponents"],
   [/\ba foe\b/g, "an opponent"],
@@ -16,9 +17,10 @@ const REPLACEMENTS: [RegExp, string][] = [
   [/\bOHKO\b/g, "one-hit knockout moves"],
   [/\bwould KO it\b/g, "would knock it out"],
   [/\bis KOed with\b/g, "is knocked out by"],
+  [/\bimmune to bullet moves\b/g, "immune to ball and bomb moves"],
   [/\bacc\/eva\b/g, "accuracy or evasion"],
   [/\bHigh crit(?: ratio)?\./g, "High critical hit ratio."],
-  [/ in its priority bracket\b/g, ""],
+  [/ in its priority bracket\b/g, " among moves of the same priority"],
   [/\bchance lower adjacent Pokémon Speed\b/g, "chance to lower the Speed of adjacent Pokémon"],
 ];
 
