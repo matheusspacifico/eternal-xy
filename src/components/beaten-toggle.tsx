@@ -2,6 +2,7 @@
 
 import { cn } from "@/lib/cn";
 import { updateGuide, useGuide } from "@/lib/store/guide-store";
+import { toggleWin } from "@/lib/store/progress";
 
 interface BeatenToggleProps {
   battleId: string;
@@ -9,13 +10,6 @@ interface BeatenToggleProps {
   /** Battles you must have won to get here. Ticking this one off ticks those off too. */
   implies: string[];
   className?: string;
-}
-
-/** Adds a win and everything it implies, or takes back just that win. */
-export function toggleWin(beaten: string[], id: string, implies: string[]): string[] {
-  return beaten.includes(id)
-    ? beaten.filter((other) => other !== id)
-    : [...new Set([...beaten, ...implies, id])];
 }
 
 /** Marks a battle as won, which is what moves you along the journey. */

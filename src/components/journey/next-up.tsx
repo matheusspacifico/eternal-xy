@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { BeatenToggle, toggleWin } from "@/components/beaten-toggle";
+import { BeatenToggle } from "@/components/beaten-toggle";
 import { BattleFace } from "@/components/journey/battle-face";
 import { describeLevels, useJourney } from "@/components/journey/use-journey";
 import { Sprite } from "@/components/pokemon-image";
@@ -11,6 +11,7 @@ import { Select } from "@/components/ui/fields";
 import { chooseVariant } from "@/lib/battles/variant";
 import type { JourneyChapter } from "@/lib/journey/journey-data";
 import { updateGuide } from "@/lib/store/guide-store";
+import { winUpTo } from "@/lib/store/progress";
 
 /** Where you are, what comes next, and what to bring. */
 export function NextUp({ chapters }: { chapters: JourneyChapter[] }) {
@@ -18,11 +19,10 @@ export function NextUp({ chapters }: { chapters: JourneyChapter[] }) {
   const lastWon = battles.findLast(({ battle }) => beaten.has(battle.id))?.battle.id ?? "";
   const gyms = battles.filter(({ battle }) => battle.isGym);
 
-  const jumpTo = (id: string) =>
-    updateGuide((guide) => {
-      const target = battles.find(({ battle }) => battle.id === id)?.battle;
-      return { ...guide, beaten: target ? toggleWin([], id, target.implies) : [] };
-    });
+  const jumpTo = (id: string) => {
+    const journey = battles.map(({ battle }) => battle);
+    updateGuide((guide) => ({ ...guide, beaten: winUpTo(guide.beaten, journey, id) }));
+  };
 
   return (
     <aside
