@@ -69,7 +69,8 @@
   html {
     /* Faune sits a little small for its size, so the base is 17px. */
     font-size: 106.25%;
-    scroll-padding-top: 5rem;
+    /* The sticky header is 6.3rem high. */
+    scroll-padding-top: 7rem;
   }
 
   body {

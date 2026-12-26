@@ -20,7 +20,7 @@ export function PartyCard({ opponent, anchor }: { opponent: Opponent; anchor: st
   const item = member.item ? getItem(member.item) : null;
 
   return (
-    <article id={anchor} className="scroll-mt-32 rounded-xl bg-panel p-4 sm:p-5">
+    <article id={anchor} className="rounded-xl bg-panel p-4 sm:p-5">
       <header className="flex items-center gap-3 sm:gap-4">
         <Sprite id={shown.sprite} className="size-20 sm:size-24" />
         <div className="min-w-0 flex-1">

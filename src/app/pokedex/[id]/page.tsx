@@ -165,7 +165,7 @@ function FormeCard({ forme }: { forme: Species }) {
   const ability = forme.abilities.length === 1 ? forme.abilities[0]! : null;
   const stone = forme.megaStone ? getItem(forme.megaStone) : null;
   return (
-    <article id={forme.id} className="scroll-mt-32 rounded-xl bg-panel p-4 sm:p-5">
+    <article id={forme.id} className="rounded-xl bg-panel p-4 sm:p-5">
       <header className="flex items-center gap-4">
         <Sprite id={forme.sprite} className="size-24" />
         <div>
