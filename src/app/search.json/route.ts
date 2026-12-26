@@ -7,10 +7,16 @@ import type { SearchEntry } from "@/lib/search/search";
 /** What the game calls the battles listed here as "Your rival". */
 const RIVAL_NAMES = ["Calem", "Serena"];
 
-/** Towns and landmarks without a page of their own, which only the journey shows. */
-const journeyPlaces = story.flatMap(({ chapter, stops }) =>
-  stops.flatMap((stop) => ("place" in stop && !stop.area ? [{ place: stop.place, chapter }] : [])),
-);
+/** Every stop on the journey, also found by what its sign says: "Poké Flute" is Parfum Palace. */
+const signs = new Map<string, { chapter: number; terms: string }>();
+for (const { chapter, stops } of story) {
+  for (const stop of stops) {
+    if (!("place" in stop)) continue;
+    const first = signs.get(stop.place);
+    const terms = [first?.terms, stop.note, ...stop.gets].filter(Boolean).join(" ");
+    signs.set(stop.place, { chapter: first?.chapter ?? chapter, terms });
+  }
+}
 
 /** The search index, fetched the first time the search box is touched. */
 export function GET() {
@@ -28,11 +34,12 @@ export function GET() {
       href: `/areas/${area.id}`,
       detail: area.subtitle ?? undefined,
     })),
-    ...journeyPlaces.map(({ place, chapter }) => ({
+    ...[...signs].map(([place, { chapter, terms }]) => ({
       kind: "Area" as const,
       name: place,
       href: `/#${stopId(place)}`,
       detail: `Journey, chapter ${chapter}`,
+      terms,
     })),
     ...battles.map(({ id, name, role, place, variants }) => ({
       kind: "Battle" as const,

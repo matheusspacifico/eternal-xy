@@ -34,6 +34,8 @@ const KIND_ORDER: SearchKind[] = ["Pokémon", "Area", "Battle", "Move", "Item"];
 
 const NEAR_MISS = 15;
 const BY_TERMS = 20;
+/** Signs on the journey mention trainers and items in passing, so they come after both. */
+const BY_SIGN = 18;
 
 /** 0 means no match. */
 export function score(query: string, name: string): number {
@@ -79,10 +81,11 @@ function withinOneEdit(a: string, b: string): boolean {
 }
 
 /** What the extra terms find comes after every name, but before a name that takes a typo. */
-function rate(query: string, { name, terms }: SearchEntry): number {
+function rate(query: string, { kind, name, terms }: SearchEntry): number {
   const byName = score(query, normalize(name));
   if (!terms || byName > NEAR_MISS) return byName;
-  return score(query, normalize(`${name} ${terms}`)) > NEAR_MISS ? BY_TERMS : byName;
+  if (score(query, normalize(`${name} ${terms}`)) <= NEAR_MISS) return byName;
+  return kind === "Area" ? BY_SIGN : BY_TERMS;
 }
 
 export function search(entries: SearchEntry[], rawQuery: string, limit = 30): SearchEntry[] {
@@ -94,8 +97,8 @@ export function search(entries: SearchEntry[], rawQuery: string, limit = 30): Se
       (a, b) =>
         b.points - a.points ||
         KIND_ORDER.indexOf(a.entry.kind) - KIND_ORDER.indexOf(b.entry.kind) ||
-        // Battles found by their place stay in story order.
-        (a.points === BY_TERMS
+        // Battles found by their place, and signs, stay in story order.
+        (a.points === BY_TERMS || a.points === BY_SIGN
           ? 0
           : a.entry.name.length - b.entry.name.length ||
             a.entry.name.localeCompare(b.entry.name, "en")),

@@ -114,7 +114,7 @@ describe("search index", async () => {
       "Wikstrom",
     ]);
     expect(found("gym")[0]).toMatchObject({ kind: "Battle", name: "Viola" });
-    expect(found("battle chateau")).toHaveLength(
+    expect(found("battle chateau").filter(({ kind }) => kind === "Battle")).toHaveLength(
       battles.filter(({ group }) => group === "chateau").length,
     );
   });
