@@ -9,7 +9,7 @@ import { Combobox } from "@/components/ui/combobox";
 import { coverageGaps, sharedWeaknesses, type Fighter } from "@/lib/game/team";
 import { TEAM_SIZE, updateGuide, useGuide, type TeamMember } from "@/lib/store/guide-store";
 import type { StoryBattle } from "@/lib/store/progress";
-import { knownMembers, toFighter } from "@/lib/team/members";
+import { knownMembers, megaOf, toFighter } from "@/lib/team/members";
 import type { BattleGroup } from "@/lib/team/planned-battles";
 import { loadTeamData, type TeamData } from "@/lib/team/team-data";
 
@@ -66,6 +66,7 @@ function Planner({ saved, data, groups, order }: PlannerProps) {
   const roster = useMemo(() => [...data.species.values()], [data]);
   const team = knownMembers(saved, data);
   const fighters = team.map((member) => toFighter(member, data));
+  const megas = team.filter((member) => megaOf(member, data)).length;
   const armed = fighters.some((f) => f.moves.some((move) => move.category !== "Status"));
 
   const setTeam = (change: (team: TeamMember[]) => TeamMember[]) =>
@@ -79,6 +80,7 @@ function Planner({ saved, data, groups, order }: PlannerProps) {
 
   return (
     <>
+      <h2 className="sr-only">Your Pokémon</h2>
       <div className="grid items-start gap-4 md:grid-cols-2 lg:grid-cols-3">
         {team.map((member, index) => (
           <TeamSlot
@@ -122,6 +124,7 @@ function Planner({ saved, data, groups, order }: PlannerProps) {
             <h2 id="versus" className="border-t-4 border-ink pt-3 text-2xl">
               Against a boss
             </h2>
+            {megas > 1 && <p className="mt-3">Only one Pokémon can Mega Evolve in a battle.</p>}
             <MatchupBoard
               team={fighters}
               groups={groups}
@@ -148,7 +151,9 @@ function SharedWeaknesses({ team }: { team: Fighter[] }) {
         Weaknesses you share
       </h2>
       {weaknesses.length === 0 ? (
-        <p className="mt-3">No attacking type troubles more of your team than can take it.</p>
+        <p className="mt-3">
+          No attacking type is a problem for two or more of you, unless as many others can take it.
+        </p>
       ) : (
         <ul className="mt-3 divide-y divide-line">
           {weaknesses.map(({ type, weak, resist }) => (
