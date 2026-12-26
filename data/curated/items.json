@@ -1,1 +1,1982 @@
-[]
+[
+  {
+    "name": "Fire Stone",
+    "category": "evolution",
+    "sources": [
+      {
+        "place": "Route 9",
+        "detail": "End of the narrow path past the Paralyze Heal, riding Rhyhorn.",
+        "chapter": 2,
+        "hack": false
+      },
+      {
+        "place": "Route 13",
+        "detail": "Behind the central building in the east part of the desert. It is hidden, so use the Dowsing Machine.",
+        "chapter": 5,
+        "hack": false
+      },
+      {
+        "place": "Route 18",
+        "detail": "Psychic Inver's house across the bridge: a possible prize for a good score in his daily Inverse Battle.",
+        "chapter": 8,
+        "hack": false
+      }
+    ]
+  },
+  {
+    "name": "Water Stone",
+    "category": "evolution",
+    "sources": [
+      {
+        "place": "Route 8",
+        "detail": "On the cliff south of Connecting Cave, behind a boulder. Needs Strength.",
+        "chapter": 3,
+        "hack": false
+      },
+      {
+        "place": "Route 12",
+        "detail": "In a rock on the inlet north-west of Fisherman Murray. Needs Surf. It is hidden, so use the Dowsing Machine.",
+        "chapter": 4,
+        "hack": false
+      },
+      {
+        "place": "Route 18",
+        "detail": "Psychic Inver's house across the bridge: a possible prize for a good score in his daily Inverse Battle.",
+        "chapter": 8,
+        "hack": false
+      }
+    ]
+  },
+  {
+    "name": "Leaf Stone",
+    "category": "evolution",
+    "sources": [
+      {
+        "place": "Route 8",
+        "detail": "East side, across the stepping stones.",
+        "chapter": 2,
+        "hack": false
+      },
+      {
+        "place": "Laverre City",
+        "detail": "In the mushrooms next to the café. It is hidden, so use the Dowsing Machine.",
+        "chapter": 6,
+        "hack": false
+      },
+      {
+        "place": "Route 18",
+        "detail": "Psychic Inver's house across the bridge: a possible prize for a good score in his daily Inverse Battle.",
+        "chapter": 8,
+        "hack": false
+      }
+    ],
+    "note": "In this hack it also evolves Eevee into Leafeon."
+  },
+  {
+    "name": "Thunder Stone",
+    "category": "evolution",
+    "sources": [
+      {
+        "place": "Route 10",
+        "detail": "Among the standing stones, north of Psychic Sayid.",
+        "chapter": 2,
+        "hack": false
+      },
+      {
+        "place": "Route 11",
+        "detail": "In the crystal nearest the Sky Trainer. It is hidden, so use the Dowsing Machine.",
+        "chapter": 3,
+        "hack": false
+      },
+      {
+        "place": "Route 18",
+        "detail": "Psychic Inver's house across the bridge: a possible prize for a good score in his daily Inverse Battle.",
+        "chapter": 8,
+        "hack": false
+      }
+    ]
+  },
+  {
+    "name": "Moon Stone",
+    "category": "evolution",
+    "sources": [
+      {
+        "place": "Reflection Cave",
+        "detail": "1F, on the raised platform south of Battle Girl Hedvig.",
+        "chapter": 3,
+        "hack": false
+      },
+      {
+        "place": "Terminus Cave",
+        "detail": "B1F, end of the narrow alley north of the stairs down. Needs Rock Smash. It is hidden, so use the Dowsing Machine.",
+        "chapter": 8,
+        "hack": false
+      },
+      {
+        "place": "Route 18",
+        "detail": "Psychic Inver's house across the bridge: a possible prize for a good score in his daily Inverse Battle.",
+        "chapter": 8,
+        "hack": false
+      },
+      {
+        "place": "Anywhere",
+        "detail": "A Pokémon with the ability Pickup sometimes finds one, from level 41.",
+        "chapter": null,
+        "hack": false
+      }
+    ]
+  },
+  {
+    "name": "Sun Stone",
+    "category": "evolution",
+    "sources": [
+      {
+        "place": "Shalour City",
+        "detail": "Hiker on the east side: trade him the Intriguing Stone Tierno gives you on the beach.",
+        "chapter": 3,
+        "hack": false
+      },
+      {
+        "place": "Route 13",
+        "detail": "West of the Lumiose gate, at the end of the zigzag grind rail. Needs Roller Skates.",
+        "chapter": 5,
+        "hack": false
+      },
+      {
+        "place": "Anistar City",
+        "detail": "In a bush just east of the sundial. It is hidden, so use the Dowsing Machine.",
+        "chapter": 7,
+        "hack": false
+      },
+      {
+        "place": "Route 18",
+        "detail": "Psychic Inver's house across the bridge: a possible prize for a good score in his daily Inverse Battle.",
+        "chapter": 8,
+        "hack": false
+      },
+      {
+        "place": "Anywhere",
+        "detail": "A Pokémon with the ability Pickup sometimes finds one, from level 31.",
+        "chapter": null,
+        "hack": false
+      }
+    ]
+  },
+  {
+    "name": "Dusk Stone",
+    "category": "evolution",
+    "sources": [
+      {
+        "place": "Lumiose City",
+        "detail": "Stone Emporium on Vernal Avenue, ₽2,100.",
+        "chapter": 2,
+        "hack": true
+      },
+      {
+        "place": "Terminus Cave",
+        "detail": "B2F, against the south-west wall. Needs Rock Smash.",
+        "chapter": 8,
+        "hack": false
+      },
+      {
+        "place": "Route 18",
+        "detail": "Psychic Inver's house across the bridge: a possible prize for a good score in his daily Inverse Battle.",
+        "chapter": 8,
+        "hack": false
+      },
+      {
+        "place": "Laverre City",
+        "detail": "From a former Team Flare member, once you are in the Hall of Fame.",
+        "chapter": 10,
+        "hack": false
+      }
+    ],
+    "note": "In this hack it also evolves Phantump and Pumpkaboo."
+  },
+  {
+    "name": "Dawn Stone",
+    "category": "evolution",
+    "sources": [
+      {
+        "place": "Lumiose City",
+        "detail": "Stone Emporium on Vernal Avenue, ₽2,100.",
+        "chapter": 2,
+        "hack": true
+      },
+      {
+        "place": "Route 3",
+        "detail": "South-west, across the pond. Needs Surf.",
+        "chapter": 4,
+        "hack": false
+      },
+      {
+        "place": "Route 18",
+        "detail": "Psychic Inver's house across the bridge: a possible prize for a good score in his daily Inverse Battle.",
+        "chapter": 8,
+        "hack": false
+      }
+    ]
+  },
+  {
+    "name": "Shiny Stone",
+    "category": "evolution",
+    "sources": [
+      {
+        "place": "Lumiose City",
+        "detail": "Stone Emporium on Vernal Avenue, ₽2,100.",
+        "chapter": 2,
+        "hack": true
+      },
+      {
+        "place": "Route 12",
+        "detail": "Ride a Skiddo from the ranch pen up the ledges to the north-east.",
+        "chapter": 4,
+        "hack": false
+      },
+      {
+        "place": "Route 18",
+        "detail": "Psychic Inver's house across the bridge: a possible prize for a good score in his daily Inverse Battle.",
+        "chapter": 8,
+        "hack": false
+      }
+    ],
+    "note": "In this hack it also evolves Eevee into Glaceon."
+  },
+  {
+    "name": "King's Rock",
+    "category": "evolution",
+    "sources": [
+      {
+        "place": "Lumiose City",
+        "detail": "Lysandre Café, from Lysandre right after you beat Clemont (5th badge).",
+        "chapter": 6,
+        "hack": false
+      },
+      {
+        "place": "Anywhere",
+        "detail": "A Pokémon with the ability Pickup sometimes finds one, from level 11.",
+        "chapter": null,
+        "hack": false
+      }
+    ]
+  },
+  {
+    "name": "Metal Coat",
+    "category": "evolution",
+    "sources": [
+      {
+        "place": "Poké Ball Factory",
+        "detail": "Middle of the factory floor, east of the middle stairs.",
+        "chapter": 7,
+        "hack": false
+      }
+    ]
+  },
+  {
+    "name": "Dragon Scale",
+    "category": "evolution",
+    "sources": [
+      {
+        "place": "Terminus Cave",
+        "detail": "Small side chamber behind the lower entrance on Route 18. Needs Rock Smash.",
+        "chapter": 8,
+        "hack": false
+      }
+    ]
+  },
+  {
+    "name": "Up-Grade",
+    "category": "evolution",
+    "sources": [
+      {
+        "place": "Kiloude City",
+        "detail": "Battle Maison prize counter, 32 BP.",
+        "chapter": 10,
+        "hack": false
+      }
+    ]
+  },
+  {
+    "name": "Dubious Disc",
+    "category": "evolution",
+    "sources": [
+      {
+        "place": "Coumarine City",
+        "detail": "Right-hand Poké Mart clerk in the upper town, ₽2,100.",
+        "chapter": 4,
+        "hack": true
+      },
+      {
+        "place": "Kiloude City",
+        "detail": "Battle Maison prize counter, 32 BP.",
+        "chapter": 10,
+        "hack": false
+      }
+    ]
+  },
+  {
+    "name": "Protector",
+    "category": "evolution",
+    "sources": [
+      {
+        "place": "Lost Hotel",
+        "detail": "South half, entered from Route 16, between two cracked walls. Needs Rock Smash.",
+        "chapter": 7,
+        "hack": false
+      },
+      {
+        "place": "Kiloude City",
+        "detail": "Battle Maison prize counter, 32 BP.",
+        "chapter": 10,
+        "hack": false
+      }
+    ]
+  },
+  {
+    "name": "Electirizer",
+    "category": "evolution",
+    "sources": [
+      {
+        "place": "Kiloude City",
+        "detail": "Battle Maison prize counter, 32 BP.",
+        "chapter": 10,
+        "hack": false
+      }
+    ]
+  },
+  {
+    "name": "Magmarizer",
+    "category": "evolution",
+    "sources": [
+      {
+        "place": "Kiloude City",
+        "detail": "Battle Maison prize counter, 32 BP.",
+        "chapter": 10,
+        "hack": false
+      }
+    ]
+  },
+  {
+    "name": "Reaper Cloth",
+    "category": "evolution",
+    "sources": [
+      {
+        "place": "Terminus Cave",
+        "detail": "B1F, east half (go down to B2F and back up): between two ledges just east of Worker Yusif.",
+        "chapter": 8,
+        "hack": false
+      },
+      {
+        "place": "Kiloude City",
+        "detail": "Battle Maison prize counter, 32 BP.",
+        "chapter": 10,
+        "hack": false
+      }
+    ]
+  },
+  {
+    "name": "Prism Scale",
+    "category": "evolution",
+    "sources": [
+      {
+        "place": "Lumiose City",
+        "detail": "North Boulevard, 4F of the building next to Hotel Richissime: talk to the little girl.",
+        "chapter": 5,
+        "hack": false
+      },
+      {
+        "place": "Couriway Town",
+        "detail": "Waterfall pools in the south-east, on the small central islet. It is hidden, so use the Dowsing Machine.",
+        "chapter": 9,
+        "hack": false
+      },
+      {
+        "place": "Pokémon Village",
+        "detail": "Trash cans, on Thursdays, where it is common.",
+        "chapter": 8,
+        "hack": false
+      },
+      {
+        "place": "Anywhere",
+        "detail": "A Pokémon with the ability Pickup sometimes finds one, from level 51.",
+        "chapter": null,
+        "hack": false
+      }
+    ],
+    "note": "Feebas is the easy source, and in this hack it evolves by using the scale."
+  },
+  {
+    "name": "Deep Sea Tooth",
+    "category": "evolution",
+    "sources": [
+      {
+        "place": "Azure Bay",
+        "detail": "South-west island, in the grass. Needs Surf.",
+        "chapter": 4,
+        "hack": false
+      }
+    ]
+  },
+  {
+    "name": "Deep Sea Scale",
+    "category": "evolution",
+    "sources": [
+      {
+        "place": "Azure Bay",
+        "detail": "South-west island, in the grass. Needs Surf.",
+        "chapter": 4,
+        "hack": false
+      }
+    ]
+  },
+  {
+    "name": "Sachet",
+    "category": "evolution",
+    "sources": [
+      {
+        "place": "Route 12",
+        "detail": "Behind (north of) the ranch cottage. Needs Cut.",
+        "chapter": 4,
+        "hack": false
+      },
+      {
+        "place": "Kiloude City",
+        "detail": "Battle Maison prize counter, 32 BP.",
+        "chapter": 10,
+        "hack": false
+      }
+    ],
+    "note": "The man in Cyllage City who gives away a Sachet in Pokémon Y hands you a Whipped Dream in X."
+  },
+  {
+    "name": "Whipped Dream",
+    "category": "evolution",
+    "sources": [
+      {
+        "place": "Cyllage City",
+        "detail": "Man in the house furthest south-east.",
+        "chapter": 2,
+        "hack": false
+      },
+      {
+        "place": "Route 12",
+        "detail": "East of the ranch entrance, riding a Skiddo over the ledges.",
+        "chapter": 4,
+        "hack": false
+      },
+      {
+        "place": "Kiloude City",
+        "detail": "Battle Maison prize counter, 32 BP.",
+        "chapter": 10,
+        "hack": false
+      }
+    ]
+  },
+  {
+    "name": "Razor Claw",
+    "category": "evolution",
+    "sources": [
+      {
+        "place": "Coumarine City",
+        "detail": "Right-hand Poké Mart clerk in the upper town, ₽2,100.",
+        "chapter": 4,
+        "hack": true
+      },
+      {
+        "place": "Kiloude City",
+        "detail": "Battle Maison prize counter, 48 BP.",
+        "chapter": 10,
+        "hack": false
+      }
+    ],
+    "note": "Level up Sneasel at night while it holds this to get Weavile."
+  },
+  {
+    "name": "Razor Fang",
+    "category": "evolution",
+    "sources": [
+      {
+        "place": "Coumarine City",
+        "detail": "Right-hand Poké Mart clerk in the upper town, ₽2,100.",
+        "chapter": 4,
+        "hack": true
+      },
+      {
+        "place": "Kiloude City",
+        "detail": "Battle Maison prize counter, 48 BP.",
+        "chapter": 10,
+        "hack": false
+      }
+    ],
+    "note": "Level up Gligar at night while it holds this to get Gliscor."
+  },
+  {
+    "name": "Oval Stone",
+    "category": "evolution",
+    "sources": [
+      {
+        "place": "Pokémon Village",
+        "detail": "Unknown Dungeon, in the rock on the west side. It is hidden, so use the Dowsing Machine.",
+        "chapter": 10,
+        "hack": false
+      }
+    ],
+    "note": "Level up Happiny by day while it holds this to get Chansey."
+  },
+  {
+    "name": "Jaw Fossil",
+    "category": "fossil",
+    "effect": "The Fossil Lab in Ambrette Town revives it into Tyrunt at level 25.",
+    "sources": [
+      {
+        "place": "Glittering Cave",
+        "detail": "Far end, from the Fossil Lab assistant once Team Flare is beaten: pick Jaw or Sail.",
+        "chapter": 2,
+        "hack": false
+      }
+    ]
+  },
+  {
+    "name": "Sail Fossil",
+    "category": "fossil",
+    "effect": "The Fossil Lab in Ambrette Town revives it into Amaura at level 25.",
+    "sources": [
+      {
+        "place": "Glittering Cave",
+        "detail": "Far end, from the Fossil Lab assistant once Team Flare is beaten: pick Jaw or Sail.",
+        "chapter": 2,
+        "hack": false
+      }
+    ]
+  },
+  {
+    "name": "Old Amber",
+    "category": "fossil",
+    "effect": "The Fossil Lab in Ambrette Town revives it into Aerodactyl at level 25.",
+    "sources": [
+      {
+        "place": "Glittering Cave",
+        "detail": "Breakable rocks past the 3D corridors. It is one of the random finds when you use Rock Smash.",
+        "chapter": 2,
+        "hack": false
+      }
+    ]
+  },
+  {
+    "name": "Helix Fossil",
+    "category": "fossil",
+    "effect": "The Fossil Lab in Ambrette Town revives it into Omanyte at level 25.",
+    "sources": []
+  },
+  {
+    "name": "Dome Fossil",
+    "category": "fossil",
+    "effect": "The Fossil Lab in Ambrette Town revives it into Kabuto at level 25.",
+    "sources": []
+  },
+  {
+    "name": "Root Fossil",
+    "category": "fossil",
+    "effect": "The Fossil Lab in Ambrette Town revives it into Lileep at level 25.",
+    "sources": [
+      {
+        "place": "Glittering Cave",
+        "detail": "Breakable rocks past the 3D corridors. It is one of the random finds when you use Rock Smash.",
+        "chapter": 10,
+        "hack": false
+      }
+    ]
+  },
+  {
+    "name": "Claw Fossil",
+    "category": "fossil",
+    "effect": "The Fossil Lab in Ambrette Town revives it into Anorith at level 25.",
+    "sources": [
+      {
+        "place": "Glittering Cave",
+        "detail": "Breakable rocks past the 3D corridors. It is one of the random finds when you use Rock Smash.",
+        "chapter": 10,
+        "hack": false
+      }
+    ]
+  },
+  {
+    "name": "Skull Fossil",
+    "category": "fossil",
+    "effect": "The Fossil Lab in Ambrette Town revives it into Cranidos at level 25.",
+    "sources": [
+      {
+        "place": "Glittering Cave",
+        "detail": "Breakable rocks past the 3D corridors. It is one of the random finds when you use Rock Smash.",
+        "chapter": 10,
+        "hack": false
+      }
+    ]
+  },
+  {
+    "name": "Armor Fossil",
+    "category": "fossil",
+    "effect": "The Fossil Lab in Ambrette Town revives it into Shieldon at level 25.",
+    "sources": [
+      {
+        "place": "Glittering Cave",
+        "detail": "Breakable rocks past the 3D corridors. It is one of the random finds when you use Rock Smash.",
+        "chapter": 10,
+        "hack": false
+      }
+    ]
+  },
+  {
+    "name": "Cover Fossil",
+    "category": "fossil",
+    "effect": "The Fossil Lab in Ambrette Town revives it into Tirtouga at level 25.",
+    "sources": [
+      {
+        "place": "Glittering Cave",
+        "detail": "Breakable rocks past the 3D corridors. It is one of the random finds when you use Rock Smash.",
+        "chapter": 10,
+        "hack": false
+      }
+    ]
+  },
+  {
+    "name": "Plume Fossil",
+    "category": "fossil",
+    "effect": "The Fossil Lab in Ambrette Town revives it into Archen at level 25.",
+    "sources": [
+      {
+        "place": "Glittering Cave",
+        "detail": "Breakable rocks past the 3D corridors. It is one of the random finds when you use Rock Smash.",
+        "chapter": 10,
+        "hack": false
+      }
+    ]
+  },
+  {
+    "name": "Leftovers",
+    "sources": [
+      {
+        "place": "Route 12",
+        "detail": "South-west of the ranch entrance, by the first yellow flower bed. Needs Cut.",
+        "chapter": 4,
+        "hack": false
+      },
+      {
+        "place": "Anywhere",
+        "detail": "A Pokémon with the ability Pickup sometimes finds one, from level 81.",
+        "chapter": null,
+        "hack": false
+      }
+    ]
+  },
+  {
+    "name": "Eviolite",
+    "sources": [
+      {
+        "place": "Lumiose City",
+        "detail": "Held by the Bulbasaur, Charmander or Squirtle that Professor Sycamore gives you.",
+        "chapter": 2,
+        "hack": true
+      },
+      {
+        "place": "Shalour City",
+        "detail": "House just east of the Pokémon Center: show the scientist your Coastal Kalos Pokédex.",
+        "chapter": 3,
+        "hack": false
+      },
+      {
+        "place": "Pokémon Village",
+        "detail": "Trash cans, on Thursdays, where it is rare.",
+        "chapter": 8,
+        "hack": false
+      }
+    ],
+    "note": "The scientist in Shalour City wants to see 40 species in your Coastal Kalos Pokédex."
+  },
+  {
+    "name": "Focus Sash",
+    "sources": [
+      {
+        "place": "Kiloude City",
+        "detail": "Battle Maison prize counter, 48 BP.",
+        "chapter": 10,
+        "hack": false
+      }
+    ],
+    "note": "You can't get one before the credits, although several bosses have one."
+  },
+  {
+    "name": "Focus Band",
+    "sources": [
+      {
+        "place": "Kiloude City",
+        "detail": "Battle Maison prize counter, 48 BP.",
+        "chapter": 10,
+        "hack": false
+      }
+    ]
+  },
+  {
+    "name": "Assault Vest",
+    "sources": [
+      {
+        "place": "Snowbelle City",
+        "detail": "Right-hand Poké Mart clerk, ₽5,000.",
+        "chapter": 8,
+        "hack": true
+      },
+      {
+        "place": "Kiloude City",
+        "detail": "Battle Maison prize counter, 48 BP.",
+        "chapter": 10,
+        "hack": false
+      }
+    ]
+  },
+  {
+    "name": "Life Orb",
+    "sources": [
+      {
+        "place": "Snowbelle City",
+        "detail": "Right-hand Poké Mart clerk, ₽5,000.",
+        "chapter": 8,
+        "hack": true
+      },
+      {
+        "place": "Kiloude City",
+        "detail": "Battle Maison prize counter, 48 BP.",
+        "chapter": 10,
+        "hack": false
+      }
+    ]
+  },
+  {
+    "name": "Choice Band",
+    "sources": [
+      {
+        "place": "Snowbelle City",
+        "detail": "Right-hand Poké Mart clerk, ₽10,000.",
+        "chapter": 8,
+        "hack": true
+      },
+      {
+        "place": "Kiloude City",
+        "detail": "Battle Maison prize counter, 48 BP.",
+        "chapter": 10,
+        "hack": false
+      }
+    ]
+  },
+  {
+    "name": "Choice Scarf",
+    "sources": [
+      {
+        "place": "Snowbelle City",
+        "detail": "Right-hand Poké Mart clerk, ₽10,000.",
+        "chapter": 8,
+        "hack": true
+      },
+      {
+        "place": "Kiloude City",
+        "detail": "Battle Maison prize counter, 48 BP.",
+        "chapter": 10,
+        "hack": false
+      }
+    ]
+  },
+  {
+    "name": "Choice Specs",
+    "sources": [
+      {
+        "place": "Snowbelle City",
+        "detail": "Right-hand Poké Mart clerk, ₽10,000.",
+        "chapter": 8,
+        "hack": true
+      },
+      {
+        "place": "Kiloude City",
+        "detail": "Battle Maison prize counter, 48 BP.",
+        "chapter": 10,
+        "hack": false
+      }
+    ]
+  },
+  {
+    "name": "Flame Orb",
+    "sources": [
+      {
+        "place": "Snowbelle City",
+        "detail": "Right-hand Poké Mart clerk, ₽5,000.",
+        "chapter": 8,
+        "hack": true
+      },
+      {
+        "place": "Kiloude City",
+        "detail": "Battle Maison prize counter, 16 BP.",
+        "chapter": 10,
+        "hack": false
+      }
+    ]
+  },
+  {
+    "name": "Toxic Orb",
+    "sources": [
+      {
+        "place": "Snowbelle City",
+        "detail": "Right-hand Poké Mart clerk, ₽5,000.",
+        "chapter": 8,
+        "hack": true
+      },
+      {
+        "place": "Kiloude City",
+        "detail": "Battle Maison prize counter, 16 BP.",
+        "chapter": 10,
+        "hack": false
+      }
+    ]
+  },
+  {
+    "name": "Rocky Helmet",
+    "sources": [
+      {
+        "place": "Ambrette Town",
+        "detail": "East gate towards Route 9, from the girl inside.",
+        "chapter": 2,
+        "hack": false
+      }
+    ]
+  },
+  {
+    "name": "Expert Belt",
+    "sources": [
+      {
+        "place": "Lumiose City",
+        "detail": "North Boulevard, black office building by the Route 14 gate, 3F (the unfinished Fighting Dojo): woman on the right.",
+        "chapter": 5,
+        "hack": false
+      }
+    ]
+  },
+  {
+    "name": "Air Balloon",
+    "sources": [
+      {
+        "place": "Kiloude City",
+        "detail": "Battle Maison prize counter, 48 BP.",
+        "chapter": 10,
+        "hack": false
+      }
+    ],
+    "note": "You can't get one before the credits."
+  },
+  {
+    "name": "Weakness Policy",
+    "sources": [
+      {
+        "place": "Kiloude City",
+        "detail": "Battle Maison prize counter, 32 BP.",
+        "chapter": 10,
+        "hack": false
+      }
+    ],
+    "note": "You can't get one before the credits."
+  },
+  {
+    "name": "Power Herb",
+    "sources": [
+      {
+        "place": "Kiloude City",
+        "detail": "Battle Maison prize counter, 32 BP.",
+        "chapter": 10,
+        "hack": false
+      }
+    ]
+  },
+  {
+    "name": "White Herb",
+    "sources": [
+      {
+        "place": "Kiloude City",
+        "detail": "Battle Maison prize counter, 32 BP.",
+        "chapter": 10,
+        "hack": false
+      }
+    ]
+  },
+  {
+    "name": "Mental Herb",
+    "sources": [
+      {
+        "place": "Route 20",
+        "detail": "Dead end with the large tree, on the way to Pokémon Village. It is hidden, so use the Dowsing Machine.",
+        "chapter": 8,
+        "hack": false
+      },
+      {
+        "place": "Pokémon Village",
+        "detail": "Trash cans, where it is an occasional find.",
+        "chapter": 8,
+        "hack": false
+      }
+    ]
+  },
+  {
+    "name": "Flying Gem",
+    "sources": [
+      {
+        "place": "Cyllage City",
+        "detail": "Right-hand Poké Mart clerk, ₽200.",
+        "chapter": 2,
+        "hack": true
+      }
+    ]
+  },
+  {
+    "name": "Normal Gem",
+    "sources": [
+      {
+        "place": "Terminus Cave",
+        "detail": "Small side chamber off Route 18, in the stalagmite at the top. Needs Rock Smash. It is hidden, so use the Dowsing Machine.",
+        "chapter": 8,
+        "hack": false
+      }
+    ]
+  },
+  {
+    "name": "Rock Gem",
+    "sources": [],
+    "note": "No way to get one. Outside of trainers' hands, only Normal and Flying Gems exist in this game."
+  },
+  {
+    "name": "Lucky Egg",
+    "sources": [
+      {
+        "place": "Coumarine City",
+        "detail": "Hotel by the docks, girl on the left of the lobby: lead with a Pokémon at maximum friendship (255).",
+        "chapter": 4,
+        "hack": false
+      }
+    ]
+  },
+  {
+    "name": "Amulet Coin",
+    "sources": [
+      {
+        "place": "Parfum Palace",
+        "detail": "West wing 2F, first room from the west stairs (the library), in front of the fireplace.",
+        "chapter": 2,
+        "hack": false
+      }
+    ]
+  },
+  {
+    "name": "Big Root",
+    "sources": [
+      {
+        "place": "Dendemille Town",
+        "detail": "In the crop field in the south.",
+        "chapter": 7,
+        "hack": false
+      }
+    ],
+    "note": "The creator's item document says the hack raises this to 100%. That is the Rebalanced version; in Legal it is still 30%."
+  },
+  {
+    "name": "Black Sludge",
+    "sources": [
+      {
+        "place": "Coumarine City",
+        "detail": "Gate to Route 13, from the punk inside.",
+        "chapter": 4,
+        "hack": false
+      }
+    ]
+  },
+  {
+    "name": "Scope Lens",
+    "sources": [
+      {
+        "place": "Lumiose City",
+        "detail": "Shutterbug Café, South Boulevard: after 15-29 Photo Spot pictures.",
+        "chapter": 2,
+        "hack": false
+      },
+      {
+        "place": "Kiloude City",
+        "detail": "Battle Maison prize counter, 48 BP.",
+        "chapter": 10,
+        "hack": false
+      }
+    ]
+  },
+  {
+    "name": "Wide Lens",
+    "sources": [
+      {
+        "place": "Lumiose City",
+        "detail": "Shutterbug Café, South Boulevard: after 1-14 Photo Spot pictures.",
+        "chapter": 2,
+        "hack": false
+      },
+      {
+        "place": "Kiloude City",
+        "detail": "Battle Maison prize counter, 48 BP.",
+        "chapter": 10,
+        "hack": false
+      }
+    ]
+  },
+  {
+    "name": "Zoom Lens",
+    "sources": [
+      {
+        "place": "Lumiose City",
+        "detail": "Shutterbug Café, South Boulevard: after 30 or more Photo Spot pictures.",
+        "chapter": 2,
+        "hack": false
+      },
+      {
+        "place": "Kiloude City",
+        "detail": "Battle Maison prize counter, 48 BP.",
+        "chapter": 10,
+        "hack": false
+      }
+    ]
+  },
+  {
+    "name": "Quick Claw",
+    "sources": [
+      {
+        "place": "Lumiose City",
+        "detail": "South Boulevard, lobby of the office building opposite Shutterbug Café.",
+        "chapter": 2,
+        "hack": false
+      }
+    ]
+  },
+  {
+    "name": "Muscle Band",
+    "sources": [
+      {
+        "place": "Kiloude City",
+        "detail": "Battle Maison prize counter, 48 BP.",
+        "chapter": 10,
+        "hack": false
+      }
+    ]
+  },
+  {
+    "name": "Wise Glasses",
+    "sources": [
+      {
+        "place": "Kiloude City",
+        "detail": "Battle Maison prize counter, 48 BP.",
+        "chapter": 10,
+        "hack": false
+      }
+    ]
+  },
+  {
+    "name": "Bright Powder",
+    "sources": [
+      {
+        "place": "Kiloude City",
+        "detail": "Battle Maison prize counter, 48 BP.",
+        "chapter": 10,
+        "hack": false
+      }
+    ]
+  },
+  {
+    "name": "Red Card",
+    "sources": [
+      {
+        "place": "Kiloude City",
+        "detail": "Battle Maison prize counter, 32 BP.",
+        "chapter": 10,
+        "hack": false
+      }
+    ]
+  },
+  {
+    "name": "Eject Button",
+    "sources": [
+      {
+        "place": "Kiloude City",
+        "detail": "Battle Maison prize counter, 32 BP.",
+        "chapter": 10,
+        "hack": false
+      }
+    ]
+  },
+  {
+    "name": "Binding Band",
+    "sources": [
+      {
+        "place": "Kiloude City",
+        "detail": "Battle Maison prize counter, 48 BP.",
+        "chapter": 10,
+        "hack": false
+      }
+    ]
+  },
+  {
+    "name": "Safety Goggles",
+    "sources": [
+      {
+        "place": "Kiloude City",
+        "detail": "Battle Maison prize counter, 48 BP.",
+        "chapter": 10,
+        "hack": false
+      }
+    ]
+  },
+  {
+    "name": "Cell Battery",
+    "sources": [
+      {
+        "place": "Kiloude City",
+        "detail": "Battle Maison prize counter, 32 BP.",
+        "chapter": 10,
+        "hack": false
+      }
+    ]
+  },
+  {
+    "name": "Absorb Bulb",
+    "sources": [
+      {
+        "place": "Kiloude City",
+        "detail": "Battle Maison prize counter, 32 BP.",
+        "chapter": 10,
+        "hack": false
+      }
+    ]
+  },
+  {
+    "name": "Iron Ball",
+    "sources": [
+      {
+        "place": "Anywhere",
+        "detail": "A Pokémon with the ability Pickup sometimes finds one, from level 41.",
+        "chapter": null,
+        "hack": false
+      },
+      {
+        "place": "Kiloude City",
+        "detail": "Battle Maison prize counter, 48 BP.",
+        "chapter": 10,
+        "hack": false
+      }
+    ]
+  },
+  {
+    "name": "Heat Rock",
+    "sources": [
+      {
+        "place": "Route 13",
+        "detail": "In the rock by the first grind rail, in the north-west. It is hidden, so use the Dowsing Machine.",
+        "chapter": 5,
+        "hack": false
+      },
+      {
+        "place": "Terminus Cave",
+        "detail": "B1F, far south-west corner. Needs Rock Smash.",
+        "chapter": 8,
+        "hack": false
+      }
+    ]
+  },
+  {
+    "name": "Damp Rock",
+    "sources": [
+      {
+        "place": "Route 14",
+        "detail": "In the swamp behind the Hex Maniac. Needs Surf.",
+        "chapter": 6,
+        "hack": false
+      },
+      {
+        "place": "Route 19",
+        "detail": "In the swamp, east of the Ranger couple. Needs Surf. It is hidden, so use the Dowsing Machine.",
+        "chapter": 8,
+        "hack": false
+      }
+    ]
+  },
+  {
+    "name": "Smooth Rock",
+    "sources": [
+      {
+        "place": "Route 13",
+        "detail": "Far north-east corner, by the grind rail. Needs Roller Skates.",
+        "chapter": 5,
+        "hack": false
+      },
+      {
+        "place": "Victory Road",
+        "detail": "In the rock wall north of Black Belt Ander. It is hidden, so use the Dowsing Machine.",
+        "chapter": 9,
+        "hack": false
+      }
+    ]
+  },
+  {
+    "name": "Icy Rock",
+    "sources": [
+      {
+        "place": "Frost Cavern",
+        "detail": "Ice Rock room, lower level in the west. Needs Surf.",
+        "chapter": 7,
+        "hack": false
+      },
+      {
+        "place": "Snowbelle City",
+        "detail": "North edge of town, north of the Gym: in the snow just left of the house where you can get a Revive. It is hidden, so use the Dowsing Machine.",
+        "chapter": 8,
+        "hack": false
+      }
+    ]
+  },
+  {
+    "name": "Light Clay",
+    "sources": []
+  },
+  {
+    "name": "Shell Bell",
+    "sources": [
+      {
+        "place": "Dendemille Town",
+        "detail": "House in the north-east: show the man 70 species seen in the Mountain Kalos Pokédex.",
+        "chapter": 7,
+        "hack": false
+      }
+    ]
+  },
+  {
+    "name": "Soothe Bell",
+    "sources": [
+      {
+        "place": "Shalour City",
+        "detail": "House just west of the Pokémon Center: show the old woman a lead Pokémon with friendship 70 or more.",
+        "chapter": 3,
+        "hack": false
+      }
+    ],
+    "note": "Worth having in this hack: Golem, Alakazam, Machamp, Gengar, Conkeldurr and Gigalith all evolve through happiness now."
+  },
+  {
+    "name": "Mystic Water",
+    "sources": [
+      {
+        "place": "Couriway Town",
+        "detail": "House south of the bridge, quiz about your first partner (Froakie players).",
+        "chapter": 8,
+        "hack": false
+      }
+    ]
+  },
+  {
+    "name": "Black Glasses",
+    "sources": [
+      {
+        "place": "Lysandre Labs",
+        "detail": "B1F, on the floor in the corner by the warp tile.",
+        "chapter": 8,
+        "hack": false
+      }
+    ]
+  },
+  {
+    "name": "Sitrus Berry",
+    "sources": [
+      {
+        "place": "Route 7",
+        "detail": "Held by the Snorlax that blocks the road.",
+        "chapter": 2,
+        "hack": false
+      },
+      {
+        "place": "Route 11",
+        "detail": "A berry tree.",
+        "chapter": 3,
+        "hack": false
+      },
+      {
+        "place": "Dendemille Town",
+        "detail": "Woman in the Pokémon Center.",
+        "chapter": 7,
+        "hack": false
+      },
+      {
+        "place": "Route 18",
+        "detail": "Psychic Inver's house across the bridge: a possible prize for his daily Inverse Battle.",
+        "chapter": 8,
+        "hack": false
+      }
+    ]
+  },
+  {
+    "name": "Lum Berry",
+    "sources": [
+      {
+        "place": "Route 16",
+        "detail": "Berry tree east of Hex Maniac Osanna.",
+        "chapter": 7,
+        "hack": false
+      }
+    ]
+  },
+  {
+    "name": "Oran Berry",
+    "sources": [
+      {
+        "place": "Route 5",
+        "detail": "Berry tree on the hill, down the grind rail.",
+        "chapter": 2,
+        "hack": false
+      },
+      {
+        "place": "Route 7",
+        "detail": "Berry fields: the farmer gives you five.",
+        "chapter": 2,
+        "hack": false
+      }
+    ]
+  },
+  {
+    "name": "Roseli Berry",
+    "sources": [
+      {
+        "place": "Route 14",
+        "detail": "Berry tree in the north-east.",
+        "chapter": 6,
+        "hack": false
+      },
+      {
+        "place": "Route 18",
+        "detail": "Psychic Inver's house across the bridge: a possible prize for his daily Inverse Battle.",
+        "chapter": 8,
+        "hack": false
+      }
+    ]
+  },
+  {
+    "name": "Chople Berry",
+    "sources": [
+      {
+        "place": "Pokémon Village",
+        "detail": "From the Furfrou after Wulfric's speech.",
+        "chapter": 8,
+        "hack": false
+      },
+      {
+        "place": "Route 18",
+        "detail": "Psychic Inver's house across the bridge: a possible prize for his daily Inverse Battle.",
+        "chapter": 8,
+        "hack": false
+      }
+    ]
+  },
+  {
+    "name": "Yache Berry",
+    "sources": [
+      {
+        "place": "Route 19",
+        "detail": "Berry tree by the Couriway end. Needs Surf.",
+        "chapter": 8,
+        "hack": false
+      },
+      {
+        "place": "Route 18",
+        "detail": "Psychic Inver's house across the bridge: a possible prize for his daily Inverse Battle.",
+        "chapter": 8,
+        "hack": false
+      }
+    ]
+  },
+  {
+    "name": "Wacan Berry",
+    "sources": [
+      {
+        "place": "Route 18",
+        "detail": "Berry tree north of the road. Needs Cut.",
+        "chapter": 8,
+        "hack": false
+      },
+      {
+        "place": "Route 18",
+        "detail": "Psychic Inver's house across the bridge: a possible prize for his daily Inverse Battle.",
+        "chapter": 8,
+        "hack": false
+      }
+    ]
+  },
+  {
+    "name": "Shuca Berry",
+    "sources": [
+      {
+        "place": "Route 18",
+        "detail": "Psychic Inver's house across the bridge: a possible prize for his daily Inverse Battle.",
+        "chapter": 8,
+        "hack": false
+      }
+    ]
+  },
+  {
+    "name": "Passho Berry",
+    "sources": [
+      {
+        "place": "Route 18",
+        "detail": "Psychic Inver's house across the bridge: a possible prize for his daily Inverse Battle.",
+        "chapter": 8,
+        "hack": false
+      }
+    ]
+  },
+  {
+    "name": "Coba Berry",
+    "sources": [
+      {
+        "place": "Route 18",
+        "detail": "Psychic Inver's house across the bridge: a possible prize for his daily Inverse Battle.",
+        "chapter": 8,
+        "hack": false
+      }
+    ]
+  },
+  {
+    "name": "Occa Berry",
+    "sources": [
+      {
+        "place": "Route 18",
+        "detail": "Psychic Inver's house across the bridge: a possible prize for his daily Inverse Battle.",
+        "chapter": 8,
+        "hack": false
+      }
+    ]
+  },
+  {
+    "name": "Salac Berry",
+    "sources": [
+      {
+        "place": "Route 7",
+        "detail": "Berry fields: plant Grepa next to Roseli. They can mutate into it; Surprise Mulch makes it certain.",
+        "chapter": 2,
+        "hack": false
+      }
+    ]
+  },
+  {
+    "name": "Petaya Berry",
+    "sources": [
+      {
+        "place": "Route 7",
+        "detail": "Berry fields: plant Pomeg next to Kasib. They can mutate into it; Surprise Mulch makes it certain.",
+        "chapter": 2,
+        "hack": false
+      }
+    ]
+  },
+  {
+    "name": "Exp. Share",
+    "category": "key",
+    "effect": "Gives the whole party experience from every battle.",
+    "sources": [
+      {
+        "place": "Santalune City",
+        "detail": "North exit, from Alexa after you beat Viola (1st badge).",
+        "chapter": 2,
+        "hack": false
+      }
+    ],
+    "note": "Leave it on. The hack halves the base experience of everything you meet after getting it, and sets boss levels to match."
+  },
+  {
+    "name": "Mega Ring",
+    "category": "key",
+    "effect": "Lets a Pokémon holding its Mega Stone Mega Evolve.",
+    "sources": [
+      {
+        "place": "Shalour City",
+        "detail": "Top of the Tower of Mastery, from Korrina after you beat her Gym (3rd badge).",
+        "chapter": 4,
+        "hack": false
+      }
+    ],
+    "note": "Mega Stones do nothing until you have it."
+  },
+  {
+    "name": "Dowsing Machine",
+    "category": "key",
+    "effect": "Shows where hidden items are.",
+    "sources": [
+      {
+        "place": "Route 8",
+        "detail": "Lower beach, reached through the Ambrette Aquarium: swimmer near the Berry tree.",
+        "chapter": 2,
+        "hack": false
+      }
+    ],
+    "note": "It points you to hidden items."
+  },
+  {
+    "name": "Old Rod",
+    "category": "key",
+    "effect": "Lets you fish for the Pokémon listed under Old Rod.",
+    "sources": [
+      {
+        "place": "Ambrette Town",
+        "detail": "Aquarium basement, fisherman by the golden Magikarp.",
+        "chapter": 2,
+        "hack": false
+      }
+    ]
+  },
+  {
+    "name": "Good Rod",
+    "category": "key",
+    "effect": "Lets you fish for the Pokémon listed under Good Rod.",
+    "sources": [
+      {
+        "place": "Coumarine City",
+        "detail": "Fisherman on the east side of the pier.",
+        "chapter": 4,
+        "hack": false
+      }
+    ]
+  },
+  {
+    "name": "Super Rod",
+    "category": "key",
+    "effect": "Lets you fish for the Pokémon listed under Super Rod.",
+    "sources": [
+      {
+        "place": "Route 16",
+        "detail": "Fishing Shack, first Fisherman.",
+        "chapter": 7,
+        "hack": false
+      }
+    ]
+  },
+  {
+    "name": "Intriguing Stone",
+    "category": "key",
+    "effect": "A curious stone that a Hiker in Shalour City wants.",
+    "sources": [
+      {
+        "place": "Shalour City",
+        "detail": "From Tierno on the beach.",
+        "chapter": 3,
+        "hack": false
+      }
+    ],
+    "note": "Its only use is the trade for a Sun Stone."
+  },
+  {
+    "name": "Venusaurite",
+    "category": "mega-stone",
+    "sources": [
+      {
+        "place": "Lumiose City",
+        "detail": "Comes with Bulbasaur if you pick it at Professor Sycamore's lab.",
+        "chapter": 2,
+        "hack": false
+      },
+      {
+        "place": "Lumiose City",
+        "detail": "Stone Emporium on Vernal Avenue, if you picked Squirtle. It costs ₽1,000,000 at first, and less as your style in Lumiose improves, down to ₽10,000.",
+        "chapter": 2,
+        "hack": false
+      },
+      {
+        "place": "Lumiose City",
+        "detail": "Stone Emporium after the credits, if you picked Charmander.",
+        "chapter": 10,
+        "hack": false
+      }
+    ],
+    "note": "The old man in the Stone Emporium sells only one of the two Kanto stones you didn't get before you enter the Hall of Fame, and which one depends on your pick. This is the one gap in the document's promise that every Mega Stone comes before the Elite Four."
+  },
+  {
+    "name": "Charizardite X",
+    "category": "mega-stone",
+    "sources": [
+      {
+        "place": "Lumiose City",
+        "detail": "Comes with Charmander if you pick it at Professor Sycamore's lab.",
+        "chapter": 2,
+        "hack": false
+      },
+      {
+        "place": "Lumiose City",
+        "detail": "Stone Emporium on Vernal Avenue, if you picked Bulbasaur. It costs ₽1,000,000 at first, and less as your style in Lumiose improves, down to ₽10,000.",
+        "chapter": 2,
+        "hack": false
+      },
+      {
+        "place": "Lumiose City",
+        "detail": "Stone Emporium after the credits, if you picked Squirtle.",
+        "chapter": 10,
+        "hack": false
+      }
+    ],
+    "note": "The old man in the Stone Emporium sells only one of the two Kanto stones you didn't get before you enter the Hall of Fame, and which one depends on your pick. This is the one gap in the document's promise that every Mega Stone comes before the Elite Four."
+  },
+  {
+    "name": "Charizardite Y",
+    "category": "mega-stone",
+    "sources": [
+      {
+        "place": "Coumarine City",
+        "detail": "Incense stand by the harbour, ₽25,000.",
+        "chapter": 4,
+        "hack": true
+      }
+    ]
+  },
+  {
+    "name": "Blastoisinite",
+    "category": "mega-stone",
+    "sources": [
+      {
+        "place": "Lumiose City",
+        "detail": "Comes with Squirtle if you pick it at Professor Sycamore's lab.",
+        "chapter": 2,
+        "hack": false
+      },
+      {
+        "place": "Lumiose City",
+        "detail": "Stone Emporium on Vernal Avenue, if you picked Charmander. It costs ₽1,000,000 at first, and less as your style in Lumiose improves, down to ₽10,000.",
+        "chapter": 2,
+        "hack": false
+      },
+      {
+        "place": "Lumiose City",
+        "detail": "Stone Emporium after the credits, if you picked Bulbasaur.",
+        "chapter": 10,
+        "hack": false
+      }
+    ],
+    "note": "The old man in the Stone Emporium sells only one of the two Kanto stones you didn't get before you enter the Hall of Fame, and which one depends on your pick. This is the one gap in the document's promise that every Mega Stone comes before the Elite Four."
+  },
+  {
+    "name": "Alakazite",
+    "category": "mega-stone",
+    "sources": [
+      {
+        "place": "Coumarine City",
+        "detail": "Incense stand by the harbour, ₽25,000.",
+        "chapter": 4,
+        "hack": true
+      }
+    ]
+  },
+  {
+    "name": "Gengarite",
+    "category": "mega-stone",
+    "sources": [
+      {
+        "place": "Laverre City",
+        "detail": "The Hex Maniac outside the Pokémon Fan Club gives it to you if you have seen Gastly, Haunter or Gengar.",
+        "chapter": 6,
+        "hack": false
+      }
+    ]
+  },
+  {
+    "name": "Kangaskhanite",
+    "category": "mega-stone",
+    "sources": [
+      {
+        "place": "Every Poké Mart",
+        "detail": "Main counter, ₽25,000.",
+        "chapter": 6,
+        "hack": true
+      }
+    ]
+  },
+  {
+    "name": "Pinsirite",
+    "category": "mega-stone",
+    "sources": [
+      {
+        "place": "Every Poké Mart",
+        "detail": "Main counter, ₽25,000.",
+        "chapter": 6,
+        "hack": true
+      }
+    ]
+  },
+  {
+    "name": "Gyaradosite",
+    "category": "mega-stone",
+    "sources": [
+      {
+        "place": "Every Poké Mart",
+        "detail": "Main counter, ₽25,000.",
+        "chapter": 6,
+        "hack": true
+      }
+    ]
+  },
+  {
+    "name": "Aerodactylite",
+    "category": "mega-stone",
+    "sources": [
+      {
+        "place": "Ambrette Town",
+        "detail": "From the scientist on the right in the Fossil Lab, once you have dealt with Team Flare in Glittering Cave.",
+        "chapter": 2,
+        "hack": false
+      }
+    ]
+  },
+  {
+    "name": "Mewtwonite X",
+    "category": "mega-stone",
+    "sources": [
+      {
+        "place": "Pokémon Village",
+        "detail": "On the ground in the Unknown Dungeon after you catch Mewtwo.",
+        "chapter": 10,
+        "hack": false
+      }
+    ]
+  },
+  {
+    "name": "Mewtwonite Y",
+    "category": "mega-stone",
+    "sources": [],
+    "note": "Not in Eternal X. Only Wilting Y has it."
+  },
+  {
+    "name": "Ampharosite",
+    "category": "mega-stone",
+    "sources": [
+      {
+        "place": "Azure Bay",
+        "detail": "From the old man on the small sandy island in the south.",
+        "chapter": 4,
+        "hack": false
+      }
+    ]
+  },
+  {
+    "name": "Scizorite",
+    "category": "mega-stone",
+    "sources": [
+      {
+        "place": "Every Poké Mart",
+        "detail": "Main counter, ₽25,000.",
+        "chapter": 6,
+        "hack": true
+      }
+    ]
+  },
+  {
+    "name": "Heracronite",
+    "category": "mega-stone",
+    "sources": [
+      {
+        "place": "Every Poké Mart",
+        "detail": "Main counter, ₽25,000.",
+        "chapter": 6,
+        "hack": true
+      }
+    ]
+  },
+  {
+    "name": "Houndoominite",
+    "category": "mega-stone",
+    "sources": [
+      {
+        "place": "Coumarine City",
+        "detail": "Incense stand by the harbour, ₽25,000.",
+        "chapter": 4,
+        "hack": true
+      }
+    ]
+  },
+  {
+    "name": "Tyranitarite",
+    "category": "mega-stone",
+    "sources": [
+      {
+        "place": "Every Poké Mart",
+        "detail": "Main counter, ₽25,000.",
+        "chapter": 6,
+        "hack": true
+      }
+    ]
+  },
+  {
+    "name": "Blazikenite",
+    "category": "mega-stone",
+    "sources": [
+      {
+        "place": "Route 2",
+        "detail": "Held by the one-time Torchic that is your first wild encounter.",
+        "chapter": 1,
+        "hack": true
+      }
+    ],
+    "note": "Buy Cherish Balls in Aquacorde Town first, so you can catch that Torchic."
+  },
+  {
+    "name": "Gardevoirite",
+    "category": "mega-stone",
+    "sources": [
+      {
+        "place": "Every Poké Mart",
+        "detail": "Main counter, ₽25,000.",
+        "chapter": 6,
+        "hack": true
+      }
+    ]
+  },
+  {
+    "name": "Mawilite",
+    "category": "mega-stone",
+    "sources": [
+      {
+        "place": "Coumarine City",
+        "detail": "Incense stand by the harbour, ₽25,000.",
+        "chapter": 4,
+        "hack": true
+      }
+    ]
+  },
+  {
+    "name": "Aggronite",
+    "category": "mega-stone",
+    "sources": [
+      {
+        "place": "Coumarine City",
+        "detail": "Incense stand by the harbour, ₽25,000.",
+        "chapter": 4,
+        "hack": true
+      }
+    ]
+  },
+  {
+    "name": "Medichamite",
+    "category": "mega-stone",
+    "sources": [
+      {
+        "place": "Coumarine City",
+        "detail": "Incense stand by the harbour, ₽25,000.",
+        "chapter": 4,
+        "hack": true
+      }
+    ]
+  },
+  {
+    "name": "Manectite",
+    "category": "mega-stone",
+    "sources": [
+      {
+        "place": "Coumarine City",
+        "detail": "Incense stand by the harbour, ₽25,000.",
+        "chapter": 4,
+        "hack": true
+      }
+    ]
+  },
+  {
+    "name": "Banettite",
+    "category": "mega-stone",
+    "sources": [
+      {
+        "place": "Coumarine City",
+        "detail": "Incense stand by the harbour, ₽25,000.",
+        "chapter": 4,
+        "hack": true
+      }
+    ]
+  },
+  {
+    "name": "Absolite",
+    "category": "mega-stone",
+    "sources": [
+      {
+        "place": "Coumarine City",
+        "detail": "Incense stand by the harbour, ₽25,000.",
+        "chapter": 4,
+        "hack": true
+      }
+    ]
+  },
+  {
+    "name": "Latiasite",
+    "category": "mega-stone",
+    "sources": [],
+    "note": "Swapped on purpose: it is Latios that always holds this one."
+  },
+  {
+    "name": "Latiosite",
+    "category": "mega-stone",
+    "sources": [],
+    "note": "Swapped on purpose: it is Latias that always holds this one."
+  },
+  {
+    "name": "Garchompite",
+    "category": "mega-stone",
+    "sources": [
+      {
+        "place": "Every Poké Mart",
+        "detail": "Main counter, ₽25,000.",
+        "chapter": 6,
+        "hack": true
+      }
+    ]
+  },
+  {
+    "name": "Lucarionite",
+    "category": "mega-stone",
+    "sources": [
+      {
+        "place": "Tower of Mastery",
+        "detail": "Held by the Lucario that Korrina gives you.",
+        "chapter": 4,
+        "hack": false
+      }
+    ]
+  },
+  {
+    "name": "Abomasite",
+    "category": "mega-stone",
+    "sources": [
+      {
+        "place": "Frost Cavern",
+        "detail": "From the Abomasnow on 3F, after you drive Team Flare off.",
+        "chapter": 7,
+        "hack": false
+      }
+    ]
+  },
+  {
+    "name": "Ability Capsule",
+    "sources": [
+      {
+        "place": "Every Poké Mart",
+        "detail": "Main counter, ₽1,000, once you have two badges.",
+        "chapter": 3,
+        "hack": true
+      }
+    ],
+    "note": "Since the hack made most hidden abilities regular ones, this gives you the good ability on almost anything you catch."
+  },
+  {
+    "name": "Cherish Ball",
+    "sources": [
+      {
+        "place": "Aquacorde Town",
+        "detail": "Poké Ball shop, ₽40.",
+        "chapter": 1,
+        "hack": true
+      }
+    ],
+    "note": "Buy a few before you step onto Route 2, so you can catch the Torchic there."
+  }
+]

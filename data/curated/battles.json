@@ -135,7 +135,8 @@
     "chapter": 4,
     "trainer": 188,
     "art": "korrina",
-    "tip": "One on one, using the Lucario she lends you. You keep it afterwards, along with its Lucarionite."
+    "tip": "One on one, using the Lucario she lends you. You keep it afterwards, along with its Lucarionite.",
+    "lent": true
   },
   {
     "id": "rival-coumarine",

@@ -4,7 +4,7 @@ import { Sprite } from "@/components/pokemon-image";
 import { TypeChips } from "@/components/type-chip";
 import { getSpecies } from "@/lib/data";
 import { getItem } from "@/lib/data/items";
-import { tableAccess } from "@/lib/game/access";
+import { findRepelTrick, tableAccess } from "@/lib/game/access";
 import { chapterLabel } from "@/lib/game/chapters";
 import type { Area, Encounter, EncounterTable } from "@/lib/game/model";
 
@@ -13,6 +13,7 @@ const FULL_BAR = 65;
 
 export function EncounterTableView({ area, table }: { area: Area; table: EncounterTable }) {
   const access = tableAccess(area, table);
+  const trick = findRepelTrick(table);
   return (
     <section className="rounded-xl bg-panel p-3 sm:p-4">
       <header className="flex flex-wrap items-baseline justify-between gap-x-4 px-1">
@@ -31,6 +32,13 @@ export function EncounterTableView({ area, table }: { area: Area; table: Encount
           </li>
         ))}
       </ul>
+      {trick && (
+        <p className="mt-2 rounded-md bg-marker px-3 py-2 text-sm text-[#101b28]">
+          <b>Repel trick:</b> put a Pokémon at{" "}
+          {describeLead(trick.lead)}{" "}
+          first in your party and use a Repel. Only {getSpecies(trick.species).name} will appear.
+        </p>
+      )}
       {table.correction && (
         <p className="mt-2 px-1 text-xs text-muted">
           Read from the game files. The creator&apos;s PDF lists: {table.correction}.
@@ -102,4 +110,9 @@ function EncounterRow({ encounter, isHorde }: { encounter: Encounter; isHorde: b
       </div>
     </div>
   );
+}
+
+function describeLead([low, high]: [number, number]): string {
+  if (low === high) return `exactly level ${low}`;
+  return high - low === 1 ? `level ${low} or ${high}` : `level ${low} to ${high}`;
 }

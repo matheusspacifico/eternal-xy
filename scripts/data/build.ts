@@ -3,11 +3,20 @@ import { mkdir, readFile, writeFile } from "node:fs/promises";
 import { join } from "node:path";
 import { buildAreas, type AreaInfo, type ZoneInfo } from "./build/areas.ts";
 import { buildBattles, type BattleInfo } from "./build/battles.ts";
-import { buildItems, type CuratedItem } from "./build/items.ts";
+import {
+  buildItems,
+  buildMachines,
+  type CuratedItem,
+  type CuratedMachine,
+} from "./build/items.ts";
 import { buildLearnsets, canonicalMove } from "./build/learnsets.ts";
 import { buildAbilities, buildMoves } from "./build/moves.ts";
+import { buildShops } from "./build/shops.ts";
+import { buildSpecials } from "./build/specials.ts";
 import { buildEvolutions, buildSpecies, type Reference } from "./build/species.ts";
+import { buildStory, type ChapterInfo } from "./build/story.ts";
 import { requireMove, slugify } from "./lib/dex.ts";
+import type { SpecialEncounter } from "../../src/lib/game/model.ts";
 import type { GameData } from "./lib/game.ts";
 import type { RawEvolution } from "./parsers/evolutions.ts";
 import type { RawItems } from "./parsers/items.ts";
@@ -65,13 +74,24 @@ const abilities = buildAbilities([
   ...species.flatMap((s) => [...s.abilities, ...(s.hiddenAbility ? [s.hiddenAbility] : [])]),
   ...party.flatMap((member) => member.abilities),
 ]);
-const items = buildItems(
+const shops = buildShops(rawItems, game);
+const machines = buildMachines(
+  await read<CuratedMachine[]>("data/curated/machines.json"),
+  machineMoves,
+  moves,
+);
+const otherItems = buildItems(
   [
+    ...shops.flatMap(({ stock }) => stock.map(({ item }) => item)).filter((id) => !(id in machineMoves)),
     ...party.flatMap((member) => (member.item ? [member.item] : [])),
     ...species.flatMap((s) => s.heldItems.map(({ item }) => item)),
   ],
   await read<CuratedItem[]>("data/curated/items.json"),
 );
+
+const items = [...machines, ...otherItems];
+const specials = buildSpecials(await read<SpecialEncounter[]>("data/curated/specials.json"));
+const story = buildStory(await read<ChapterInfo[]>("data/curated/story.json"), areas, battles);
 
 await mkdir(join(ROOT, "src/data"), { recursive: true });
 const outputs = {
@@ -83,6 +103,9 @@ const outputs = {
   moves,
   abilities,
   items,
+  shops,
+  specials,
+  story,
   "machine-moves": machineMoves,
 };
 for (const [name, value] of Object.entries(outputs)) {

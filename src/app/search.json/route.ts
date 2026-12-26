@@ -1,4 +1,5 @@
 import { areas, battles, moves, species } from "@/lib/data";
+import { items } from "@/lib/data/items";
 import type { SearchEntry } from "@/lib/search/search";
 
 /** The search index, fetched the first time the search box is touched. */
@@ -28,6 +29,12 @@ export function GET() {
       name: move.name,
       href: `/moves/${move.id}`,
       types: [move.type],
+    })),
+    ...items.map((item) => ({
+      kind: "Item" as const,
+      name: item.name,
+      href: `/items#${item.id}`,
+      detail: item.sources[0]?.place,
     })),
   ];
   return Response.json(entries);

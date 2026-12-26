@@ -1,0 +1,506 @@
+[
+  {
+    "species": "Chespin",
+    "kind": "starter",
+    "place": "Aquacorde Town",
+    "detail": "One of the three starters you choose from.",
+    "level": "5",
+    "chapter": 1
+  },
+  {
+    "species": "Fennekin",
+    "kind": "starter",
+    "place": "Aquacorde Town",
+    "detail": "One of the three starters you choose from.",
+    "level": "5",
+    "chapter": 1
+  },
+  {
+    "species": "Froakie",
+    "kind": "starter",
+    "place": "Aquacorde Town",
+    "detail": "One of the three starters you choose from.",
+    "level": "5",
+    "chapter": 1
+  },
+  {
+    "species": "Bulbasaur",
+    "kind": "starter",
+    "place": "Lumiose City",
+    "detail": "One of the three Pokémon Professor Sycamore offers, holding an Eviolite.",
+    "level": "15",
+    "chapter": 2
+  },
+  {
+    "species": "Charmander",
+    "kind": "starter",
+    "place": "Lumiose City",
+    "detail": "One of the three Pokémon Professor Sycamore offers, holding an Eviolite.",
+    "level": "15",
+    "chapter": 2
+  },
+  {
+    "species": "Squirtle",
+    "kind": "starter",
+    "place": "Lumiose City",
+    "detail": "One of the three Pokémon Professor Sycamore offers, holding an Eviolite.",
+    "level": "15",
+    "chapter": 2
+  },
+  {
+    "species": "Lucario",
+    "kind": "gift",
+    "place": "Shalour City",
+    "detail": "A gift from Korrina at the top of the Tower of Mastery, holding Lucarionite.",
+    "level": "32",
+    "chapter": 4
+  },
+  {
+    "species": "Lapras",
+    "kind": "gift",
+    "place": "Route 12",
+    "detail": "A gift from the Pokémon Breeder by the west gate. Keep a slot free in your party.",
+    "level": "35",
+    "chapter": 4
+  },
+  {
+    "species": "Tyrunt",
+    "kind": "fossil",
+    "place": "Ambrette Town",
+    "detail": "Revive a Jaw Fossil at the Fossil Lab.",
+    "level": "25",
+    "chapter": 2
+  },
+  {
+    "species": "Amaura",
+    "kind": "fossil",
+    "place": "Ambrette Town",
+    "detail": "Revive a Sail Fossil at the Fossil Lab.",
+    "level": "25",
+    "chapter": 2
+  },
+  {
+    "species": "Aerodactyl",
+    "kind": "fossil",
+    "place": "Ambrette Town",
+    "detail": "Revive an Old Amber at the Fossil Lab.",
+    "level": "25",
+    "chapter": 2
+  },
+  {
+    "species": "Omanyte",
+    "kind": "fossil",
+    "place": "Ambrette Town",
+    "detail": "Revive a Helix Fossil at the Fossil Lab.",
+    "level": "25",
+    "chapter": 2
+  },
+  {
+    "species": "Kabuto",
+    "kind": "fossil",
+    "place": "Ambrette Town",
+    "detail": "Revive a Dome Fossil at the Fossil Lab.",
+    "level": "25",
+    "chapter": 2
+  },
+  {
+    "species": "Lileep",
+    "kind": "fossil",
+    "place": "Ambrette Town",
+    "detail": "Revive a Root Fossil at the Fossil Lab.",
+    "level": "25",
+    "chapter": 2
+  },
+  {
+    "species": "Anorith",
+    "kind": "fossil",
+    "place": "Ambrette Town",
+    "detail": "Revive a Claw Fossil at the Fossil Lab.",
+    "level": "25",
+    "chapter": 2
+  },
+  {
+    "species": "Cranidos",
+    "kind": "fossil",
+    "place": "Ambrette Town",
+    "detail": "Revive a Skull Fossil at the Fossil Lab.",
+    "level": "25",
+    "chapter": 2
+  },
+  {
+    "species": "Shieldon",
+    "kind": "fossil",
+    "place": "Ambrette Town",
+    "detail": "Revive an Armor Fossil at the Fossil Lab.",
+    "level": "25",
+    "chapter": 2
+  },
+  {
+    "species": "Tirtouga",
+    "kind": "fossil",
+    "place": "Ambrette Town",
+    "detail": "Revive a Cover Fossil at the Fossil Lab.",
+    "level": "25",
+    "chapter": 2
+  },
+  {
+    "species": "Archen",
+    "kind": "fossil",
+    "place": "Ambrette Town",
+    "detail": "Revive a Plume Fossil at the Fossil Lab.",
+    "level": "25",
+    "chapter": 2
+  },
+  {
+    "species": "Farfetch'd",
+    "kind": "trade",
+    "place": "Santalune City",
+    "detail": "The Hiker in the house west of the fountain trades one for a Bunnelby.",
+    "level": "10",
+    "chapter": 1
+  },
+  {
+    "species": "Steelix",
+    "kind": "trade",
+    "place": "Cyllage City",
+    "detail": "The man with purple hair in the Pokémon Center trades one for a Luvdisc.",
+    "level": "20",
+    "chapter": 2
+  },
+  {
+    "species": "Bisharp",
+    "kind": "trade",
+    "place": "Snowbelle City",
+    "detail": "Upstairs in the north-west house, a punk trades one for a Jigglypuff.",
+    "level": "50",
+    "chapter": 8
+  },
+  {
+    "species": "Magikarp",
+    "kind": "trade",
+    "place": "Hotels across Kalos",
+    "detail": "A Hiker in the upstairs guest room trades one for your Gyarados, the fourth day you meet them. They move one hotel a day: Couriway, Coumarine, Geosenge, Cyllage, Ambrette, Camphrier, and round again.",
+    "level": "5",
+    "chapter": 2
+  },
+  {
+    "species": "Eevee",
+    "kind": "trade",
+    "place": "Hotels across Kalos",
+    "detail": "A Maid in the upstairs guest room trades one for any Pokémon, the fourth day you meet them. They move one hotel a day: Couriway, Coumarine, Geosenge, Cyllage, Ambrette, Camphrier, and round again.",
+    "level": "5",
+    "chapter": 2
+  },
+  {
+    "species": "Chespin",
+    "kind": "trade",
+    "place": "Vaniville Town",
+    "detail": "Shauna trades one for any Pokémon outside your house, if you started with Fennekin.",
+    "level": "5",
+    "chapter": 10
+  },
+  {
+    "species": "Fennekin",
+    "kind": "trade",
+    "place": "Vaniville Town",
+    "detail": "Shauna trades one for any Pokémon outside your house, if you started with Froakie.",
+    "level": "5",
+    "chapter": 10
+  },
+  {
+    "species": "Froakie",
+    "kind": "trade",
+    "place": "Vaniville Town",
+    "detail": "Shauna trades one for any Pokémon outside your house, if you started with Chespin.",
+    "level": "5",
+    "chapter": 10
+  },
+  {
+    "species": "Ralts",
+    "kind": "trade",
+    "place": "Lumiose City",
+    "detail": "Diantha trades one for any Pokémon in Café Soleil. It holds a Gardevoirite.",
+    "level": "5",
+    "chapter": 10
+  },
+  {
+    "species": "Torchic",
+    "kind": "static",
+    "place": "Route 2",
+    "detail": "Always your first wild encounter here. It has Speed Boost and holds a Blazikenite. Bring a Cherish Ball from Aquacorde Town.",
+    "level": "3",
+    "chapter": 1
+  },
+  {
+    "species": "Snorlax",
+    "kind": "static",
+    "place": "Route 7",
+    "detail": "Asleep on the bridge until you play the Poké Flute. You get one try; if you miss, it returns after the credits.",
+    "level": "15",
+    "chapter": 2
+  },
+  {
+    "species": "Xerneas",
+    "kind": "static",
+    "place": "Team Flare Secret HQ",
+    "detail": "Waits at the bottom of the Team Flare Secret HQ. You have to catch it to go on, and it comes back if it faints.",
+    "level": "60",
+    "chapter": 8
+  },
+  {
+    "species": "Articuno",
+    "kind": "static",
+    "place": "Azure Bay",
+    "detail": "Roams Kalos after the credits if you started with Chespin. After about eleven meetings it settles in the Sea Spirit's Den. It has its hidden ability.",
+    "level": "85",
+    "chapter": 10
+  },
+  {
+    "species": "Zapdos",
+    "kind": "static",
+    "place": "Azure Bay",
+    "detail": "Roams Kalos after the credits if you started with Fennekin. After about eleven meetings it settles in the Sea Spirit's Den. It has its hidden ability.",
+    "level": "85",
+    "chapter": 10
+  },
+  {
+    "species": "Moltres",
+    "kind": "static",
+    "place": "Azure Bay",
+    "detail": "Roams Kalos after the credits if you started with Froakie. After about eleven meetings it settles in the Sea Spirit's Den. It has its hidden ability.",
+    "level": "85",
+    "chapter": 10
+  },
+  {
+    "species": "Zygarde",
+    "kind": "static",
+    "place": "Terminus Cave",
+    "detail": "In the deepest chamber, behind a man who only lets Champions through.",
+    "level": "90",
+    "chapter": 10
+  },
+  {
+    "species": "Mewtwo",
+    "kind": "static",
+    "place": "Pokémon Village",
+    "detail": "In the Unknown Dungeon, the guarded cave across the water.",
+    "level": "90",
+    "chapter": 10
+  },
+  {
+    "species": "Venipede",
+    "kind": "ambush",
+    "place": "Route 6",
+    "detail": "Jumps out of the rustling bushes (80%).",
+    "level": "10 to 12",
+    "chapter": 2
+  },
+  {
+    "species": "Audino",
+    "kind": "ambush",
+    "place": "Route 6",
+    "detail": "Jumps out of the rustling bushes (20%).",
+    "level": "10 to 12",
+    "chapter": 2
+  },
+  {
+    "species": "Ledyba",
+    "kind": "ambush",
+    "place": "Route 7",
+    "detail": "Shows up in a shaking tree in the Berry Fields if you plant red berries: Cheri, Leppa, Figy.",
+    "level": "14 to 15",
+    "chapter": 2
+  },
+  {
+    "species": "Volbeat",
+    "kind": "ambush",
+    "place": "Route 7",
+    "detail": "Shows up in a shaking tree in the Berry Fields if you plant blue berries: Oran.",
+    "level": "14 to 15",
+    "chapter": 2
+  },
+  {
+    "species": "Illumise",
+    "kind": "ambush",
+    "place": "Route 7",
+    "detail": "Shows up in a shaking tree in the Berry Fields if you plant purple berries: Chesto, Wiki.",
+    "level": "14 to 15",
+    "chapter": 2
+  },
+  {
+    "species": "Burmy",
+    "kind": "ambush",
+    "place": "Route 7",
+    "detail": "Shows up in a shaking tree in the Berry Fields if you plant green berries: Rawst, Lum, Aguav.",
+    "level": "14 to 15",
+    "chapter": 2
+  },
+  {
+    "species": "Combee",
+    "kind": "ambush",
+    "place": "Route 7",
+    "detail": "Shows up in a shaking tree in the Berry Fields if you plant yellow berries: Aspear, Sitrus, Iapapa.",
+    "level": "14 to 15",
+    "chapter": 2
+  },
+  {
+    "species": "Spewpa",
+    "kind": "ambush",
+    "place": "Route 7",
+    "detail": "Shows up in a shaking tree in the Berry Fields if you plant pink berries: Pecha, Persim, Mago.",
+    "level": "14 to 15",
+    "chapter": 2
+  },
+  {
+    "species": "Woobat",
+    "kind": "ambush",
+    "place": "Glittering Cave",
+    "detail": "Drops from the ceiling in the inner cave when you step under a shadow with falling dust (80%).",
+    "level": "15 to 17",
+    "chapter": 2
+  },
+  {
+    "species": "Ferroseed",
+    "kind": "ambush",
+    "place": "Glittering Cave",
+    "detail": "Drops from the ceiling in the inner cave when you step under a shadow with falling dust (20%).",
+    "level": "15 to 17",
+    "chapter": 2
+  },
+  {
+    "species": "Woobat",
+    "kind": "ambush",
+    "place": "Reflection Cave",
+    "detail": "Drops from the ceiling on 1F, B1F and B2F when you step under a shadow with falling dust (80%).",
+    "level": "21 to 23",
+    "chapter": 3
+  },
+  {
+    "species": "Ferroseed",
+    "kind": "ambush",
+    "place": "Reflection Cave",
+    "detail": "Drops from the ceiling on 1F, B1F and B2F when you step under a shadow with falling dust (20%).",
+    "level": "21 to 23",
+    "chapter": 3
+  },
+  {
+    "species": "Durant",
+    "kind": "ambush",
+    "place": "Route 18",
+    "detail": "Jumps out of the rustling bushes (90%).",
+    "level": "44 to 46",
+    "chapter": 8
+  },
+  {
+    "species": "Heatmor",
+    "kind": "ambush",
+    "place": "Route 18",
+    "detail": "Jumps out of the rustling bushes (10%).",
+    "level": "45",
+    "chapter": 8
+  },
+  {
+    "species": "Ariados",
+    "kind": "ambush",
+    "place": "Terminus Cave",
+    "detail": "Drops from the ceiling on B1F and B2F when you step under a shadow with falling dust (80%).",
+    "level": "44 to 46",
+    "chapter": 8
+  },
+  {
+    "species": "Noibat",
+    "kind": "ambush",
+    "place": "Terminus Cave",
+    "detail": "Drops from the ceiling on B1F and B2F when you step under a shadow with falling dust (20%).",
+    "level": "44 to 46",
+    "chapter": 8
+  },
+  {
+    "species": "Graveler",
+    "kind": "ambush",
+    "place": "Victory Road",
+    "detail": "Drops from the ceiling in the second and third caves when you step under a shadow with falling dust (40%).",
+    "level": "57",
+    "chapter": 9
+  },
+  {
+    "species": "Ariados",
+    "kind": "ambush",
+    "place": "Victory Road",
+    "detail": "Drops from the ceiling in the second and third caves when you step under a shadow with falling dust (40%).",
+    "level": "58 to 59",
+    "chapter": 9
+  },
+  {
+    "species": "Noibat",
+    "kind": "ambush",
+    "place": "Victory Road",
+    "detail": "Drops from the ceiling in the second and third caves when you step under a shadow with falling dust (20%).",
+    "level": "57 to 59",
+    "chapter": 9
+  },
+  {
+    "species": "Fearow",
+    "kind": "ambush",
+    "place": "Victory Road",
+    "detail": "Swoops down on the outdoor paths between the caves (80%).",
+    "level": "57 to 59",
+    "chapter": 9
+  },
+  {
+    "species": "Skarmory",
+    "kind": "ambush",
+    "place": "Victory Road",
+    "detail": "Swoops down on the outdoor paths between the caves (15%).",
+    "level": "57 to 59",
+    "chapter": 9
+  },
+  {
+    "species": "Hydreigon",
+    "kind": "ambush",
+    "place": "Victory Road",
+    "detail": "Swoops down on the outdoor paths between the caves (5%).",
+    "level": "59",
+    "chapter": 9
+  },
+  {
+    "species": "Trubbish",
+    "kind": "ambush",
+    "place": "Lost Hotel",
+    "detail": "In the trash can that shakes every day (80%). Save first: the contents are rolled when you open it.",
+    "level": "35",
+    "chapter": 7
+  },
+  {
+    "species": "Garbodor",
+    "kind": "ambush",
+    "place": "Lost Hotel",
+    "detail": "In the trash can that shakes every day (20%). Save first: the contents are rolled when you open it.",
+    "level": "36 to 38",
+    "chapter": 7
+  },
+  {
+    "species": "Rotom",
+    "kind": "ambush",
+    "place": "Lost Hotel",
+    "detail": "In four trash cans, on Tuesdays only. Open one while it shakes. One in four is an appliance form.",
+    "level": "38",
+    "chapter": 7
+  },
+  {
+    "species": "Garbodor",
+    "kind": "ambush",
+    "place": "Pokémon Village",
+    "detail": "In the trash can that shakes every day (100%). Save first: the contents are rolled when you open it.",
+    "level": "46 to 50",
+    "chapter": 8
+  },
+  {
+    "species": "Banette",
+    "kind": "ambush",
+    "place": "Pokémon Village",
+    "detail": "In four of the trash cans, on Thursdays only. Open one while it shakes.",
+    "level": "46 to 50",
+    "chapter": 8
+  }
+]

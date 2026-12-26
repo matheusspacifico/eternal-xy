@@ -166,6 +166,8 @@ export interface Battle {
   /** The other half of a multi battle. */
   partner?: string;
   optional?: boolean;
+  /** You use a borrowed Pokémon, so your own team doesn't matter. */
+  lent?: boolean;
   /** What to know before walking in. */
   tip?: string;
   format: BattleFormat;
@@ -181,6 +183,7 @@ export type BattleFormat = "Single" | "Double" | "Triple" | "Rotation" | "Multi"
 
 export type ItemCategory =
   | "mega-stone"
+  | "machine"
   | "evolution"
   | "held"
   | "berry"
@@ -194,10 +197,18 @@ export interface ItemSource {
   place: string;
   /** How you get it there: the shop, the person, the spot, the price. */
   detail: string;
-  /** Chapter it first becomes available in; 10 is after the credits. */
+  /** Chapter it first becomes available in; 10 is after the credits, null is any time. */
   chapter: number | null;
   /** True when the hack added this source, false when it is unchanged from X. */
   hack: boolean;
+}
+
+/** One counter whose stock the hack changed. */
+export interface Shop {
+  place: string;
+  counter: string;
+  chapter: number;
+  stock: { item: string; price: number }[];
 }
 
 export interface Item {
@@ -220,4 +231,24 @@ export interface SpecialEncounter {
   /** "15", or "10 to 12" when it varies. */
   level: string | null;
   chapter: number;
+}
+
+/** A place on the journey, with what to know and what to pick up there. */
+export interface PlaceStop {
+  place: string;
+  kind: PlaceKind;
+  /** Set when the place has its own page. */
+  area: string | null;
+  note: string | null;
+  gets: string[];
+  optional: boolean;
+}
+
+export interface BattleStop {
+  battle: string;
+}
+
+export interface StoryChapter {
+  chapter: number;
+  stops: (PlaceStop | BattleStop)[];
 }

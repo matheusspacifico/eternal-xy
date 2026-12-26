@@ -26,3 +26,24 @@ export function tableAccess(area: Pick<Area, "chapter">, table: EncounterTable) 
   if (!gate || gate.chapter <= area.chapter) return { chapter: area.chapter, reason: null };
   return gate;
 }
+
+export interface RepelTrick {
+  /** Species that still appear. */
+  species: string;
+  /** Lead with a Pokémon in this level range. */
+  lead: [min: number, max: number];
+}
+
+/**
+ * A Repel keeps away anything weaker than the Pokémon at the front of your party. When a rare
+ * species outlevels everything else in its table, the right lead makes it the only one left.
+ */
+export function findRepelTrick({ method, encounters }: EncounterTable): RepelTrick | null {
+  if (method === "Hordes" || method === "Rock Smash" || method.endsWith("Rod")) return null;
+  const [top] = [...encounters].sort((a, b) => b.levels[0] - a.levels[0]);
+  if (!top || top.rate > 5) return null;
+  const others = encounters.filter((encounter) => encounter !== top);
+  const strongest = Math.max(...others.map((encounter) => encounter.levels[1]));
+  if (top.levels[0] <= strongest) return null;
+  return { species: top.species[0]!, lead: [strongest + 1, top.levels[0]] };
+}

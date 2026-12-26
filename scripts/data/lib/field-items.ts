@@ -22,4 +22,6 @@ export const FIELD_ITEMS: Record<string, string> = {
   "Max Revive": "Revives a fainted Pokémon with full HP.",
   "Moomoo Milk": "Restores 100 HP.",
   "Sacred Ash": "Revives and fully heals the whole party, once.",
+  "Cherish Ball": "Works like a Poké Ball. The hack sells it for the same price.",
+  "Ability Capsule": "Switches a Pokémon to its other regular ability.",
 };

@@ -1,0 +1,501 @@
+[
+  {
+    "chapter": 1,
+    "stops": [
+      {
+        "place": "Vaniville Town",
+        "kind": "town",
+        "note": "Your rival is Serena if you play as the boy, and Calem if you play as the girl."
+      },
+      {
+        "place": "Aquacorde Town",
+        "kind": "town",
+        "note": "Buy a few Cherish Balls before you leave. The very first wild Pokémon on Route 2 is a one-time Torchic with Speed Boost, holding a Blazikenite.",
+        "gets": [
+          "Chespin, Fennekin or Froakie, holding a Big Nugget that sells for ₽10,000"
+        ]
+      },
+      {
+        "battle": "shauna-1"
+      },
+      {
+        "area": "route-2"
+      },
+      {
+        "area": "santalune-forest",
+        "note": "The Pansage, Pansear and Panpour here always hold a stone you can sell or save."
+      },
+      {
+        "area": "route-3"
+      },
+      {
+        "place": "Santalune City",
+        "kind": "town",
+        "note": "The right-hand Poké Mart clerk sells the Ice Punch, Fire Punch and Thunder Punch TMs for ₽7,500 each.",
+        "gets": [
+          "Roller Skates, for beating the skater who blocks the gym",
+          "Farfetch'd at level 10, traded for a Bunnelby by the Hiker west of the fountain"
+        ]
+      },
+      {
+        "area": "route-22",
+        "note": "East of Santalune City, and already open. The flowers at the bottom of the waterfall have to wait until chapter 9.",
+        "optional": true
+      },
+      {
+        "battle": "viola"
+      }
+    ]
+  },
+  {
+    "chapter": 2,
+    "stops": [
+      {
+        "area": "route-4",
+        "gets": [
+          "Exp. Share, from Alexa at the north exit of Santalune City. Leave it on: the hack's levels are built around it",
+          "TM27 Return, from Dexio at the north gate"
+        ]
+      },
+      {
+        "place": "Lumiose City",
+        "kind": "town",
+        "note": "Only the south half is open for now. Save inside buildings: the original game's bug that can freeze a save made on the streets of Lumiose is still here.",
+        "gets": [
+          "Bulbasaur, Charmander or Squirtle at level 15, holding an Eviolite, plus its Mega Stone"
+        ]
+      },
+      {
+        "battle": "sycamore-1"
+      },
+      {
+        "area": "route-5"
+      },
+      {
+        "battle": "tierno-1"
+      },
+      {
+        "place": "Camphrier Town",
+        "kind": "town",
+        "gets": [
+          "TM46 Thief, from the girl by the servers in Cassius's house"
+        ]
+      },
+      {
+        "area": "route-6",
+        "note": "The grass on both sides opens from the palace end, so visit the palace first."
+      },
+      {
+        "area": "parfum-palace",
+        "gets": [
+          "HM01 Cut, in the south-west hedge maze",
+          "Poké Flute and TM17 Protect, after the fireworks"
+        ]
+      },
+      {
+        "area": "route-7",
+        "note": "Wake the Snorlax on the bridge with the Poké Flute. You get one try at catching it, at level 15. The Day Care and the Battle Chateau are on the far side."
+      },
+      {
+        "battle": "tierno-2"
+      },
+      {
+        "battle": "trevor-1"
+      },
+      {
+        "area": "connecting-cave"
+      },
+      {
+        "area": "route-8",
+        "note": "You see the cliffs first. The beach half opens through the lower door of Ambrette Aquarium."
+      },
+      {
+        "area": "ambrette-town",
+        "gets": [
+          "TM94 Rock Smash, from the woman outside the Aquarium",
+          "Old Rod, from the fisherman inside the Aquarium"
+        ]
+      },
+      {
+        "area": "route-9"
+      },
+      {
+        "area": "glittering-cave",
+        "note": "Wild Pokémon here and nearby hold almost every fossil. The Fossil Lab in Ambrette Town revives them at level 25.",
+        "gets": [
+          "Jaw Fossil or Sail Fossil, after beating Team Flare",
+          "Aerodactylite, from the Fossil Lab once the cave is clear"
+        ]
+      },
+      {
+        "area": "cyllage-city",
+        "gets": [
+          "Bicycle, from the shop next to the Pokémon Center",
+          "HM04 Strength, from Grant on the hill below his gym",
+          "Steelix at level 20, traded for a Luvdisc in the Pokémon Center"
+        ]
+      },
+      {
+        "battle": "grant"
+      }
+    ]
+  },
+  {
+    "chapter": 3,
+    "stops": [
+      {
+        "area": "route-10"
+      },
+      {
+        "place": "Geosenge Town",
+        "kind": "town",
+        "note": "From two badges on, every Poké Mart also sells Ability Capsules for ₽1,000.",
+        "gets": [
+          "TM66 Payback, from the man by the fitting room in the Pokémon Center"
+        ]
+      },
+      {
+        "battle": "korrina-1"
+      },
+      {
+        "area": "route-11"
+      },
+      {
+        "area": "reflection-cave",
+        "gets": [
+          "TM70 Flash, from Tierno on B1F",
+          "TM74 Gyro Ball, through a doorway on B2F that only shows in the mirror"
+        ]
+      },
+      {
+        "area": "shalour-city",
+        "gets": [
+          "Eviolite, from the scientist in the house east of the Pokémon Center, once you have seen enough of the Coastal Kalos Pokédex"
+        ]
+      },
+      {
+        "battle": "rival-tower"
+      },
+      {
+        "battle": "korrina"
+      }
+    ]
+  },
+  {
+    "chapter": 4,
+    "stops": [
+      {
+        "place": "Tower of Mastery",
+        "kind": "landmark",
+        "gets": [
+          "Mega Ring, from Korrina at the top",
+          "TM47 Low Sweep, in the third room up the ramp"
+        ]
+      },
+      {
+        "battle": "korrina-2"
+      },
+      {
+        "area": "route-12",
+        "gets": [
+          "Lucario at level 32, holding Lucarionite",
+          "HM03 Surf, from your rival on the way out of Shalour City",
+          "Lapras at level 35, from the Pokémon Breeder by the west gate. Keep a free slot"
+        ]
+      },
+      {
+        "area": "azure-bay",
+        "gets": [
+          "Ampharosite, from the old man on the small island in the south"
+        ],
+        "optional": true
+      },
+      {
+        "place": "Coumarine City",
+        "kind": "town",
+        "note": "The incense stand by the harbour sells nine Mega Stones for ₽25,000 each, Charizardite Y among them.",
+        "gets": [
+          "Good Rod, from the fisherman at the harbour",
+          "HM02 Fly, from Professor Sycamore in Seaside Station"
+        ]
+      },
+      {
+        "battle": "rival-coumarine"
+      },
+      {
+        "battle": "ramos"
+      }
+    ]
+  },
+  {
+    "chapter": 5,
+    "stops": [
+      {
+        "area": "route-13",
+        "note": "The south end stays shut until the power plant is clear."
+      },
+      {
+        "place": "Kalos Power Plant",
+        "kind": "landmark",
+        "note": "Beat the Grunt on the bridge, then pick up the Power Plant Pass by the boulder just east of him."
+      },
+      {
+        "battle": "aliana-1"
+      },
+      {
+        "place": "Lumiose City, north half",
+        "kind": "town",
+        "note": "The Pokémon Center on North Boulevard sells the Sucker Punch, Volt Switch and Swagger TMs for ₽10,000 each.",
+        "gets": [
+          "TM49 Drain Punch, in the 5F right-hand suite of Hotel Richissime",
+          "Prism Scale, from the girl on 4F of the building next to Hotel Richissime"
+        ]
+      },
+      {
+        "battle": "clemont"
+      }
+    ]
+  },
+  {
+    "chapter": 6,
+    "stops": [
+      {
+        "place": "Lysandre Café",
+        "kind": "landmark",
+        "note": "Visit it after the gym, or the gate to Route 14 stays shut. From five badges on, every Poké Mart sells eight Mega Stones for ₽25,000 each.",
+        "gets": [
+          "King's Rock, from Lysandre"
+        ]
+      },
+      {
+        "area": "route-14",
+        "gets": [
+          "TM06 Toxic, from the Hex Maniac staring at the swamp"
+        ]
+      },
+      {
+        "battle": "rival-route-14"
+      },
+      {
+        "area": "laverre-city",
+        "gets": [
+          "Gengarite, from the Hex Maniac outside the Fan Club, if you have seen a Gastly, Haunter or Gengar"
+        ]
+      },
+      {
+        "battle": "valerie"
+      }
+    ]
+  },
+  {
+    "chapter": 7,
+    "stops": [
+      {
+        "place": "Poké Ball Factory",
+        "kind": "landmark",
+        "gets": [
+          "Master Ball and Big Nugget, after the battle"
+        ]
+      },
+      {
+        "battle": "celosia-1"
+      },
+      {
+        "battle": "bryony-1"
+      },
+      {
+        "area": "route-15"
+      },
+      {
+        "area": "lost-hotel",
+        "optional": true
+      },
+      {
+        "area": "route-16",
+        "note": "Reach it through the gate on North Boulevard in Lumiose City, or push the boulder at the end of Route 15.",
+        "gets": [
+          "Super Rod, from the fisherman in the hut at the Lumiose end"
+        ],
+        "optional": true
+      },
+      {
+        "place": "Dendemille Town",
+        "kind": "town",
+        "note": "The Move Reminder lives here. The hack gave 270 Pokémon extra level 1 moves, and each one costs a Heart Scale to relearn. Luvdisc always hold one.",
+        "gets": [
+          "TM42 Facade, from the boy south-west of the windmill"
+        ]
+      },
+      {
+        "area": "frost-cavern",
+        "gets": [
+          "Abomasite, from the Abomasnow on 3F after the battle"
+        ]
+      },
+      {
+        "battle": "mable-1"
+      },
+      {
+        "area": "route-17"
+      },
+      {
+        "place": "Anistar City",
+        "kind": "town",
+        "gets": [
+          "TM10 Hidden Power, from the man next to the clothing boutique",
+          "TM35 Flamethrower, from the Hex Maniac in the Pokémon Center between 11:00 and 18:00"
+        ]
+      },
+      {
+        "battle": "rival-anistar"
+      },
+      {
+        "battle": "olympia"
+      }
+    ]
+  },
+  {
+    "chapter": 8,
+    "stops": [
+      {
+        "place": "Lysandre Labs",
+        "kind": "landmark",
+        "note": "Enter through Lysandre Café in Lumiose City. The beds on the west side of B1F heal your team.",
+        "gets": [
+          "TM12 Taunt, from the Grunt in the room with the beds"
+        ]
+      },
+      {
+        "battle": "lysandre-1"
+      },
+      {
+        "battle": "aliana-2"
+      },
+      {
+        "battle": "celosia-2"
+      },
+      {
+        "battle": "bryony-2"
+      },
+      {
+        "battle": "mable-2"
+      },
+      {
+        "battle": "xerosic"
+      },
+      {
+        "place": "Team Flare Secret HQ",
+        "kind": "landmark",
+        "note": "Under the standing stones of Geosenge Town. You have to catch the level 60 Xerneas to go on, and it comes back if it faints."
+      },
+      {
+        "battle": "lysandre-2"
+      },
+      {
+        "battle": "lysandre-3"
+      },
+      {
+        "area": "route-18"
+      },
+      {
+        "area": "terminus-cave",
+        "gets": [
+          "TM30 Shadow Ball, at the bottom of the spiral pit on B2F"
+        ],
+        "optional": true
+      },
+      {
+        "area": "couriway-town",
+        "gets": [
+          "TM89 U-turn, from the old woman on the station platform"
+        ]
+      },
+      {
+        "battle": "sycamore-2"
+      },
+      {
+        "area": "route-19",
+        "gets": [
+          "HM05 Waterfall, from Shauna after the three battles on the bridge"
+        ]
+      },
+      {
+        "battle": "shauna-2"
+      },
+      {
+        "battle": "tierno-3"
+      },
+      {
+        "battle": "trevor-2"
+      },
+      {
+        "place": "Snowbelle City",
+        "kind": "town",
+        "note": "The right-hand Poké Mart clerk sells Life Orbs, Assault Vests, Flame Orbs and Toxic Orbs for ₽5,000 each, and the three Choice items for ₽10,000 each.",
+        "gets": [
+          "Bisharp at level 50, traded for a Jigglypuff in the north-west house"
+        ]
+      },
+      {
+        "area": "route-20"
+      },
+      {
+        "area": "pokemon-village",
+        "note": "Talk to Wulfric here to open his gym."
+      },
+      {
+        "battle": "wulfric"
+      }
+    ]
+  },
+  {
+    "chapter": 9,
+    "stops": [
+      {
+        "area": "route-22",
+        "note": "Go back with Surf and Waterfall for the flowers below the falls, where Deoxys is a 1% encounter.",
+        "gets": [
+          "TM26 Earthquake, past the three-boulder puzzle"
+        ],
+        "optional": true
+      },
+      {
+        "area": "route-21",
+        "optional": true
+      },
+      {
+        "area": "victory-road",
+        "note": "You need Surf and Strength to get through.",
+        "gets": [
+          "TM02 Dragon Claw, up the waterfall in the last outdoor stretch"
+        ]
+      },
+      {
+        "battle": "rival-victory-road"
+      },
+      {
+        "place": "Pokémon League",
+        "kind": "landmark",
+        "note": "You can't leave between battles, so stock up first."
+      },
+      {
+        "battle": "malva"
+      },
+      {
+        "battle": "siebold"
+      },
+      {
+        "battle": "drasna"
+      },
+      {
+        "battle": "wikstrom"
+      },
+      {
+        "battle": "diantha"
+      },
+      {
+        "battle": "az"
+      }
+    ]
+  }
+]

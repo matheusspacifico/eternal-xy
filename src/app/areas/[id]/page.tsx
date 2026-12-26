@@ -5,7 +5,10 @@ import { Suspense } from "react";
 import { describeLevels, EncounterTableView } from "@/components/area/encounter-table";
 import { PageLoading } from "@/components/page-loading";
 import { PlaceSign } from "@/components/place-sign";
-import { areas, battles, findArea } from "@/lib/data";
+import { areas, battles, findArea, getSpecies } from "@/lib/data";
+import { itemsIn } from "@/lib/data/items";
+import { specials } from "@/lib/data/specials";
+import { Sprite } from "@/components/pokemon-image";
 import { chapterLabel } from "@/lib/game/chapters";
 import type { Area } from "@/lib/game/model";
 
@@ -90,6 +93,9 @@ async function AreaById({ params }: Pick<Props, "params">) {
         </section>
       ))}
 
+      <SpecialsHere place={area.name} />
+      <ItemsHere place={area.name} />
+
       <nav aria-label="Other areas" className="mt-12 flex flex-wrap justify-between gap-4">
         {areas[order - 1] && <NeighbourLink area={areas[order - 1]!} label="Previous area" />}
         {areas[order + 1] && <NeighbourLink area={areas[order + 1]!} label="Next area" />}
@@ -104,5 +110,60 @@ function NeighbourLink({ area, label }: { area: Area; label: string }) {
       <span className="mb-1 block text-sm text-muted">{label}</span>
       <PlaceSign kind={area.kind} name={area.name} size="sm" />
     </Link>
+  );
+}
+
+/** Gifts, trades, one-time battles and ambushes, which no encounter table lists. */
+function SpecialsHere({ place }: { place: string }) {
+  const here = specials.filter((special) => special.place === place);
+  if (here.length === 0) return null;
+  return (
+    <section aria-labelledby="specials" className="mt-10">
+      <h2 id="specials" className="border-t-4 border-ink pt-3 text-2xl">
+        Other Pokémon here
+      </h2>
+      <ul className="mt-2 divide-y divide-line">
+        {here.map((special, i) => {
+          const { name, sprite } = getSpecies(special.species);
+          return (
+            <li key={i} className="flex items-center gap-3 py-2">
+              <Sprite id={sprite} className="size-12" />
+              <p>
+                <Link href={`/pokedex/${special.species}`} className="link font-bold">
+                  {name}
+                </Link>
+                {special.level && <>, level {special.level}</>}. {special.detail}
+                {special.chapter > 1 && (
+                  <span className="text-sm text-muted"> {chapterLabel(special.chapter)}.</span>
+                )}
+              </p>
+            </li>
+          );
+        })}
+      </ul>
+    </section>
+  );
+}
+
+function ItemsHere({ place }: { place: string }) {
+  const found = itemsIn(place);
+  if (found.length === 0) return null;
+  return (
+    <section aria-labelledby="items" className="mt-10">
+      <h2 id="items" className="border-t-4 border-ink pt-3 text-2xl">
+        Items here
+      </h2>
+      <ul className="mt-2 divide-y divide-line">
+        {found.map(({ item, detail, chapter }, i) => (
+          <li key={i} className="py-2">
+            <Link href={`/items#${item.id}`} className="link font-bold">
+              {item.name}
+            </Link>
+            . {detail}
+            {chapter && <span className="text-sm text-muted"> {chapterLabel(chapter)}.</span>}
+          </li>
+        ))}
+      </ul>
+    </section>
   );
 }

@@ -1,4 +1,4 @@
-import type { Item, ItemCategory, ItemSource } from "../../../src/lib/game/model.ts";
+import type { Item, ItemCategory, ItemSource, Move } from "../../../src/lib/game/model.ts";
 import { dex, slugify } from "../lib/dex.ts";
 import { FIELD_ITEMS } from "../lib/field-items.ts";
 import { accent } from "./moves.ts";
@@ -51,4 +51,32 @@ function categoryOf(id: string): ItemCategory {
   if (item.isBerry) return "berry";
   if (item.isGem) return "gem";
   return "held";
+}
+
+export interface CuratedMachine {
+  id: string;
+  sources: ItemSource[];
+}
+
+/** TMs and HMs as items: the move decides the name and effect, research decides the places. */
+export function buildMachines(
+  curated: CuratedMachine[],
+  machineMoves: Record<string, string>,
+  moves: Move[],
+): Item[] {
+  const missing = Object.keys(machineMoves).filter((id) => !curated.some((m) => m.id === id));
+  if (missing.length > 0) throw new Error(`No location for ${missing.join(", ")}`);
+
+  return curated.map(({ id, sources }) => {
+    const move = moves.find((m) => m.id === machineMoves[id]);
+    if (!move) throw new Error(`${id} teaches an unknown move`);
+    return {
+      id,
+      name: `${id.toUpperCase()} ${move.name}`,
+      category: "machine",
+      effect: move.effect,
+      sources,
+      note: null,
+    };
+  });
 }

@@ -1,0 +1,1259 @@
+[
+  {
+    "id": "tm01",
+    "sources": [
+      {
+        "place": "Route 5",
+        "detail": "Purple flower field in the north-west: grind the rail by the two Roller Skaters, then the next rail to the west. The rails are bent, so hit them at full skating speed.",
+        "chapter": 2,
+        "hack": false
+      }
+    ]
+  },
+  {
+    "id": "tm02",
+    "sources": [
+      {
+        "place": "Victory Road",
+        "detail": "Last outdoor area: Surf from the dock, climb the waterfall to the right, follow the stream north and land by Hiker Corwin; it is just north-east of him. Needs Surf, Strength and Waterfall.",
+        "chapter": 9,
+        "hack": false
+      }
+    ]
+  },
+  {
+    "id": "tm03",
+    "sources": [
+      {
+        "place": "Victory Road",
+        "detail": "Tiny side cave: in the second cave break the rock south of Black Belt Ander, cross the stepping stones in the south-east and follow the path outside. Needs Surf and Rock Smash.",
+        "chapter": 9,
+        "hack": false
+      }
+    ]
+  },
+  {
+    "id": "tm04",
+    "sources": [
+      {
+        "place": "Anistar City",
+        "detail": "Prize for beating Olympia.",
+        "chapter": 8,
+        "hack": false
+      }
+    ]
+  },
+  {
+    "id": "tm05",
+    "sources": [
+      {
+        "place": "Santalune City",
+        "detail": "Pokémon Center, right-hand Poké Mart clerk, ₽7,500.",
+        "chapter": 1,
+        "hack": true
+      },
+      {
+        "place": "Kiloude City",
+        "detail": "Battle Maison prize counter, 24 BP.",
+        "chapter": 10,
+        "hack": false
+      }
+    ]
+  },
+  {
+    "id": "tm06",
+    "sources": [
+      {
+        "place": "Route 14",
+        "detail": "Hex Maniac staring at the swamp near the Laverre City end; she does not battle, just talk to her.",
+        "chapter": 6,
+        "hack": false
+      }
+    ]
+  },
+  {
+    "id": "tm07",
+    "sources": [
+      {
+        "place": "Shalour City",
+        "detail": "Pokémon Center, right-hand Poké Mart clerk, ₽50,000.",
+        "chapter": 3,
+        "hack": false
+      }
+    ]
+  },
+  {
+    "id": "tm08",
+    "sources": [
+      {
+        "place": "Snowbelle City",
+        "detail": "Left of the two houses north of the Pokémon Center: Battle Girl in the middle room upstairs.",
+        "chapter": 8,
+        "hack": false
+      }
+    ]
+  },
+  {
+    "id": "tm09",
+    "sources": [
+      {
+        "place": "Route 6",
+        "detail": "South-west end of the eastern tall-grass section. Walk in from Parfum Palace's right-hand exit and pick it up just before the one-way ledge back to the main path.",
+        "chapter": 2,
+        "hack": false
+      }
+    ]
+  },
+  {
+    "id": "tm10",
+    "sources": [
+      {
+        "place": "Anistar City",
+        "detail": "House next to the clothing boutique, east of the Pokémon Center: man inside. He also tells you the Hidden Power type of your Pokémon.",
+        "chapter": 7,
+        "hack": false
+      }
+    ]
+  },
+  {
+    "id": "tm11",
+    "sources": [
+      {
+        "place": "Lumiose City",
+        "detail": "South Boulevard Pokémon Center, right-hand Poké Mart clerk, ₽50,000.",
+        "chapter": 2,
+        "hack": false
+      }
+    ]
+  },
+  {
+    "id": "tm12",
+    "sources": [
+      {
+        "place": "Lysandre Labs",
+        "detail": "B1F, in the room with the beds on the west side: the Team Flare Grunt by the door gives it to you.",
+        "chapter": 8,
+        "hack": false
+      }
+    ]
+  },
+  {
+    "id": "tm13",
+    "sources": [
+      {
+        "place": "Snowbelle City",
+        "detail": "Prize for beating Wulfric.",
+        "chapter": 9,
+        "hack": false
+      }
+    ]
+  },
+  {
+    "id": "tm14",
+    "sources": [
+      {
+        "place": "Laverre City",
+        "detail": "Pokémon Center, right-hand Poké Mart clerk, ₽70,000.",
+        "chapter": 6,
+        "hack": true
+      }
+    ]
+  },
+  {
+    "id": "tm15",
+    "sources": [
+      {
+        "place": "Laverre City",
+        "detail": "Pokémon Center, right-hand Poké Mart clerk, ₽90,000.",
+        "chapter": 6,
+        "hack": true
+      }
+    ]
+  },
+  {
+    "id": "tm16",
+    "sources": [
+      {
+        "place": "Santalune City",
+        "detail": "Pokémon Center, right-hand Poké Mart clerk, ₽30,000.",
+        "chapter": 1,
+        "hack": true
+      },
+      {
+        "place": "Kiloude City",
+        "detail": "Pokémon Center, right-hand Poké Mart clerk, ₽30,000.",
+        "chapter": 10,
+        "hack": false
+      }
+    ]
+  },
+  {
+    "id": "tm17",
+    "sources": [
+      {
+        "place": "Parfum Palace",
+        "detail": "The butler gives it to you on the second-floor balcony, right after the fireworks.",
+        "chapter": 2,
+        "hack": false
+      }
+    ]
+  },
+  {
+    "id": "tm18",
+    "sources": [
+      {
+        "place": "Lumiose City",
+        "detail": "South Boulevard Pokémon Center, right-hand Poké Mart clerk, ₽50,000.",
+        "chapter": 2,
+        "hack": false
+      }
+    ]
+  },
+  {
+    "id": "tm19",
+    "sources": [
+      {
+        "place": "Route 8",
+        "detail": "Patch of shallow water off the coast, near Cyllage City; Swimmer Estaban circles it. Needs Surf.",
+        "chapter": 4,
+        "hack": false
+      }
+    ]
+  },
+  {
+    "id": "tm20",
+    "sources": [
+      {
+        "place": "Shalour City",
+        "detail": "Pokémon Center, right-hand Poké Mart clerk, ₽30,000.",
+        "chapter": 3,
+        "hack": false
+      }
+    ]
+  },
+  {
+    "id": "tm21",
+    "sources": [
+      {
+        "place": "Connecting Cave",
+        "detail": "North branch, entered from Cyllage City: walk south, then east, to the Backpacker on the near side of the second boulder.",
+        "chapter": 2,
+        "hack": false
+      }
+    ]
+  },
+  {
+    "id": "tm22",
+    "sources": [
+      {
+        "place": "Route 21",
+        "detail": "South-west area below the Victory Road gate, at the end of the five-boulder puzzle. Needs Cut, Strength and Surf.",
+        "chapter": 9,
+        "hack": false
+      }
+    ]
+  },
+  {
+    "id": "tm23",
+    "sources": [
+      {
+        "place": "Santalune City",
+        "detail": "Pokémon Center, right-hand Poké Mart clerk, ₽7,500.",
+        "chapter": 1,
+        "hack": true
+      },
+      {
+        "place": "Kiloude City",
+        "detail": "Battle Maison prize counter, 32 BP.",
+        "chapter": 10,
+        "hack": false
+      }
+    ]
+  },
+  {
+    "id": "tm24",
+    "sources": [
+      {
+        "place": "Lumiose City",
+        "detail": "Prize for beating Clemont.",
+        "chapter": 6,
+        "hack": false
+      }
+    ]
+  },
+  {
+    "id": "tm25",
+    "sources": [
+      {
+        "place": "Laverre City",
+        "detail": "Pokémon Center, right-hand Poké Mart clerk, ₽70,000.",
+        "chapter": 6,
+        "hack": true
+      }
+    ]
+  },
+  {
+    "id": "tm26",
+    "sources": [
+      {
+        "place": "Route 22",
+        "detail": "Near the Victory Road end: Surf, go down the waterfall, then solve the three-boulder puzzle south of the Chamber of Emptiness. Needs Surf, Waterfall and Strength.",
+        "chapter": 9,
+        "hack": false
+      }
+    ]
+  },
+  {
+    "id": "tm27",
+    "sources": [
+      {
+        "place": "Route 4",
+        "detail": "Gatehouse at the north end, on the way into Lumiose City: Dexio hands it to you automatically.",
+        "chapter": 2,
+        "hack": false
+      }
+    ]
+  },
+  {
+    "id": "tm28",
+    "sources": [
+      {
+        "place": "Shalour City",
+        "detail": "Pokémon Center, right-hand Poké Mart clerk, ₽10,000.",
+        "chapter": 3,
+        "hack": false
+      }
+    ]
+  },
+  {
+    "id": "tm29",
+    "sources": [
+      {
+        "place": "Pokémon Village",
+        "detail": "North-west corner: Surf up the western stream, climb the waterfall and look in the flowers on the left. Needs Surf and Waterfall.",
+        "chapter": 9,
+        "hack": false
+      }
+    ]
+  },
+  {
+    "id": "tm30",
+    "sources": [
+      {
+        "place": "Terminus Cave",
+        "detail": "B2F, two levels below the entrance: bottom of the spiral pit with the mine cart. From Black Belt Ricardo go south, then north-west at the junction. Needs Rock Smash.",
+        "chapter": 8,
+        "hack": false
+      }
+    ]
+  },
+  {
+    "id": "tm31",
+    "sources": [
+      {
+        "place": "Terminus Cave",
+        "detail": "Separate small room: enter by the right-hand mineshaft on the raised tracks of Route 18. It does not connect to the main cave.",
+        "chapter": 8,
+        "hack": false
+      }
+    ]
+  },
+  {
+    "id": "tm32",
+    "sources": [
+      {
+        "place": "Anistar City",
+        "detail": "Pokémon Center: Hex Maniac by the bookshelf, if you talk to her between 04:00 and 10:59 (morning). One TM per day.",
+        "chapter": 7,
+        "hack": false
+      }
+    ]
+  },
+  {
+    "id": "tm33",
+    "sources": [
+      {
+        "place": "Santalune City",
+        "detail": "Pokémon Center, right-hand Poké Mart clerk, ₽30,000.",
+        "chapter": 1,
+        "hack": true
+      },
+      {
+        "place": "Kiloude City",
+        "detail": "Pokémon Center, right-hand Poké Mart clerk, ₽30,000.",
+        "chapter": 10,
+        "hack": false
+      }
+    ]
+  },
+  {
+    "id": "tm34",
+    "sources": [
+      {
+        "place": "Anistar City",
+        "detail": "Pokémon Center, right-hand Poké Mart clerk, ₽30,000.",
+        "chapter": 7,
+        "hack": true
+      },
+      {
+        "place": "Kiloude City",
+        "detail": "Battle Maison prize counter, 32 BP.",
+        "chapter": 10,
+        "hack": false
+      }
+    ]
+  },
+  {
+    "id": "tm35",
+    "sources": [
+      {
+        "place": "Anistar City",
+        "detail": "Pokémon Center: Hex Maniac by the bookshelf, if you talk to her between 11:00 and 17:59 (day). One TM per day.",
+        "chapter": 7,
+        "hack": false
+      }
+    ]
+  },
+  {
+    "id": "tm36",
+    "sources": [
+      {
+        "place": "Route 19",
+        "detail": "Ledge you can see from the north gate, reached the long way round: down the west stairs, Surf through the swamp, up the far stairs, east over the bridge, then up the stairs to the south. Needs Surf.",
+        "chapter": 8,
+        "hack": false
+      }
+    ]
+  },
+  {
+    "id": "tm37",
+    "sources": [
+      {
+        "place": "Shalour City",
+        "detail": "Pokémon Center, right-hand Poké Mart clerk, ₽50,000.",
+        "chapter": 3,
+        "hack": false
+      }
+    ]
+  },
+  {
+    "id": "tm38",
+    "sources": [
+      {
+        "place": "Laverre City",
+        "detail": "Pokémon Center, right-hand Poké Mart clerk, ₽70,000.",
+        "chapter": 6,
+        "hack": true
+      }
+    ]
+  },
+  {
+    "id": "tm39",
+    "sources": [
+      {
+        "place": "Cyllage City",
+        "detail": "Prize for beating Grant.",
+        "chapter": 3,
+        "hack": false
+      }
+    ]
+  },
+  {
+    "id": "tm40",
+    "sources": [
+      {
+        "place": "Connecting Cave",
+        "detail": "Just inside the Cyllage City entrance: push the first boulder right into its hole. Needs Strength.",
+        "chapter": 3,
+        "hack": false
+      }
+    ]
+  },
+  {
+    "id": "tm41",
+    "sources": [
+      {
+        "place": "Laverre City",
+        "detail": "Boy looking at the mushrooms just inside the south entrance.",
+        "chapter": 6,
+        "hack": false
+      }
+    ]
+  },
+  {
+    "id": "tm42",
+    "sources": [
+      {
+        "place": "Dendemille Town",
+        "detail": "House just south-west of the windmill: boy inside.",
+        "chapter": 7,
+        "hack": false
+      }
+    ]
+  },
+  {
+    "id": "tm43",
+    "sources": [
+      {
+        "place": "Kalos Power Plant",
+        "detail": "Small staff room near the entrance: the worker beside the door. Come back after clearing out Team Flare.",
+        "chapter": 5,
+        "hack": false
+      }
+    ]
+  },
+  {
+    "id": "tm44",
+    "sources": [
+      {
+        "place": "Cyllage City",
+        "detail": "Hotel Cyllage lobby: man at the table on the left.",
+        "chapter": 2,
+        "hack": false
+      }
+    ]
+  },
+  {
+    "id": "tm45",
+    "sources": [
+      {
+        "place": "Route 12",
+        "detail": "Baa de Mer Ranch: girl in the farmhouse on the west side.",
+        "chapter": 4,
+        "hack": false
+      }
+    ]
+  },
+  {
+    "id": "tm46",
+    "sources": [
+      {
+        "place": "Camphrier Town",
+        "detail": "Cassius's house by the Route 5 entrance: girl next to the server racks.",
+        "chapter": 2,
+        "hack": false
+      }
+    ]
+  },
+  {
+    "id": "tm47",
+    "sources": [
+      {
+        "place": "Tower of Mastery",
+        "detail": "Third room up the ramp: the man with purple hair. You can only climb the tower after beating Korrina.",
+        "chapter": 4,
+        "hack": false
+      }
+    ]
+  },
+  {
+    "id": "tm48",
+    "sources": [
+      {
+        "place": "Santalune City",
+        "detail": "Pokémon Center, right-hand Poké Mart clerk, ₽7,500.",
+        "chapter": 1,
+        "hack": true
+      },
+      {
+        "place": "Kiloude City",
+        "detail": "Battle Maison prize counter, 16 BP.",
+        "chapter": 10,
+        "hack": false
+      }
+    ]
+  },
+  {
+    "id": "tm49",
+    "sources": [
+      {
+        "place": "Lumiose City",
+        "detail": "Hotel Richissime on North Boulevard, 5F, right-hand suite: the girl in the bathroom.",
+        "chapter": 5,
+        "hack": false
+      }
+    ]
+  },
+  {
+    "id": "tm50",
+    "sources": [
+      {
+        "place": "Anistar City",
+        "detail": "Pokémon Center, right-hand Poké Mart clerk, ₽50,000.",
+        "chapter": 7,
+        "hack": true
+      },
+      {
+        "place": "Kiloude City",
+        "detail": "Pokémon Center, right-hand Poké Mart clerk, ₽80,000.",
+        "chapter": 10,
+        "hack": false
+      }
+    ]
+  },
+  {
+    "id": "tm51",
+    "sources": [
+      {
+        "place": "Lumiose City",
+        "detail": "North Boulevard Pokémon Center, right-hand Poké Mart clerk, ₽10,000.",
+        "chapter": 5,
+        "hack": true
+      },
+      {
+        "place": "Kiloude City",
+        "detail": "Battle Maison prize counter, 32 BP.",
+        "chapter": 10,
+        "hack": false
+      }
+    ]
+  },
+  {
+    "id": "tm52",
+    "sources": [
+      {
+        "place": "Laverre City",
+        "detail": "Pokémon Center, right-hand Poké Mart clerk, ₽70,000.",
+        "chapter": 6,
+        "hack": true
+      }
+    ]
+  },
+  {
+    "id": "tm53",
+    "sources": [
+      {
+        "place": "Route 20",
+        "detail": "Western clearing with Hex Maniac Desdemona: from the Pokémon Village entrance go east, west, south, then west past the thorny tree by the stairs. Needs Cut.",
+        "chapter": 8,
+        "hack": false
+      }
+    ]
+  },
+  {
+    "id": "tm54",
+    "sources": [
+      {
+        "place": "Lumiose City",
+        "detail": "Sycamore Pokémon Lab, 3F: the scientist by the bookshelf on the right, once you have met 20 Pokémon from the Central Kalos Pokédex.",
+        "chapter": 2,
+        "hack": false
+      }
+    ]
+  },
+  {
+    "id": "tm55",
+    "sources": [
+      {
+        "place": "Couriway Town",
+        "detail": "Hotel Couriway lobby: answer the question of the girl to the right of the desk. She asks what Skrelp disguises itself as; the answer is Kelp.",
+        "chapter": 8,
+        "hack": false
+      }
+    ]
+  },
+  {
+    "id": "tm56",
+    "sources": [
+      {
+        "place": "Lost Hotel",
+        "detail": "South half (enter from the ruins on Route 16): Roller Skater at the far west end of the hall. Needs Strength.",
+        "chapter": 7,
+        "hack": false
+      }
+    ]
+  },
+  {
+    "id": "tm57",
+    "sources": [
+      {
+        "place": "Route 13",
+        "detail": "Far west: grind the rail west of the north gate and the next one north of it, smash the rock and follow the narrow path to its end. Needs Rock Smash. Wait for the wind to drop before you take the rails.",
+        "chapter": 5,
+        "hack": false
+      }
+    ]
+  },
+  {
+    "id": "tm58",
+    "sources": [
+      {
+        "place": "Santalune City",
+        "detail": "Pokémon Center, right-hand Poké Mart clerk, ₽7,500.",
+        "chapter": 1,
+        "hack": true
+      },
+      {
+        "place": "Kiloude City",
+        "detail": "Left house in the north-west corner of the city: girl at the table.",
+        "chapter": 10,
+        "hack": false
+      }
+    ]
+  },
+  {
+    "id": "tm59",
+    "sources": [
+      {
+        "place": "Santalune City",
+        "detail": "Pokémon Center, right-hand Poké Mart clerk, ₽7,500.",
+        "chapter": 1,
+        "hack": true
+      },
+      {
+        "place": "Kiloude City",
+        "detail": "Battle Maison prize counter, 16 BP.",
+        "chapter": 10,
+        "hack": false
+      }
+    ]
+  },
+  {
+    "id": "tm60",
+    "sources": [
+      {
+        "place": "Santalune City",
+        "detail": "Pokémon Center, right-hand Poké Mart clerk, ₽7,500.",
+        "chapter": 1,
+        "hack": true
+      },
+      {
+        "place": "Kiloude City",
+        "detail": "Battle Maison prize counter, 24 BP.",
+        "chapter": 10,
+        "hack": false
+      }
+    ]
+  },
+  {
+    "id": "tm61",
+    "sources": [
+      {
+        "place": "Route 14",
+        "detail": "North-east corner: cut the thorny tree just south of Fairy Tale Girl Imogen and follow the path. Needs Cut.",
+        "chapter": 6,
+        "hack": false
+      }
+    ]
+  },
+  {
+    "id": "tm62",
+    "sources": [
+      {
+        "place": "Coumarine City",
+        "detail": "Seaside (lower) area, on the cape west of the Hotel Coumarine: a girl there runs a daily \"which move is this?\" quiz and hands over the TM if you are right. Quiz clue: massive damage when the user holds no item.",
+        "chapter": 4,
+        "hack": false
+      }
+    ]
+  },
+  {
+    "id": "tm63",
+    "sources": [
+      {
+        "place": "Coumarine City",
+        "detail": "Seaside (lower) area, on the cape west of the Hotel Coumarine: a girl there runs a daily \"which move is this?\" quiz and hands over the TM if you are right. Quiz clue: stops the target using its held item.",
+        "chapter": 4,
+        "hack": false
+      }
+    ]
+  },
+  {
+    "id": "tm64",
+    "sources": [
+      {
+        "place": "Anistar City",
+        "detail": "Pokémon Center, right-hand Poké Mart clerk, ₽50,000.",
+        "chapter": 7,
+        "hack": true
+      },
+      {
+        "place": "Kiloude City",
+        "detail": "Battle Maison prize counter, 48 BP.",
+        "chapter": 10,
+        "hack": false
+      }
+    ]
+  },
+  {
+    "id": "tm65",
+    "sources": [
+      {
+        "place": "Glittering Cave",
+        "detail": "First stretch of tunnels: turn left at the third fork; it lies at the dead end behind a shadow encounter.",
+        "chapter": 2,
+        "hack": false
+      }
+    ]
+  },
+  {
+    "id": "tm66",
+    "sources": [
+      {
+        "place": "Geosenge Town",
+        "detail": "Pokémon Center: man in a suit by the fitting room.",
+        "chapter": 3,
+        "hack": false
+      }
+    ]
+  },
+  {
+    "id": "tm67",
+    "sources": [
+      {
+        "place": "Kiloude City",
+        "detail": "Battle Maison prize counter, 48 BP.",
+        "chapter": 10,
+        "hack": false
+      }
+    ]
+  },
+  {
+    "id": "tm68",
+    "sources": [
+      {
+        "place": "Laverre City",
+        "detail": "Pokémon Center, right-hand Poké Mart clerk, ₽90,000.",
+        "chapter": 6,
+        "hack": true
+      },
+      {
+        "place": "Kiloude City",
+        "detail": "Pokémon Center, right-hand Poké Mart clerk, ₽90,000.",
+        "chapter": 10,
+        "hack": false
+      }
+    ]
+  },
+  {
+    "id": "tm69",
+    "sources": [
+      {
+        "place": "Route 11",
+        "detail": "Near the start: slip past the crystal left of the stairs, cut the thorny tree, go north and slide down the dirt slope. Needs Cut.",
+        "chapter": 3,
+        "hack": false
+      }
+    ]
+  },
+  {
+    "id": "tm70",
+    "sources": [
+      {
+        "place": "Reflection Cave",
+        "detail": "B1F: Tierno gives it to you on the main path.",
+        "chapter": 3,
+        "hack": false
+      }
+    ]
+  },
+  {
+    "id": "tm71",
+    "sources": [
+      {
+        "place": "Frost Cavern",
+        "detail": "Outside, not in the cave: go down the waterfall to the west, Surf east under the bridge to the far end, then take the path south. Needs Surf and Waterfall.",
+        "chapter": 9,
+        "hack": false
+      }
+    ]
+  },
+  {
+    "id": "tm72",
+    "sources": [
+      {
+        "place": "Lumiose City",
+        "detail": "North Boulevard Pokémon Center, right-hand Poké Mart clerk, ₽10,000.",
+        "chapter": 5,
+        "hack": true
+      },
+      {
+        "place": "Kiloude City",
+        "detail": "Battle Maison prize counter, 48 BP.",
+        "chapter": 10,
+        "hack": false
+      }
+    ]
+  },
+  {
+    "id": "tm73",
+    "sources": [
+      {
+        "place": "Route 10",
+        "detail": "Just north of the Cyllage City end: push one boulder aside, then solve the boulder puzzle behind it. Needs Strength. Puzzle boulder: down 2, right 3, up 2, right 3, up 1, then right until it drops.",
+        "chapter": 3,
+        "hack": false
+      }
+    ]
+  },
+  {
+    "id": "tm74",
+    "sources": [
+      {
+        "place": "Reflection Cave",
+        "detail": "B2F: walk west along the long mirror wall; the doorway opposite only shows in the reflection.",
+        "chapter": 3,
+        "hack": false
+      }
+    ]
+  },
+  {
+    "id": "tm75",
+    "sources": [
+      {
+        "place": "Lumiose City",
+        "detail": "South Boulevard Pokémon Center, right-hand Poké Mart clerk, ₽10,000.",
+        "chapter": 2,
+        "hack": false
+      }
+    ]
+  },
+  {
+    "id": "tm76",
+    "sources": [
+      {
+        "place": "Lumiose City",
+        "detail": "South Boulevard Pokémon Center, right-hand Poké Mart clerk, ₽10,000.",
+        "chapter": 2,
+        "hack": false
+      }
+    ]
+  },
+  {
+    "id": "tm77",
+    "sources": [
+      {
+        "place": "Anistar City",
+        "detail": "Pokémon Center: Hex Maniac by the bookshelf, if you talk to her between 18:00 and 19:59 (evening). One TM per day.",
+        "chapter": 7,
+        "hack": false
+      }
+    ]
+  },
+  {
+    "id": "tm78",
+    "sources": [
+      {
+        "place": "Lumiose City",
+        "detail": "South Boulevard Pokémon Center, right-hand Poké Mart clerk, ₽10,000.",
+        "chapter": 2,
+        "hack": false
+      }
+    ]
+  },
+  {
+    "id": "tm79",
+    "sources": [
+      {
+        "place": "Frost Cavern",
+        "detail": "2F, small ice-puzzle room that you can only reach from 3F: take the stairs down past Battle Girl Gabrielle. Slide east along the top edge, south, diagonally north-west, then south.",
+        "chapter": 7,
+        "hack": false
+      }
+    ]
+  },
+  {
+    "id": "tm80",
+    "sources": [
+      {
+        "place": "Couriway Town",
+        "detail": "Top of the waterfall in the south-east of town, near the hotel. Needs Surf and Waterfall.",
+        "chapter": 9,
+        "hack": false
+      }
+    ]
+  },
+  {
+    "id": "tm81",
+    "sources": [
+      {
+        "place": "Azure Bay",
+        "detail": "Large grassy island in the south-west: land from its west side and go to the southern end, below the grass. Needs Surf.",
+        "chapter": 4,
+        "hack": false
+      }
+    ]
+  },
+  {
+    "id": "tm82",
+    "sources": [
+      {
+        "place": "Lumiose City",
+        "detail": "Lumiose Museum on North Boulevard, ground floor, left side: the man with purple hair.",
+        "chapter": 5,
+        "hack": false
+      }
+    ]
+  },
+  {
+    "id": "tm83",
+    "sources": [
+      {
+        "place": "Santalune City",
+        "detail": "Prize for beating Viola.",
+        "chapter": 2,
+        "hack": false
+      }
+    ]
+  },
+  {
+    "id": "tm84",
+    "sources": [
+      {
+        "place": "Shalour City",
+        "detail": "Pokémon Center, right-hand Poké Mart clerk, ₽10,000.",
+        "chapter": 3,
+        "hack": false
+      }
+    ]
+  },
+  {
+    "id": "tm85",
+    "sources": [
+      {
+        "place": "Kiloude City",
+        "detail": "Battle Maison prize counter, 48 BP.",
+        "chapter": 10,
+        "hack": false
+      }
+    ]
+  },
+  {
+    "id": "tm86",
+    "sources": [
+      {
+        "place": "Coumarine City",
+        "detail": "Prize for beating Ramos.",
+        "chapter": 5,
+        "hack": false
+      }
+    ]
+  },
+  {
+    "id": "tm87",
+    "sources": [
+      {
+        "place": "Lumiose City",
+        "detail": "North Boulevard Pokémon Center, right-hand Poké Mart clerk, ₽10,000.",
+        "chapter": 5,
+        "hack": true
+      },
+      {
+        "place": "Kiloude City",
+        "detail": "Battle Maison prize counter, 24 BP.",
+        "chapter": 10,
+        "hack": false
+      }
+    ]
+  },
+  {
+    "id": "tm88",
+    "sources": [
+      {
+        "place": "Cyllage City",
+        "detail": "Hotel Cyllage lobby: woman in the orange beret, same table as the TM44 man.",
+        "chapter": 2,
+        "hack": false
+      }
+    ]
+  },
+  {
+    "id": "tm89",
+    "sources": [
+      {
+        "place": "Couriway Town",
+        "detail": "Train station platform, up the stairs by the Pokémon Center: old woman.",
+        "chapter": 8,
+        "hack": false
+      }
+    ]
+  },
+  {
+    "id": "tm90",
+    "sources": [
+      {
+        "place": "Anistar City",
+        "detail": "Pokémon Center: Hex Maniac by the bookshelf, if you talk to her between 20:00 and 03:59 (night). One TM per day.",
+        "chapter": 7,
+        "hack": false
+      }
+    ]
+  },
+  {
+    "id": "tm91",
+    "sources": [
+      {
+        "place": "Anistar City",
+        "detail": "Pokémon Center, right-hand Poké Mart clerk, ₽30,000.",
+        "chapter": 7,
+        "hack": true
+      },
+      {
+        "place": "Kiloude City",
+        "detail": "House in the south-east, east of the Pokémon Center: little girl upstairs.",
+        "chapter": 10,
+        "hack": false
+      }
+    ]
+  },
+  {
+    "id": "tm92",
+    "sources": [
+      {
+        "place": "Coumarine City",
+        "detail": "Seaside (lower) area, on the cape west of the Hotel Coumarine: a girl there runs a daily \"which move is this?\" quiz and hands over the TM if you are right. Quiz clue: slower Pokémon move first for five turns.",
+        "chapter": 4,
+        "hack": false
+      }
+    ]
+  },
+  {
+    "id": "tm93",
+    "sources": [
+      {
+        "place": "Anistar City",
+        "detail": "Pokémon Center, right-hand Poké Mart clerk, ₽30,000.",
+        "chapter": 7,
+        "hack": true
+      },
+      {
+        "place": "Kiloude City",
+        "detail": "Pokémon Center, right-hand Poké Mart clerk, ₽50,000.",
+        "chapter": 10,
+        "hack": false
+      }
+    ]
+  },
+  {
+    "id": "tm94",
+    "sources": [
+      {
+        "place": "Ambrette Town",
+        "detail": "Woman standing outside, between the Pokémon Center and the aquarium.",
+        "chapter": 2,
+        "hack": false
+      }
+    ]
+  },
+  {
+    "id": "tm95",
+    "sources": [
+      {
+        "place": "Lost Hotel",
+        "detail": "North half (enter from Route 15): get past the Punk Guy guarding \"Boss\", then break the cracked wall to the east. Needs Rock Smash. Learn the backflip and the 360 (roller-skate tricks) in Lumiose City first. Backflip: Roller Skater on North Boulevard near Hotel Richissime. 360: skater at the back of Café Rouleau on Estival Avenue.",
+        "chapter": 7,
+        "hack": false
+      }
+    ]
+  },
+  {
+    "id": "tm96",
+    "sources": [
+      {
+        "place": "Ambrette Town",
+        "detail": "Hotel Ambrette lobby: girl on the right.",
+        "chapter": 2,
+        "hack": false
+      }
+    ]
+  },
+  {
+    "id": "tm97",
+    "sources": [
+      {
+        "place": "Route 15",
+        "detail": "Ledge by the upper stream, only reachable from Route 16: a little east of the fishing shack go north past the yellow flowers near Fairy Tale Girl Alice, cut the tree, Surf, climb the waterfall and follow the stream. Needs Cut, Surf and Waterfall.",
+        "chapter": 9,
+        "hack": false
+      }
+    ]
+  },
+  {
+    "id": "tm98",
+    "sources": [
+      {
+        "place": "Shalour City",
+        "detail": "Prize for beating Korrina.",
+        "chapter": 4,
+        "hack": false
+      }
+    ]
+  },
+  {
+    "id": "tm99",
+    "sources": [
+      {
+        "place": "Laverre City",
+        "detail": "Prize for beating Valerie.",
+        "chapter": 7,
+        "hack": false
+      }
+    ]
+  },
+  {
+    "id": "tm100",
+    "sources": [
+      {
+        "place": "Coumarine City",
+        "detail": "Seaside (lower) area, on the cape west of the Hotel Coumarine: a girl there runs a daily \"which move is this?\" quiz and hands over the TM if you are right. The clue is a draining attack that restores half the damage dealt.",
+        "chapter": 4,
+        "hack": false
+      }
+    ]
+  },
+  {
+    "id": "hm01",
+    "sources": [
+      {
+        "place": "Parfum Palace",
+        "detail": "Inside the south-west hedge maze of the palace garden. You can use it right away, thanks to the Bug Badge.",
+        "chapter": 2,
+        "hack": false
+      }
+    ]
+  },
+  {
+    "id": "hm02",
+    "sources": [
+      {
+        "place": "Coumarine City",
+        "detail": "Professor Sycamore gives it to you in Seaside Station, the lower monorail station. It needs the Plant Badge to work outside battle.",
+        "chapter": 4,
+        "hack": false
+      }
+    ]
+  },
+  {
+    "id": "hm03",
+    "sources": [
+      {
+        "place": "Shalour City",
+        "detail": "Your rival gives it to you on the way to Route 12, after the Tower of Mastery. You can use it right away, thanks to the Rumble Badge.",
+        "chapter": 4,
+        "hack": false
+      }
+    ]
+  },
+  {
+    "id": "hm04",
+    "sources": [
+      {
+        "place": "Cyllage City",
+        "detail": "Grant gives it to you on the paved hill below his gym. It needs the Cliff Badge to work outside battle.",
+        "chapter": 2,
+        "hack": false
+      }
+    ]
+  },
+  {
+    "id": "hm05",
+    "sources": [
+      {
+        "place": "Route 19",
+        "detail": "Shauna gives it to you on the suspension bridge, after the three battles there. It needs the Iceberg Badge to work outside battle.",
+        "chapter": 8,
+        "hack": false
+      }
+    ]
+  }
+]
