@@ -8,6 +8,9 @@
 :root {
   color-scheme: light dark;
 
+  /* How much of the screen the sticky header covers. */
+  --header-height: 6.3rem;
+
   --ground: light-dark(#e9eef3, #0e1722);
   --panel: light-dark(#ffffff, #172434);
   --sunken: light-dark(#dde5ed, #0a111a);
@@ -67,8 +70,7 @@
   html {
     /* Faune sits a little small for its size, so the base is 17px. */
     font-size: 106.25%;
-    /* The sticky header is 6.3rem high. */
-    scroll-padding-top: 7rem;
+    scroll-padding-top: calc(var(--header-height) + 0.7rem);
   }
 
   body {

@@ -11,11 +11,11 @@ interface Cell {
   defending: TypeName;
 }
 
-/** The whole 18 by 18 chart. Pointing at a cell spells it out in words. */
+/** The whole 18 by 18 chart. Pointing at a cell, or tapping it, spells it out in words. */
 export function TypeMatrix() {
   const [cell, setCell] = useState<Cell | null>(null);
 
-  const read = (event: React.PointerEvent) => {
+  const read = (event: React.SyntheticEvent) => {
     const { attacking, defending } =
       (event.target as HTMLElement).closest<HTMLElement>("[data-attacking]")?.dataset ?? {};
     setCell(attacking && defending ? ({ attacking, defending } as Cell) : null);
@@ -23,7 +23,10 @@ export function TypeMatrix() {
 
   return (
     <div>
-      <p aria-hidden="true" className="mb-2 min-h-6">
+      <p
+        aria-hidden="true"
+        className="sticky top-(--header-height) z-20 bg-ground py-1.5 max-md:min-h-15"
+      >
         {cell ? (
           <>
             <b>{cell.attacking}</b> moves do{" "}
@@ -33,14 +36,22 @@ export function TypeMatrix() {
         ) : (
           <span className="text-muted">
             Rows attack, columns defend. Empty cells are normal damage.
+            <span className="md:hidden"> Scroll sideways for the rest.</span>
           </span>
         )}
       </p>
       {/* "relative" keeps the screen-reader labels inside the scroll area. */}
-      <div className="relative overflow-x-auto rounded-xl bg-panel p-2 sm:p-3">
+      <div
+        role="region"
+        aria-label="Type chart"
+        tabIndex={0}
+        className="relative overflow-x-auto rounded-xl bg-panel py-2 pr-2 sm:py-3 sm:pr-3"
+      >
         <table
-          onPointerOver={read}
-          onPointerLeave={() => setCell(null)}
+          // A finger can't point, and it scrolls the chart too, so only a tap picks a cell.
+          onPointerOver={(event) => event.pointerType === "mouse" && read(event)}
+          onPointerLeave={(event) => event.pointerType === "mouse" && setCell(null)}
+          onClick={read}
           className="tnum mx-auto border-separate border-spacing-0.5 text-sm"
         >
           <caption className="sr-only">
@@ -55,7 +66,7 @@ export function TypeMatrix() {
                   <span
                     style={typeStyle(type)}
                     className={cn(
-                      "flex h-24 w-9 items-center justify-between rounded-t-md px-1 py-2 [writing-mode:sideways-lr]",
+                      "flex h-24 w-9 items-center justify-between rounded-t-md px-1 py-2 [writing-mode:sideways-lr] sm:max-lg:w-7",
                       cell?.defending === type && "ring-3 ring-ink",
                     )}
                   >
@@ -69,7 +80,7 @@ export function TypeMatrix() {
           <tbody>
             {TYPES.map((attacking) => (
               <tr key={attacking}>
-                <th scope="row" className="sticky left-0 z-10 bg-panel pr-1 text-left">
+                <th scope="row" className="sticky left-0 z-10 bg-panel pr-1 pl-2 text-left sm:pl-3">
                   <TypeChip
                     type={attacking}
                     size="sm"
@@ -86,7 +97,7 @@ export function TypeMatrix() {
                       data-defending={defending}
                       style={heatStyle(value)}
                       className={cn(
-                        "size-9 rounded-[0.2em] p-0 text-center font-bold",
+                        "size-9 rounded-[0.2em] p-0 text-center font-bold sm:max-lg:size-7",
                         value === 1 && (inLine ? "bg-sunken" : "bg-ground/50"),
                       )}
                     >
