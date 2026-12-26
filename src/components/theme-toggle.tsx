@@ -2,13 +2,15 @@
 
 import { useSyncExternalStore } from "react";
 
-export const THEME_KEY = "eternal-x-theme";
+type Theme = "light" | "dark";
 
-/** Runs before first paint so a saved theme never flashes the other one. */
-export const themeScript = `try{var t=localStorage.getItem("${THEME_KEY}");if(t==="light"||t==="dark")document.documentElement.dataset.theme=t}catch(e){}`;
+const THEME_KEY = "eternal-x-theme";
+/** The page's ground in each theme. The browser's own bar takes on the same colour. */
+const GROUND: Record<Theme, string> = { light: "#e9eef3", dark: "#0e1722" };
+const SYSTEM_IS_DARK = "(prefers-color-scheme: dark)";
 
 function subscribe(listener: () => void) {
-  const media = matchMedia("(prefers-color-scheme: dark)");
+  const media = matchMedia(SYSTEM_IS_DARK);
   const observer = new MutationObserver(listener);
   observer.observe(document.documentElement, { attributeFilter: ["data-theme"] });
   media.addEventListener("change", listener);
@@ -18,19 +20,49 @@ function subscribe(listener: () => void) {
   };
 }
 
-function isDark() {
-  const chosen = document.documentElement.dataset.theme;
-  return chosen ? chosen === "dark" : matchMedia("(prefers-color-scheme: dark)").matches;
+const systemTheme = (): Theme => (matchMedia(SYSTEM_IS_DARK).matches ? "dark" : "light");
+/** Not set while the site follows the system. */
+const chosenTheme = () => document.documentElement.dataset.theme as Theme | undefined;
+
+/** Runs before first paint so a saved theme never flashes the other one, in the page or the bar. */
+const script = `try{var t=localStorage.getItem("${THEME_KEY}"),c=${JSON.stringify(GROUND)}[t];if(c){document.documentElement.dataset.theme=t;document.querySelectorAll('meta[name="theme-color"]').forEach(function(m){if(m.content===c){m.media="";m.content=c}else m.remove()})}}catch(e){}`;
+
+/** Goes in the layout's head. A viewport export can't tell which theme you chose. */
+export function ThemeHead() {
+  const chosen = useSyncExternalStore(subscribe, chosenTheme, () => undefined);
+  return (
+    <>
+      {(["light", "dark"] as const).map((theme) => (
+        <meta
+          // A new tag for every choice, so that the browser is sure to look at it again.
+          key={`${theme} ${chosen}`}
+          name="theme-color"
+          media={chosen ? undefined : `(prefers-color-scheme: ${theme})`}
+          content={GROUND[chosen ?? theme]}
+        />
+      ))}
+      <script dangerouslySetInnerHTML={{ __html: script }} />
+    </>
+  );
 }
 
 export function ThemeToggle() {
-  const dark = useSyncExternalStore(subscribe, isDark, () => false);
+  const theme = useSyncExternalStore(
+    subscribe,
+    () => chosenTheme() ?? systemTheme(),
+    () => "light",
+  );
+  const dark = theme === "dark";
 
   const toggle = () => {
     const next = dark ? "light" : "dark";
-    document.documentElement.dataset.theme = next;
+    // Choosing what the system has anyway means going back to following it.
+    const follow = next === systemTheme();
+    if (follow) delete document.documentElement.dataset.theme;
+    else document.documentElement.dataset.theme = next;
     try {
-      localStorage.setItem(THEME_KEY, next);
+      if (follow) localStorage.removeItem(THEME_KEY);
+      else localStorage.setItem(THEME_KEY, next);
     } catch {
       // Without storage the choice still holds until the page is reloaded.
     }

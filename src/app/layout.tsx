@@ -1,11 +1,11 @@
-import type { Metadata, Viewport } from "next";
+import type { Metadata } from "next";
 import localFont from "next/font/local";
 import { PageFocus } from "@/components/page-focus";
 import { SaveLinkPrompt } from "@/components/save-transfer";
 import { SiteFooter } from "@/components/site-footer";
 import { SiteHeader } from "@/components/site-header";
 import { SkipLink } from "@/components/skip-link";
-import { themeScript } from "@/components/theme-toggle";
+import { ThemeHead } from "@/components/theme-toggle";
 import "./globals.css";
 
 const text = localFont({
@@ -39,13 +39,6 @@ export const metadata: Metadata = {
     "A field guide to Pokémon Eternal X (Legal version): every wild encounter, boss team, weakness, item and evolution change, in the order you reach them.",
 };
 
-export const viewport: Viewport = {
-  themeColor: [
-    { media: "(prefers-color-scheme: light)", color: "#e9eef3" },
-    { media: "(prefers-color-scheme: dark)", color: "#0e1722" },
-  ],
-};
-
 /** Nothing here depends on the request, so every page is built once and served as a file. */
 export const ensureStatic = "navigation";
 
@@ -57,7 +50,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       className={`${text.variable} ${display.variable} ${numerals.variable}`}
     >
       <head>
-        <script dangerouslySetInnerHTML={{ __html: themeScript }} />
+        <ThemeHead />
       </head>
       <body>
         <SkipLink />
