@@ -132,7 +132,7 @@ export default async function PokemonPage({ params }: Props) {
         </Section>
       )}
 
-      <nav aria-label="Other Pokémon" className="mt-14 flex justify-between gap-4">
+      <nav aria-label="Other Pokémon" className="mt-14 flex flex-wrap justify-between gap-4">
         {previous && <NeighbourLink species={previous} label="Previous" />}
         {next && <NeighbourLink species={next} label="Next" />}
       </nav>

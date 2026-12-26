@@ -96,7 +96,7 @@ export function CoverageLab({ roster }: { roster: RosterEntry[] }) {
               {groups.map((group) => (
                 <div key={group.value}>
                   <dt className="flex items-center gap-2">
-                    <MultiplierMark value={group.value} />
+                    <MultiplierMark value={group.value} className="min-w-9" />
                     {group.label}
                   </dt>
                   <dd className="mt-1.5 flex flex-wrap gap-1">

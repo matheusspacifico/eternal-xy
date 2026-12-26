@@ -105,7 +105,7 @@ export function BattleView({ battle, variant }: { battle: Battle; variant: Battl
         <p className="mt-1 text-muted">
           In the order they are sent out, unless a matchup changes it.
         </p>
-        <div className="mt-4 grid items-start gap-4 lg:grid-cols-2">
+        <div className="mt-4 grid grid-cols-1 items-start gap-4 lg:grid-cols-2">
           {party.map((opponent, i) => (
             <PartyCard key={i} opponent={opponent} anchor={`slot-${i + 1}`} />
           ))}

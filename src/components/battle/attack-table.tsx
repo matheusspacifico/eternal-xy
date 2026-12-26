@@ -2,6 +2,7 @@ import { JumpLink } from "@/components/battle/jump-link";
 import { MultiplierMark } from "@/components/matchup-list";
 import { Sprite } from "@/components/pokemon-image";
 import { TypeChip } from "@/components/type-chip";
+import { cn } from "@/lib/cn";
 import type { AttackRating, Opponent } from "@/lib/game/battle-analysis";
 
 const SHOWN = 6;
@@ -36,7 +37,7 @@ function Rows({ party, ratings, caption }: RowsProps) {
       <caption className="sr-only">{caption} against each Pokémon on this team</caption>
       <thead>
         <tr>
-          <th scope="col" className="w-26 sm:w-32">
+          <th scope="col" className="w-22 sm:w-32">
             <span className="sr-only">Attacking type</span>
           </th>
           {party.map(({ species, mega }, i) => {
@@ -68,11 +69,10 @@ function Rows({ party, ratings, caption }: RowsProps) {
               <td key={i} className="p-0">
                 <MultiplierMark
                   value={multiplier}
-                  className={
-                    multiplier === 1
-                      ? "h-8 w-full min-w-0 bg-panel font-normal text-muted"
-                      : "h-8 w-full min-w-0"
-                  }
+                  className={cn(
+                    "h-8 w-full max-[22rem]:text-sm",
+                    multiplier === 1 && "bg-panel font-normal text-muted",
+                  )}
                 />
               </td>
             ))}
