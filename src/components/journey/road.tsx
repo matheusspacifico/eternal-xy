@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { CheckIcon, BeatenToggle } from "@/components/beaten-toggle";
+import { BeatenToggle, CheckIcon, dropDoubleTap } from "@/components/beaten-toggle";
 import { BattleFace } from "@/components/journey/battle-face";
 import { useJourney, useVariant } from "@/components/journey/use-journey";
 import { PlaceSign } from "@/components/place-sign";
@@ -14,7 +14,10 @@ import type { JourneyBattle, JourneyChapter, JourneyPlace } from "@/lib/journey/
 export function Road({ chapters }: { chapters: JourneyChapter[] }) {
   const { beaten, next } = useJourney(chapters);
   return (
-    <ol className="road pb-6 before:[overflow-anchor:none] after:[overflow-anchor:none]">
+    <ol
+      onClickCapture={dropDoubleTap}
+      className="road pb-6 before:[overflow-anchor:none] after:[overflow-anchor:none]"
+    >
       {chapters.map((chapter) => (
         <li key={chapter.number} className="pt-10 first:pt-0">
           <header className="road-stop flex min-h-15 items-center">
@@ -133,12 +136,7 @@ function Battle({ battle, won, isNext }: BattleProps) {
             </span>
           )}
           {isNext && (
-            <BeatenToggle
-              battleId={battle.id}
-              name={battle.name}
-              implies={battle.implies}
-              movesOn
-            />
+            <BeatenToggle battleId={battle.id} name={battle.name} implies={battle.implies} />
           )}
         </div>
       )}

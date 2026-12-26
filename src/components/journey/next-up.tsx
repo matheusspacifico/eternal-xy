@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { useRef } from "react";
 import { ChoiceFields } from "@/components/battle/variant-picker";
-import { BeatenToggle } from "@/components/beaten-toggle";
+import { BeatenToggle, dropDoubleTap } from "@/components/beaten-toggle";
 import { BattleFace } from "@/components/journey/battle-face";
 import { useJourney, useVariant } from "@/components/journey/use-journey";
 import { Sprite } from "@/components/pokemon-image";
@@ -29,6 +29,7 @@ export function NextUp({ chapters }: { chapters: JourneyChapter[] }) {
   return (
     <aside
       aria-label="Your progress"
+      onClickCapture={dropDoubleTap}
       // It only stays in view on screens tall enough to show all of it.
       className="rounded-xl bg-panel p-5 lg:top-28 lg:[@media(min-height:48rem)]:sticky"
       // The server can't know your progress, so the panel fades in once it is read.
@@ -148,7 +149,7 @@ function NextBattle({
         >
           See the full plan
         </Link>
-        <BeatenToggle battleId={battle.id} name={battle.name} implies={battle.implies} movesOn />
+        <BeatenToggle battleId={battle.id} name={battle.name} implies={battle.implies} />
       </div>
     </>
   );

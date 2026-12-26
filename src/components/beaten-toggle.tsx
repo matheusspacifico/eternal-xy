@@ -10,8 +10,6 @@ interface BeatenToggleProps {
   name: string;
   /** Battles you must have won to get here. Ticking this one off ticks those off too. */
   implies: string[];
-  /** Set where a tick brings up the next battle, so that a double tap doesn't mark that one too. */
-  movesOn?: boolean;
   className?: string;
 }
 
@@ -22,17 +20,20 @@ interface Change {
   after: string[];
 }
 
-const DOUBLE_TAP_MS = 500;
 let lastPress = -Infinity;
 
+/**
+ * Drops a second tap within half a second of a tick. For the journey, where a tick moves everything
+ * along and puts another battle or a link under your finger.
+ */
+export function dropDoubleTap(event: MouseEvent) {
+  if (event.timeStamp - lastPress > 500) return;
+  event.preventDefault();
+  event.stopPropagation();
+}
+
 /** Marks a battle as won, which is what moves you along the journey. */
-export function BeatenToggle({
-  battleId,
-  name,
-  implies,
-  movesOn = false,
-  className,
-}: BeatenToggleProps) {
+export function BeatenToggle({ battleId, name, implies, className }: BeatenToggleProps) {
   const { state, ready } = useGuide();
   const button = useRef<HTMLButtonElement>(null);
   const [change, setChange] = useState<Change | null>(null);
@@ -44,7 +45,6 @@ export function BeatenToggle({
   const alsoMarked = beaten && before ? state.beaten.length - before.length - 1 : 0;
 
   const press = ({ timeStamp }: MouseEvent) => {
-    if (movesOn && timeStamp - lastPress < DOUBLE_TAP_MS) return;
     lastPress = timeStamp;
     const after = before ?? toggleWin(state.beaten, battleId, implies);
     updateGuide((guide) => ({ ...guide, beaten: after }));
