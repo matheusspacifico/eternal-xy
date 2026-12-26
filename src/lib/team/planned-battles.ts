@@ -9,9 +9,9 @@ import type { Fighter } from "@/lib/game/team";
 import type { StoryBattle } from "@/lib/store/progress";
 
 /** An opponent as the page sends it. Its moves are ids, because team.json has the rest. */
-export type PlannedOpponent = Omit<Fighter, "moves"> & { moves: string[] };
+type PlannedOpponent = Omit<Fighter, "moves"> & { moves: string[] };
 
-export interface PlannedBattle {
+interface PlannedBattle {
   id: string;
   label: string;
   variants: {
