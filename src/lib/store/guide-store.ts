@@ -33,7 +33,7 @@ function getSnapshot(): GuideState {
   try {
     raw = localStorage.getItem(STORAGE_KEY);
   } catch {
-    // Storage is blocked (private mode, strict settings): progress lasts for this page only.
+    // Storage is blocked (private mode, strict settings): progress lasts for this visit only.
     return cached.state;
   }
   if (raw !== cached.raw) cached = { raw, state: parseState(raw) };
@@ -76,18 +76,20 @@ function oneOf<T extends string>(value: unknown, allowed: T[]): T | null {
 export function updateGuide(change: (state: GuideState) => GuideState) {
   const state = change(getSnapshot());
   const raw = JSON.stringify(state);
-  cached = { raw, state };
   try {
     localStorage.setItem(STORAGE_KEY, raw);
+    cached = { raw, state };
   } catch {
-    // See getSnapshot.
+    // Storage is full or blocked. Keeping the old text here stops getSnapshot from loading the old
+    // save over this change, which then lasts for this visit.
+    cached = { raw: cached.raw, state };
   }
   for (const notify of listeners) notify();
 }
 
 function subscribe(listener: () => void) {
   listeners.add(listener);
-  // Keeps a phone tab and a desktop tab of the same browser in step.
+  // Keeps two tabs of the same browser in step.
   window.addEventListener("storage", listener);
   return () => {
     listeners.delete(listener);
