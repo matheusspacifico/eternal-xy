@@ -2,10 +2,18 @@ import "server-only";
 
 import { levelRange, opponentsOf } from "@/lib/battles/opponents";
 import { baseSpecies, getArea, getBattle, wildLocations } from "@/lib/data";
+import { specialsFor } from "@/lib/data/specials";
 import { impliedWins, story } from "@/lib/data/story-battles";
 import { typesToBring } from "@/lib/game/battle-analysis";
 import { CHAPTERS } from "@/lib/game/chapters";
-import type { Battle, BattleFormat, PlaceKind, Rival, Starter } from "@/lib/game/model";
+import type {
+  Battle,
+  BattleFormat,
+  PlaceKind,
+  Rival,
+  SpecialEncounter,
+  Starter,
+} from "@/lib/game/model";
 import type { TypeName } from "@/lib/game/type-chart";
 
 export interface JourneyVariant {
@@ -46,7 +54,7 @@ export interface JourneyPlace {
   note: string | null;
   gets: string[];
   optional: boolean;
-  /** Species you can meet here now and nowhere earlier. */
+  /** Species you can meet here now and couldn't get anywhere earlier. */
   newSpecies: number;
 }
 
@@ -64,9 +72,10 @@ export function buildJourney(): JourneyChapter[] {
       number: chapter,
       title,
       span,
-      stops: stops.map((stop) => {
+      stops: stops.map((stop, i) => {
         if ("battle" in stop) return describeBattle(getBattle(stop.battle));
         const area = stop.area ? getArea(stop.area) : null;
+        const passed = stops.slice(0, i).flatMap((s) => ("place" in s ? [s.place] : []));
         return {
           type: "place",
           name: stop.place,
@@ -76,17 +85,21 @@ export function buildJourney(): JourneyChapter[] {
           note: stop.note,
           gets: stop.gets,
           optional: stop.optional,
-          newSpecies: area ? countNewSpecies(area.id, chapter) : 0,
+          newSpecies: area ? countNewSpecies(area.id, chapter, passed) : 0,
         };
       }),
     };
   });
 }
 
-function countNewSpecies(areaId: string, chapter: number): number {
+/** `passed` are the places you have been to in this chapter by now. */
+function countNewSpecies(areaId: string, chapter: number, passed: string[]): number {
+  const wasOffered = (special: SpecialEncounter) =>
+    special.chapter < chapter || (special.chapter === chapter && passed.includes(special.place));
   return baseSpecies.filter(({ id }) => {
     const first = wildLocations(id)[0];
-    return first?.area.id === areaId && first.chapter === chapter;
+    const startsHere = first?.area.id === areaId && first.chapter === chapter;
+    return startsHere && !specialsFor(id).some(wasOffered);
   }).length;
 }
 
