@@ -4,6 +4,7 @@ import { baseSpecies, battles, evolutions, getLearnset, wildLocations } from "@/
 import { items } from "@/lib/data/items";
 import { specialsFor } from "@/lib/data/specials";
 import { POSTGAME } from "@/lib/game/chapters";
+import { evolutionNeed } from "@/lib/game/evolution-need";
 import type { Evolution } from "@/lib/game/model";
 
 /** The Day Care stands on Route 7. */
@@ -25,32 +26,37 @@ function chapterForLevel(level: number): number {
   return chapter < 0 ? POSTGAME : chapter + 1;
 }
 
+/** Items also come from the wild Pokémon that hold them. */
 const itemChapters = new Map(
-  items.flatMap(({ name, sources }) => {
-    const chapters = sources.flatMap(({ chapter }) => (chapter === null ? [] : [chapter]));
+  items.flatMap(({ id, name, sources }) => {
+    const holders = baseSpecies.filter((s) => s.heldItems.some((held) => held.item === id));
+    const chapters = [
+      ...sources.flatMap(({ chapter }) => chapter ?? []),
+      ...holders.flatMap((s) => wildLocations(s.id).map(({ chapter }) => chapter)),
+    ];
     return chapters.length > 0 ? [[name, Math.min(...chapters)] as const] : [];
   }),
 );
 
 /** The first chapter in which an evolution is realistic, once you own the previous stage. */
 function evolutionChapter({ from, method }: Evolution): number {
-  const level = /^Level (\d+)/.exec(method);
-  if (level) return chapterForLevel(Number(level[1]));
-
-  const item = /(?:Use|holding) an? (.+?)(?: during| at| \(|$)/.exec(method);
-  if (item) return itemChapters.get(item[1]!) ?? 1;
-
-  const move = /knowing (.+)$/.exec(method);
-  if (move) {
-    const id = move[1]!.toLowerCase().replace(/[^a-z]+/g, "-");
-    const levels = getLearnset(from)
-      .levelUp.filter((entry) => entry.move === id)
-      .map((entry) => entry.level);
-    const natural = levels.filter((l) => l > 1);
-    if (natural.length > 0) return chapterForLevel(Math.min(...natural));
-    if (levels.length > 0) return MOVE_REMINDER_CHAPTER;
+  const need = evolutionNeed(method);
+  switch (need.kind) {
+    case "level":
+      return chapterForLevel(need.level);
+    case "item":
+      return itemChapters.get(need.name) ?? 1;
+    case "move": {
+      const levels = getLearnset(from)
+        .levelUp.filter((entry) => entry.move === need.id && entry.level > 1)
+        .map((entry) => entry.level);
+      return levels.length > 0 ? chapterForLevel(Math.min(...levels)) : MOVE_REMINDER_CHAPTER;
+    }
+    case "route-13":
+      return 5;
+    case "nothing":
+      return 1;
   }
-  return method.includes("Route 13") ? 5 : 1;
 }
 
 /**

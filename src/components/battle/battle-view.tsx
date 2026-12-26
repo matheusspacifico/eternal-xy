@@ -1,12 +1,13 @@
 import Link from "next/link";
 import { AttackTable } from "@/components/battle/attack-table";
 import { PartyCard } from "@/components/battle/party-card";
+import { PickList } from "@/components/battle/pick-list";
 import { ThreatList } from "@/components/battle/threat-list";
 import { VariantPicker } from "@/components/battle/variant-picker";
 import { WarningList } from "@/components/battle/warning-list";
 import { BeatenToggle } from "@/components/beaten-toggle";
 import { TrainerArt } from "@/components/trainer-portrait";
-import { battles, getBattle, getSpecies } from "@/lib/data";
+import { battles, getBattle, getSpecies, picksFor } from "@/lib/data";
 import { levelRange, opponentsOf, warningsFor } from "@/lib/battles/opponents";
 import { impliedWins } from "@/lib/data/story-battles";
 import { listThreats, rateAttacks } from "@/lib/game/battle-analysis";
@@ -80,6 +81,8 @@ export function BattleView({ battle, variant }: { battle: Battle; variant: Battl
         <WarningList warnings={warningsFor(party)} party={party} />
         <ThreatList threats={listThreats(party)} party={party} />
       </div>
+
+      <PickList picks={picksFor(battle.id, variant.id)} party={party} />
 
       {battle.notes.length > 0 && (
         <section aria-labelledby="creator-notes" className="mt-10 max-w-3xl">

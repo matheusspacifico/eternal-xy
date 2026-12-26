@@ -141,6 +141,19 @@ export interface Area {
   note: string | null;
 }
 
+/** A Pokémon you could already have that should do well against a team. */
+export interface Pick {
+  species: string;
+  /** Opponents it should beat one on one, as positions in the party. */
+  beats: number[];
+  /** The move it does most of that with. */
+  move: string;
+  /** The stage you catch, which may be an earlier evolution. */
+  from: string;
+  /** Where you catch it. */
+  place: string;
+}
+
 export type Rival = "calem" | "serena";
 export type Starter = "chespin" | "fennekin" | "froakie";
 

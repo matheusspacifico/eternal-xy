@@ -7,6 +7,7 @@ import evolutionsJson from "@/data/evolutions.json";
 import learnsetsJson from "@/data/learnsets.json";
 import machineMovesJson from "@/data/machine-moves.json";
 import movesJson from "@/data/moves.json";
+import picksJson from "@/data/picks.json";
 import speciesJson from "@/data/species.json";
 import { tableAccess } from "@/lib/game/access";
 import type {
@@ -18,6 +19,7 @@ import type {
   Evolution,
   Learnset,
   Move,
+  Pick,
   Species,
 } from "@/lib/game/model";
 
@@ -156,4 +158,11 @@ export function battlesWith(id: string): Appearance[] {
       .map((member) => member.level);
     return levels.length > 0 ? [{ battle, level: Math.max(...levels) }] : [];
   });
+}
+
+const picks = picksJson as Record<string, Pick[]>;
+
+/** Catchable Pokémon that should do well in a battle, best first. */
+export function picksFor(battleId: string, variantId: string): Pick[] {
+  return picks[`${battleId}/${variantId}`] ?? [];
 }

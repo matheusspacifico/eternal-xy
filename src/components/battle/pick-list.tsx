@@ -1,0 +1,75 @@
+import Link from "next/link";
+import { Sprite } from "@/components/pokemon-image";
+import { TypeChips } from "@/components/type-chip";
+import { cn } from "@/lib/cn";
+import { getMove, getSpecies } from "@/lib/data";
+import type { Opponent } from "@/lib/game/battle-analysis";
+import type { Pick } from "@/lib/game/model";
+
+/** Pokémon you could already have that should win most of their duels here. */
+export function PickList({ picks, party }: { picks: Pick[]; party: Opponent[] }) {
+  if (picks.length === 0) return null;
+  return (
+    <section aria-labelledby="picks" className="mt-12">
+      <h2 id="picks" className="text-2xl">
+        Good picks you could already have
+      </h2>
+      <p className="mt-1 max-w-3xl text-muted">
+        Everything you can catch by now, matched one on one against this team with a damage
+        calculator. It assumes the same level as their strongest, average IVs, and no items or
+        training, so treat it as a hint.
+      </p>
+      <ul className="mt-3 grid gap-x-10 lg:grid-cols-2">
+        {picks.map((pick) => (
+          <li key={pick.species} className="flex items-start gap-3 border-t border-line py-3">
+            <Sprite id={getSpecies(pick.species).sprite} className="size-16" />
+            <div className="min-w-0 flex-1">
+              <p className="flex flex-wrap items-center gap-x-3 gap-y-1">
+                <Link href={`/pokedex/${pick.species}`} className="text-lg font-bold hover:underline">
+                  {getSpecies(pick.species).name}
+                </Link>
+                <TypeChips types={getSpecies(pick.species).types} size="sm" />
+              </p>
+              <p className="text-sm">
+                {describeOrigin(pick)} Uses{" "}
+                <Link href={`/moves/${pick.move}`} className="link">
+                  {getMove(pick.move).name}
+                </Link>
+                .
+              </p>
+              <div className="mt-1 flex flex-wrap items-center gap-x-2">
+                <span className="text-sm text-muted">
+                  Beats {pick.beats.length} of {party.length}
+                </span>
+                <Opponents party={party} beats={pick.beats} />
+              </div>
+            </div>
+          </li>
+        ))}
+      </ul>
+    </section>
+  );
+}
+
+function describeOrigin({ species, from, place }: Pick): string {
+  return species === from ? `From ${place}.` : `Evolves from ${getSpecies(from).name}, ${place}.`;
+}
+
+function Opponents({ party, beats }: { party: Opponent[]; beats: number[] }) {
+  return (
+    <span className="flex">
+      {party.map(({ species, mega }, i) => {
+        const { name, sprite } = mega ?? species;
+        const beaten = beats.includes(i);
+        return (
+          <Sprite
+            key={i}
+            id={sprite}
+            alt={beaten ? name : `not ${name}`}
+            className={cn("size-8", !beaten && "opacity-25 grayscale")}
+          />
+        );
+      })}
+    </span>
+  );
+}

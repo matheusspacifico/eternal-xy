@@ -16,7 +16,10 @@
     "format": "prettier --write .",
     "typecheck": "next typegen && tsc --noEmit",
     "test": "vitest run",
-    "data:extract": "node scripts/data/extract.ts"
+    "data": "node scripts/data/extract.ts && node scripts/data/build.ts && node scripts/data/picks.ts",
+    "data:game": "node scripts/game/decode.ts",
+    "data:reference": "node scripts/data/reference.ts",
+    "assets": "node scripts/assets/doc-images.ts && node scripts/assets/sprites.ts"
   },
   "packageManager": "pnpm@10.33.0",
   "dependencies": {
@@ -27,6 +30,7 @@
   "devDependencies": {
     "@pkmn/data": "^0.11.3",
     "@pkmn/dex": "^0.11.3",
+    "@smogon/calc": "0.12.0",
     "@tailwindcss/turbopack": "4.3.3",
     "@types/node": "^24.19.5",
     "@types/react": "^19.3.4",

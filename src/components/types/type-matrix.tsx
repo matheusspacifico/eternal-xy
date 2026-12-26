@@ -36,7 +36,8 @@ export function TypeMatrix() {
           </span>
         )}
       </p>
-      <div className="overflow-x-auto rounded-xl bg-panel p-2 sm:p-3">
+      {/* "relative" keeps the screen-reader labels inside the scroll area. */}
+      <div className="relative overflow-x-auto rounded-xl bg-panel p-2 sm:p-3">
         <table
           onPointerOver={read}
           onPointerLeave={() => setCell(null)}

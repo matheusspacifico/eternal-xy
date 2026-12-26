@@ -56,7 +56,8 @@ export function buildBattles(info: BattleInfo[], game: GameData, docs: RawTraine
         const starter = STARTERS[i]!;
         const record = game.trainers[id]!;
         if (record.name.toLowerCase() !== rival) throw new Error(`Trainer ${id} is ${record.name}`);
-        variants.push({ id: `${rival}-${starter}`, rival, starter, party: buildParty(record.party) });
+        const party = buildParty(record.party);
+        variants.push({ id: `${rival}-${starter}`, rival, starter, party });
       });
     });
     if (variants.length === 0) throw new Error(`${described.id} has no trainer`);
