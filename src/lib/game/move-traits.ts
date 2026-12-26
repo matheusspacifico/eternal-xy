@@ -1,6 +1,6 @@
 import type { Move } from "./model.ts";
 
-/** Fail unless something else happens first, or take your own Pokémon down with them. */
+/** Usually miss, fail unless something else happens first, or take your own Pokémon down too. */
 const CONDITIONAL = new Set([
   "belch",
   "bide",
@@ -9,13 +9,17 @@ const CONDITIONAL = new Set([
   "explosion",
   "fake-out",
   "final-gambit",
+  "fissure",
   "fling",
   "focus-punch",
+  "guillotine",
+  "horn-drill",
   "last-resort",
   "metal-burst",
   "mirror-coat",
   "natural-gift",
   "self-destruct",
+  "sheer-cold",
   "snore",
   "spit-up",
   "synchronoise",
@@ -48,6 +52,7 @@ const DEMANDING = new Set([
   "shadow-force",
   "skull-bash",
   "sky-attack",
+  "sky-drop",
   "solar-beam",
   "sucker-punch",
   "water-spout",
