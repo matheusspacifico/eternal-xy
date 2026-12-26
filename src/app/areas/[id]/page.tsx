@@ -122,7 +122,7 @@ function SpecialsHere({ place }: { place: string }) {
             <li key={i} className="flex items-center gap-3 py-2">
               <Sprite id={sprite} className="size-12" />
               <p>
-                <Link href={`/pokedex/${special.species}`} className="link font-bold">
+                <Link href={`/pokedex/${special.species}`} className="link py-1 font-bold">
                   {name}
                 </Link>
                 {special.level && <>, level {special.level}</>}. {special.detail}
@@ -149,7 +149,7 @@ function ItemsHere({ place }: { place: string }) {
       <ul className="mt-2 divide-y divide-line">
         {found.map(({ item, detail, chapter }, i) => (
           <li key={i} className="py-2">
-            <Link href={`/items#${item.id}`} className="link font-bold">
+            <Link href={`/items#${item.id}`} className="link py-1 font-bold">
               {item.name}
             </Link>
             . {detail}

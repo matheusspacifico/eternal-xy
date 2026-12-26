@@ -8,9 +8,6 @@ import { findRepelTrick, tableAccess } from "@/lib/game/access";
 import { chapterLabel } from "@/lib/game/chapters";
 import type { Area, Encounter, EncounterTable } from "@/lib/game/model";
 
-/** The most common slot in any table is around this rate, so bars fill the track without lying. */
-const FULL_BAR = 65;
-
 export function EncounterTableView({ area, table }: { area: Area; table: EncounterTable }) {
   const access = tableAccess(area, table);
   const trick = findRepelTrick(table);
@@ -59,47 +56,52 @@ function EncounterRow({ encounter, isHorde }: { encounter: Encounter; isHorde: b
           const species = getSpecies(id);
           const count = isHorde ? encounter.counts?.[i] : undefined;
           return (
-            <div key={id} className="flex items-center gap-2">
-              <CaughtToggle speciesId={id} name={species.name} />
-              <Sprite id={species.sprite} className="size-12" />
-              <div className="min-w-0 flex-1">
-                <p className="leading-tight">
-                  <Link href={`/pokedex/${id}`} className="font-bold hover:underline">
-                    {species.name}
-                  </Link>
-                  {count && <span className="text-muted"> ×{count}</span>}
-                  {encounter.forme && (
-                    <span className="text-sm text-muted"> ({encounter.forme})</span>
-                  )}
-                </p>
-                <div className="mt-0.5">
-                  <TypeChips types={species.types} size="sm" />
-                </div>
-                {species.heldItems.length > 0 && (
-                  <p className="mt-0.5 text-xs text-muted">
-                    Holds{" "}
-                    {species.heldItems.map(({ item, rate }, n) => (
-                      <span key={item}>
-                        {n > 0 && ", "}
-                        <Link href={`/items#${item}`} className="hover:underline">
-                          {getItem(item).name}
-                        </Link>{" "}
-                        {rate === 100 ? "always" : `${rate}%`}
-                      </span>
-                    ))}
-                  </p>
-                )}
+            <div key={id}>
+              <div className="flex items-center gap-2">
+                <CaughtToggle speciesId={id} name={species.name} />
+                <Link
+                  href={`/pokedex/${id}`}
+                  className="group flex min-w-0 flex-1 items-center gap-2"
+                >
+                  <Sprite id={species.sprite} className="size-10 min-[22rem]:size-12" />
+                  <span className="min-w-0">
+                    <span className="block leading-tight">
+                      <b className="group-hover:underline">{species.name}</b>
+                      {count && <span className="text-muted"> ×{count}</span>}
+                      {encounter.forme && (
+                        <span className="text-sm text-muted"> ({encounter.forme})</span>
+                      )}
+                    </span>
+                    <span className="mt-0.5 block">
+                      <TypeChips types={species.types} size="sm" />
+                    </span>
+                  </span>
+                </Link>
               </div>
+              {species.heldItems.length > 0 && (
+                <p className="ml-24 text-xs text-muted min-[22rem]:ml-26">
+                  Holds{" "}
+                  {species.heldItems.map(({ item, rate }, n) => (
+                    <span key={item}>
+                      {n > 0 && ", "}
+                      <Link href={`/items#${item}`} className="py-1 hover:underline">
+                        {getItem(item).name}
+                      </Link>{" "}
+                      {rate === 100 ? "always" : `${rate}%`}
+                    </span>
+                  ))}
+                </p>
+              )}
             </div>
           );
         })}
       </div>
-      <div className="w-20 shrink-0 text-right sm:w-28">
+      <div className="w-16 shrink-0 text-right min-[22rem]:w-20 sm:w-28">
         <p className="tnum font-bold">{encounter.rate}%</p>
         <span aria-hidden="true" className="mt-0.5 ml-auto block h-1.5 w-full rounded-sm bg-sunken">
           <span
             className="block h-full rounded-sm bg-link"
-            style={{ width: `${Math.min(100, (encounter.rate / FULL_BAR) * 100)}%` }}
+            style={{ width: `${encounter.rate}%` }}
           />
         </span>
         <p className="tnum mt-0.5 text-xs text-muted">
