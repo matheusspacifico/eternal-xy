@@ -3,9 +3,10 @@
 import Link from "next/link";
 import { CheckIcon, BeatenToggle } from "@/components/beaten-toggle";
 import { BattleFace } from "@/components/journey/battle-face";
-import { describeLevels, pickVariant, useJourney } from "@/components/journey/use-journey";
+import { describeLevels, useJourney } from "@/components/journey/use-journey";
 import { PlaceSign } from "@/components/place-sign";
 import { TypeChips } from "@/components/type-chip";
+import { chooseVariant } from "@/lib/battles/variant";
 import { cn } from "@/lib/cn";
 import type { JourneyBattle, JourneyChapter, JourneyPlace } from "@/lib/journey/journey-data";
 import type { GuideState } from "@/lib/store/guide-store";
@@ -91,7 +92,7 @@ interface BattleProps {
 }
 
 function Battle({ battle, state, won, isNext }: BattleProps) {
-  const variant = pickVariant(battle, state);
+  const { variant } = chooseVariant(battle.variants, state);
   const href =
     battle.variants.length > 1 ? `/battles/${battle.id}/${variant.id}` : `/battles/${battle.id}`;
 

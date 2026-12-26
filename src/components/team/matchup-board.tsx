@@ -5,6 +5,7 @@ import { useState } from "react";
 import { MultiplierMark } from "@/components/matchup-list";
 import { Sprite } from "@/components/pokemon-image";
 import { Select } from "@/components/ui/fields";
+import { chooseVariant } from "@/lib/battles/variant";
 import { cn } from "@/lib/cn";
 import type { Rival, Starter } from "@/lib/game/model";
 import { advantage, exchange, type Fighter } from "@/lib/game/team";
@@ -32,12 +33,7 @@ export function MatchupBoard({ team, battles, story, armed }: MatchupBoardProps)
 
   const next = findPosition(story, state.beaten).next;
   const battle = battles.find((b) => b.id === (chosen ?? next)) ?? battles[0]!;
-  const variant =
-    battle.variants.find(
-      (v) =>
-        (!v.rival || v.rival === (state.rival ?? "calem")) &&
-        (!v.starter || v.starter === (state.starter ?? "chespin")),
-    ) ?? battle.variants[0]!;
+  const { variant } = chooseVariant(battle.variants, state);
 
   const rows = team.map((mine) => variant.party.map((theirs) => exchange(mine, theirs)));
   const answers = variant.party.map((_, column) => {

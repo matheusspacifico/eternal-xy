@@ -1,21 +1,7 @@
 "use client";
 
-import type { JourneyBattle, JourneyChapter, JourneyVariant } from "@/lib/journey/journey-data";
-import { useGuide, type GuideState } from "@/lib/store/guide-store";
-
-/** Your version of a rival battle, or the only version of any other. */
-export function pickVariant(
-  battle: JourneyBattle,
-  { rival, starter }: Pick<GuideState, "rival" | "starter">,
-): JourneyVariant {
-  return (
-    battle.variants.find(
-      (variant) =>
-        (!variant.rival || variant.rival === rival) &&
-        (!variant.starter || variant.starter === starter),
-    ) ?? battle.variants[0]!
-  );
-}
+import type { JourneyChapter } from "@/lib/journey/journey-data";
+import { useGuide } from "@/lib/store/guide-store";
 
 export function useJourney(chapters: JourneyChapter[]) {
   const { state, ready } = useGuide();

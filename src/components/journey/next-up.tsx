@@ -3,11 +3,12 @@
 import Link from "next/link";
 import { BeatenToggle, toggleWin } from "@/components/beaten-toggle";
 import { BattleFace } from "@/components/journey/battle-face";
-import { describeLevels, pickVariant, useJourney } from "@/components/journey/use-journey";
+import { describeLevels, useJourney } from "@/components/journey/use-journey";
 import { Sprite } from "@/components/pokemon-image";
 import { CopySaveLink } from "@/components/save-transfer";
 import { TypeChips, typeStyle, TypeIcon } from "@/components/type-chip";
 import { Select } from "@/components/ui/fields";
+import { chooseVariant } from "@/lib/battles/variant";
 import type { JourneyChapter } from "@/lib/journey/journey-data";
 import { updateGuide } from "@/lib/store/guide-store";
 
@@ -100,7 +101,7 @@ function NextBattle({
   state: Journey["state"];
 }) {
   const { battle, chapter } = next;
-  const variant = pickVariant(battle, state);
+  const { variant } = chooseVariant(battle.variants, state);
   const href =
     battle.variants.length > 1 ? `/battles/${battle.id}/${variant.id}` : `/battles/${battle.id}`;
 
