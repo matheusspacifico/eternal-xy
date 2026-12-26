@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { useDeferredValue, useMemo, useState } from "react";
+import { useDeferredValue, useMemo } from "react";
 import { CaughtToggle } from "@/components/caught-toggle";
 import { Sprite } from "@/components/pokemon-image";
 import { TypeChips, TypeIcon, typeStyle } from "@/components/type-chip";
@@ -71,10 +71,11 @@ export function PokedexBrowser({ entries, battles }: PokedexBrowserProps) {
   const [when, setWhen] = useTabState("pokedex-when", "any");
   const [owned, setOwned] = useTabState("pokedex-owned", "all");
   const [sort, setSort] = useTabState<SortId>("pokedex-sort", "num");
-  const [shown, setShown] = useState(PAGE);
+  const [shown, setShown] = useTabState("pokedex-shown", PAGE);
 
-  const { chapter: currentChapter } = findPosition(battles, state.beaten);
-  const latest = when === "any" ? Infinity : when === "now" ? currentChapter : Number(when);
+  const { next, chapter } = findPosition(battles, state.beaten);
+  const now = next ? chapter : Infinity;
+  const latest = when === "any" ? Infinity : when === "now" ? now : Number(when);
   const search = useDeferredValue(normalize(query));
 
   const results = useMemo(() => {
@@ -113,7 +114,9 @@ export function PokedexBrowser({ entries, battles }: PokedexBrowserProps) {
           <SearchField label="Name or number" value={query} onChange={refine(setQuery)} />
           <Select label="You can have it" value={when} onChange={refine(setWhen)}>
             <option value="any">At any point</option>
-            <option value="now">By now (chapter {currentChapter})</option>
+            <option value="now">
+              By now ({next ? `chapter ${chapter}` : "after the credits"})
+            </option>
             {CHAPTERS.map(({ number, title }) => (
               <option key={number} value={number}>
                 By chapter {number}, {title}
@@ -182,7 +185,7 @@ export function PokedexBrowser({ entries, battles }: PokedexBrowserProps) {
           </li>
         ))}
       </ul>
-      {shown < results.length && <LoadMore onVisible={() => setShown((count) => count + PAGE)} />}
+      {shown < results.length && <LoadMore onVisible={() => setShown(shown + PAGE)} />}
     </UntilRestored>
   );
 }

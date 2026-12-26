@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { useDeferredValue, useMemo, useState } from "react";
+import { useDeferredValue, useMemo } from "react";
 import { TypeChip } from "@/components/type-chip";
 import {
   LoadMore,
@@ -22,6 +22,8 @@ export interface MoveEntry extends Omit<Move, "detail" | "priority"> {
 
 const PAGE = 80;
 type SortId = "name" | "power" | "accuracy" | "pp";
+/** Where a move without a figure goes. One without an accuracy never misses, which beats 100%. */
+const MISSING = { power: -1, accuracy: 101, pp: -1 };
 
 export function MoveBrowser({ moves }: { moves: MoveEntry[] }) {
   const [query, setQuery] = useTabState("moves-query", "");
@@ -29,7 +31,7 @@ export function MoveBrowser({ moves }: { moves: MoveEntry[] }) {
   const [category, setCategory] = useTabState("moves-kind", "all");
   const [source, setSource] = useTabState("moves-source", "all");
   const [sort, setSort] = useTabState<SortId>("moves-sort", "name");
-  const [shown, setShown] = useState(PAGE);
+  const [shown, setShown] = useTabState("moves-shown", PAGE);
   const search = useDeferredValue(normalize(query));
 
   const results = useMemo(
@@ -45,7 +47,8 @@ export function MoveBrowser({ moves }: { moves: MoveEntry[] }) {
         .sort((a, b) =>
           sort === "name"
             ? a.name.localeCompare(b.name, "en")
-            : (b[sort] ?? -1) - (a[sort] ?? -1) || a.name.localeCompare(b.name, "en"),
+            : (b[sort] ?? MISSING[sort]) - (a[sort] ?? MISSING[sort]) ||
+              a.name.localeCompare(b.name, "en"),
         ),
     [moves, search, type, category, source, sort],
   );
@@ -128,7 +131,7 @@ export function MoveBrowser({ moves }: { moves: MoveEntry[] }) {
           </li>
         ))}
       </ul>
-      {shown < results.length && <LoadMore onVisible={() => setShown((count) => count + PAGE)} />}
+      {shown < results.length && <LoadMore onVisible={() => setShown(shown + PAGE)} />}
     </UntilRestored>
   );
 }

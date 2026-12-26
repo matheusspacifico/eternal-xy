@@ -12,7 +12,7 @@ import {
 } from "@/components/ui/fields";
 import { goToAnchor, useAnchor } from "@/lib/anchor";
 import { cn } from "@/lib/cn";
-import { CHAPTERS, chapterLabel } from "@/lib/game/chapters";
+import { CHAPTERS, chapterLabel, POSTGAME } from "@/lib/game/chapters";
 import type { Item, ItemCategory } from "@/lib/game/model";
 import { isPartOf, normalize } from "@/lib/search/search";
 import { useGuide } from "@/lib/store/guide-store";
@@ -62,8 +62,9 @@ export function ItemBrowser({ items, battles }: { items: ItemEntry[]; battles: S
   const [when, setWhen] = useTabState("items-when", "any");
   const target = useAnchor();
 
-  const { chapter: currentChapter } = findPosition(battles, state.beaten);
-  const latest = when === "any" ? Infinity : when === "now" ? currentChapter : Number(when);
+  const { next, chapter } = findPosition(battles, state.beaten);
+  const now = next ? chapter : POSTGAME;
+  const latest = when === "any" ? Infinity : when === "now" ? now : Number(when);
   const search = useDeferredValue(normalize(query));
 
   const results = useMemo(
@@ -108,7 +109,7 @@ export function ItemBrowser({ items, battles }: { items: ItemEntry[]; battles: S
         </Select>
         <Select label="You can have it" value={when} onChange={refine(setWhen)}>
           <option value="any">At any point</option>
-          <option value="now">By now (chapter {currentChapter})</option>
+          <option value="now">By now ({next ? `chapter ${chapter}` : "after the credits"})</option>
           {CHAPTERS.map(({ number, title }) => (
             <option key={number} value={number}>
               By chapter {number}, {title}

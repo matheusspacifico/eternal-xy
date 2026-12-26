@@ -1,6 +1,14 @@
 "use client";
 
-import { useCallback, useEffect, useRef, useSyncExternalStore, type ReactNode } from "react";
+import {
+  useCallback,
+  useEffect,
+  useEffectEvent,
+  useLayoutEffect,
+  useRef,
+  useSyncExternalStore,
+  type ReactNode,
+} from "react";
 import { useGuide } from "@/lib/store/guide-store";
 
 /** The look of every box you type in or choose from. */
@@ -35,10 +43,18 @@ interface SearchFieldProps {
 }
 
 export function SearchField({ label, value, onChange }: SearchFieldProps) {
+  const box = useRef<HTMLInputElement>(null);
+  const early = useEffectEvent(() => {
+    const typed = box.current!.value;
+    if (typed !== value) onChange(typed);
+  });
+  // What you type before the page is ready is in the box, but nobody has heard about it.
+  useLayoutEffect(() => early(), []);
   return (
     <label className="block min-w-0">
       <span className="mb-1 block text-sm text-muted">{label}</span>
       <input
+        ref={box}
         type="search"
         autoComplete="off"
         spellCheck={false}
@@ -160,7 +176,7 @@ export function useTabState<T>(key: string, initial: T): [T, (value: T) => void]
  * shows it again by itself after a while, in case the rest of the scripts never arrive.
  */
 const hideScript = (page: string) =>
-  `try{if(Object.keys(sessionStorage).some(function(k){return k.startsWith("${TAB_PREFIX}${page}-")})){var s=document.currentScript.parentNode.style;s.visibility="hidden";setTimeout(function(){s.visibility="visible"},5000)}}catch(e){}`;
+  `try{if(Object.keys(sessionStorage).some(function(k){return k.startsWith("${TAB_PREFIX}${page}-")})){var s=document.currentScript.parentNode.style;s.visibility="hidden";s.minHeight="99999px";setTimeout(function(){s.visibility="visible";s.minHeight=""},5000)}}catch(e){}`;
 
 /**
  * Goes around a list with filters. The server builds the list without them, so on a reload this
@@ -169,7 +185,10 @@ const hideScript = (page: string) =>
 export function UntilRestored({ page, children }: { page: string; children: ReactNode }) {
   const { ready } = useGuide();
   return (
-    <div suppressHydrationWarning style={ready ? { visibility: "visible" } : undefined}>
+    <div
+      suppressHydrationWarning
+      style={ready ? { visibility: "visible", minHeight: 0 } : undefined}
+    >
       <script
         // Only the copy in the server's HTML has to run. React warns about any other.
         type={typeof window === "undefined" ? "text/javascript" : "text/plain"}
