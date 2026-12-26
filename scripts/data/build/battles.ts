@@ -103,6 +103,7 @@ function buildParty(party: GamePartyMember[], doc?: RawTrainer): PartyMember[] {
       level: member.level,
       abilities,
       item: item ? slugify(item.name) : null,
+      ivs: member.ivs,
       moves: member.moves.map((move) => slugify(requireMove(move).name)),
       correction: null,
     };

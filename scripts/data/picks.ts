@@ -52,7 +52,7 @@ if (isMainThread) {
   const { index, workers } = workerData as { index: number; workers: number };
   const results: Results = {};
   for (const { key, battle, variant } of jobs.filter((_, i) => i % workers === index)) {
-    results[key] = findPicks(battle, variant.party, data);
+    results[key] = findPicks(battle, variant.party, data, variant.starter);
   }
   parentPort!.postMessage(results);
 }

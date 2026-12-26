@@ -3,6 +3,7 @@ import { Sprite } from "@/components/pokemon-image";
 import { TypeChips } from "@/components/type-chip";
 import { cn } from "@/lib/cn";
 import { getAbility, getMove, getSpecies } from "@/lib/data";
+import { specialsFor } from "@/lib/data/specials";
 import type { Opponent } from "@/lib/game/battle-analysis";
 import type { Pick } from "@/lib/game/model";
 
@@ -64,7 +65,10 @@ function MoveLinks({ ids }: { ids: string[] }) {
 }
 
 function describeOrigin({ species, from, place }: Pick): string {
-  return species === from ? `From ${place}.` : `Evolves from ${getSpecies(from).name}, ${place}.`;
+  if (species === from) return `From ${place}.`;
+  // You only get one of each three starters.
+  const isChoice = specialsFor(from).some((s) => s.kind === "starter" && s.place === place);
+  return `Evolves from ${getSpecies(from).name}, ${isChoice ? "if you chose it in " : ""}${place}.`;
 }
 
 function Opponents({ party, beats }: { party: Opponent[]; beats: number[] }) {

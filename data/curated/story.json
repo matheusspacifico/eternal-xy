@@ -275,11 +275,11 @@
         "gets": ["King's Rock, from Lysandre"]
       },
       {
-        "area": "route-14",
-        "gets": ["TM06 Toxic, from the Hex Maniac staring at the swamp"]
+        "battle": "rival-route-14"
       },
       {
-        "battle": "rival-route-14"
+        "area": "route-14",
+        "gets": ["TM06 Toxic, from the Hex Maniac staring at the swamp"]
       },
       {
         "area": "laverre-city",

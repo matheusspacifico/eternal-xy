@@ -48,8 +48,12 @@ const LEGENDARY = new Set([
 ]);
 /** With 1 HP, a Rocky Helmet or a turn of Toxic ends it, which a damage calculator can't see. */
 const TOO_FRAGILE = new Set(["shedinja"]);
+/** Your rival waits halfway through Victory Road, so its later caves are still ahead. */
+const STILL_AHEAD: Record<string, string[]> = {
+  "rival-victory-road": ["Third cave", "Waterfall area", "Final cave"],
+};
 /** Abilities that make a Pokémon far worse than its stats suggest. */
-const CRIPPLING = new Set(["truant", "slow-start", "defeatist"]);
+const CRIPPLING = new Set(["truant", "slow-start", "defeatist", "zen-mode"]);
 
 export interface PickData {
   species: Species[];
@@ -83,13 +87,17 @@ export interface Progress {
 
 export function progressBefore(battleId: string, story: StoryChapter[]): Progress {
   const won = new Set<string>();
+  const before = new Set<string>();
   for (const { chapter, stops } of story) {
-    const passed = new Set<string>();
+    const here = stops.flatMap((stop) => ("battle" in stop ? [] : [stop.place.split(",")[0]!]));
+    // Places this chapter doesn't lead to are a trip back, which you can make from its start.
+    const passed = new Set([...before].filter((place) => !here.includes(place)));
     for (const stop of stops) {
       if (!("battle" in stop)) passed.add(stop.place.split(",")[0]!);
       else if (stop.battle === battleId) return { chapter, passed, won };
       else won.add(stop.battle);
     }
+    for (const place of here) before.add(place);
   }
   throw new Error(`${battleId} is not on the journey`);
 }
@@ -121,10 +129,19 @@ export interface Origin {
   from: string;
   place: string;
   chapter: number;
+  /** How often you meet it there, in percent. */
+  rate: number;
+  /** Every stage it goes through, with the levels at which it learns moves as that one. */
+  stages: { id: string; since: number; until: number }[];
 }
 
 /** Everything that can be on your team when the battle starts, with where its family is caught. */
-export function ownedBefore(now: Progress, level: number, data: PickData): Map<string, Origin> {
+export function ownedBefore(
+  now: Progress,
+  level: number,
+  data: PickData,
+  starter: string | null = null,
+): Map<string, Origin> {
   const owned = new Map<string, Origin>();
   for (const area of data.areas) {
     for (const table of area.sections.flatMap(({ tables }) => tables)) {
@@ -135,24 +152,42 @@ export function ownedBefore(now: Progress, level: number, data: PickData): Map<s
         if (rate < 4 || levels[0] > level) continue;
         for (const id of species) {
           if (!owned.has(id)) {
-            owned.set(id, { from: id, place: area.name, chapter });
+            const stages = [{ id, since: levels[0], until: level }];
+            owned.set(id, { from: id, place: area.name, chapter, rate, stages });
           }
         }
       }
     }
   }
-  for (const { species, place, chapter, after } of data.specials) {
+  for (const { species, place, chapter, after, level: caught } of data.specials) {
+    // You only ever had one of the three.
+    if (starter && place === "Aquacorde Town" && species !== starter) continue;
     const yours = after ? now.won.has(after) : reached({ place, chapter }, now);
-    if (yours && !owned.has(species)) owned.set(species, { from: species, place, chapter });
+    if (!yours || owned.has(species)) continue;
+    const stages = [{ id: species, since: parseInt(caught ?? "1"), until: level }];
+    owned.set(species, { from: species, place, chapter, rate: 100, stages });
   }
 
   for (let grown = true; grown;) {
     grown = false;
     for (const evolution of data.evolutions) {
       const origin = owned.get(evolution.from);
-      if (!origin || owned.has(evolution.to)) continue;
+      const wild = owned.get(evolution.to);
+      // Raising a common one beats hunting for its rare evolution.
+      if (!origin || (wild && (wild.from !== evolution.to || origin.rate < 2 * wild.rate)))
+        continue;
       if (!canEvolve(evolution, origin, now, level, data)) continue;
-      owned.set(evolution.to, origin);
+      const need = evolutionNeed(evolution.method);
+      const last = origin.stages.at(-1)!;
+      const since = Math.max(last.since, need.kind === "level" ? need.level : 0);
+      // An evolution by level ends the stage; one by item or friendship can wait.
+      const until = need.kind === "level" ? since : level;
+      const stages = [
+        ...origin.stages.slice(0, -1),
+        { ...last, until },
+        { id: evolution.to, since, until: level },
+      ];
+      owned.set(evolution.to, { ...origin, stages });
       grown = true;
     }
   }
@@ -205,8 +240,14 @@ function isItemReached(name: string, now: Progress, data: PickData): boolean {
   );
 }
 
-export function knownMoves(id: string, now: Progress, level: number, data: PickData): string[] {
-  const { levelUp, machines } = data.learnsets[id]!;
+export function knownMoves(
+  id: string,
+  now: Progress,
+  level: number,
+  data: PickData,
+  { stages }: Origin,
+): string[] {
+  const { machines } = data.learnsets[id]!;
   const owned = new Set(
     data.items
       .filter((i) => i.category === "machine" && i.sources.some((s) => hasSource(s, now)))
@@ -214,9 +255,15 @@ export function knownMoves(id: string, now: Progress, level: number, data: PickD
   );
   return [
     ...new Set([
-      ...levelUp
-        .filter((m) => m.level <= level && (m.level > 1 || now.chapter > MOVE_REMINDER_CHAPTER))
-        .map((m) => m.move),
+      ...stages.flatMap(({ id: stage, since, until }, i) => {
+        const known = data.learnsets[stage]!.levelUp;
+        if (now.chapter > MOVE_REMINDER_CHAPTER)
+          return known.filter((m) => m.level <= level).map((m) => m.move);
+        const list = known.filter((m) => m.level <= until);
+        // A wild one knows the last four moves up to its level; what it skipped is gone.
+        const wild = i === 0 ? list.filter((m) => m.level <= since).slice(-4) : [];
+        return [...wild, ...list.filter((m) => m.level >= since && m.level > 1)].map((m) => m.move);
+      }),
       ...machines.filter((machine) => owned.has(machine)).map((m) => data.machineMoves[m]!),
     ]),
   ];
@@ -231,17 +278,24 @@ interface Boss {
   around: Weather | null;
 }
 
-export function findPicks(battle: Battle, party: PartyMember[], data: PickData): Pick[] {
+export function findPicks(
+  battle: Battle,
+  party: PartyMember[],
+  data: PickData,
+  starter: string | null = null,
+): Pick[] {
   const now = progressBefore(battle.id, data.story);
   const level = Math.max(...party.map((member) => member.level));
   const speciesById = new Map(data.species.map((s) => [s.id, s]));
   const moveById = new Map(data.moves.map((move) => [move.id, move]));
   const bosses = toBosses(battle, party, speciesById, moveById, data.items);
 
-  const contenders = [...ownedBefore(now, level, data)].flatMap(([id, { from, place }]) => {
+  const reachable = { ...data, areas: withoutLaterParts(data.areas, battle) };
+  const contenders = [...ownedBefore(now, level, reachable, starter)].flatMap(([id, origin]) => {
+    const { from, place } = origin;
     if (LEGENDARY.has(id) || TOO_FRAGILE.has(id)) return [];
     const { abilities } = speciesById.get(id)!;
-    const moves = knownMoves(id, now, level, data)
+    const moves = knownMoves(id, now, level, data, origin)
       .filter((move) => dependability(move) === 1 && !UNPREDICTABLE.has(move))
       .map((move) => moveById.get(move)!);
 
@@ -254,7 +308,9 @@ export function findPicks(battle: Battle, party: PartyMember[], data: PickData):
 
     const { beats, ability } = best;
     // Worth naming when the other ability wins fewer duels, or cripples it.
-    const matters = abilities.length > results.length || (other?.beats.length ?? 0) < beats.length;
+    const known = best.moves.map((move) => moveById.get(move)!);
+    const same = other ? play(id, other.ability, level, known, bosses).beats : [];
+    const matters = beats.some((i) => !same.includes(i));
     const pick: Pick = {
       species: id,
       ability: abilities.length > 1 && matters ? ability : null,
@@ -272,6 +328,16 @@ export function findPicks(battle: Battle, party: PartyMember[], data: PickData):
     .filter(({ pick }) => !families.has(pick.from) && families.add(pick.from))
     .slice(0, PICKS_SHOWN)
     .map(({ pick }) => pick);
+}
+
+function withoutLaterParts(areas: Area[], { id, place }: Battle): Area[] {
+  const ahead = STILL_AHEAD[id];
+  if (!ahead) return areas;
+  return areas.map((area) =>
+    area.name === place
+      ? { ...area, sections: area.sections.filter(({ name }) => !ahead.includes(name!)) }
+      : area,
+  );
 }
 
 function toBosses(
@@ -292,20 +358,31 @@ function toBosses(
     const ability = mega ? mega.abilities[0]! : member.abilities[0]!;
     const build = {
       level: member.level,
+      ivs: allSix(member.ivs),
       ability: requireAbility(ability).name,
       item: items.find((item) => item.id === member.item)?.name,
     };
     return {
-      fighter: makeFighter((mega ?? species).id, build, moves),
+      fighter: makeFighter(
+        (mega ?? species).id,
+        build,
+        moves,
+        [ability, member.abilities[0]].includes("intimidate"),
+      ),
       own: ownWeather(opponents[i]!),
       around: around[i]!,
     };
   });
 }
 
+const allSix = (iv: number) => ({ hp: iv, atk: iv, def: iv, spa: iv, spd: iv, spe: iv });
+
 function play(id: string, ability: string, level: number, moves: Move[], bosses: Boss[]) {
-  const ivs = { hp: 15, atk: 15, def: 15, spa: 15, spd: 15, spe: 15 };
-  const mine = makeFighter(id, { level, ability: requireAbility(ability).name, ivs }, moves);
+  const mine = makeFighter(
+    id,
+    { level, ability: requireAbility(ability).name, ivs: allSix(15) },
+    moves,
+  );
   // Whoever comes in last decides the weather; the boss's own setter is given the benefit.
   const outcomes = bosses.map(({ fighter, own, around }) =>
     duel(mine, fighter, own ?? WEATHER_ABILITY[ability] ?? around),

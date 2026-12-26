@@ -42,7 +42,7 @@ The creator's files are not redistributed here. To rebuild from scratch:
    `pnpm data:game "<release>/Game Files/Legal version/luma/titles/0004000000055D00"`
 3. Run `pnpm data`, then `pnpm assets` for the images.
 
-After editing anything in `data/curated/`, `pnpm data` is enough, and it needs none of the creator's files. It takes about a minute, because it plays out every suggested matchup.
+After editing anything in `data/curated/`, `pnpm data` is enough, and it needs none of the creator's files. It takes a minute or two, because it plays out every possible matchup.
 
 ## Development
 

@@ -36,7 +36,9 @@ function isBehindYou(place: string, chapter: number | null, battleId: string): b
   if (chapter === null || chapter > road[here]!.chapter) return false;
   if (chapter < road[here]!.chapter) return true;
   const at = road.findIndex((stop) => stop.chapter === chapter && stop.place === place);
-  return at >= 0 && at < here;
+  // A place this chapter doesn't lead to is a trip back, which you can make from its start.
+  if (at < 0) return road.some((stop) => stop.place === place && stop.chapter < chapter);
+  return at < here;
 }
 
 const hasItemBy = (id: string, battleId: string) =>
@@ -79,10 +81,15 @@ describe("suggested counters", () => {
   it("only uses moves that can be learned by then", () => {
     for (const { key, battle, party, pick } of picks) {
       const level = Math.max(...party.map((member) => member.level));
-      const { levelUp, machines } = getLearnset(pick.species);
+      const { machines } = getLearnset(pick.species);
+      const family = familyDownTo(pick.species, pick.from);
       for (const move of pick.moves) {
-        const natural = levelUp.some(
-          (m) => m.move === move && m.level <= level && (m.level > 1 || battle.chapter > 7),
+        // Only the stage you catch can come with moves from level 1.
+        const natural = family.some((stage, i) =>
+          getLearnset(stage).levelUp.some(
+            (m) =>
+              m.move === move && m.level <= level && (i === 0 || m.level > 1 || battle.chapter > 7),
+          ),
         );
         const machine = machineByMove.get(move);
         const taught = machine && machines.includes(machine) && hasItemBy(machine, battle.id);

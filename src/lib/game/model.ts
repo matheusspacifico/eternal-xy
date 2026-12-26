@@ -129,6 +129,8 @@ export interface PartyMember {
   /** More than one when the game picks at random. */
   abilities: string[];
   item: string | null;
+  /** The same for all six stats, 0 to 31. */
+  ivs: number;
   moves: string[];
   /** What the creator's PDF says instead, when it disagrees with the game. */
   correction: string | null;
