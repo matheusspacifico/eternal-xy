@@ -8,23 +8,14 @@ import { TypeChip } from "@/components/type-chip";
 import { TypePicker } from "@/components/types/type-picker";
 import { defensiveProfile } from "@/lib/game/matchup";
 import { effectiveness, TYPES, type TypeName } from "@/lib/game/type-chart";
-
-export interface RosterEntry {
-  id: string;
-  name: string;
-  sprite: number;
-  types: TypeName[];
-}
+import { describeWalls, findTyping, findWalls, type RosterEntry } from "@/lib/game/type-tools";
 
 const EXAMPLES = 12;
 
 /** Pick what you are facing and see what hurts it. */
 export function DefenceLab({ roster }: { roster: RosterEntry[] }) {
   const [types, setTypes] = useState<TypeName[]>(["Dragon", "Flying"]);
-  const matches = roster.filter(
-    (entry) =>
-      entry.types.length === types.length && types.every((type) => entry.types.includes(type)),
-  );
+  const matches = findTyping(roster, types);
 
   return (
     <div className="grid gap-6 lg:grid-cols-[3fr_2fr]">
@@ -47,7 +38,9 @@ export function DefenceLab({ roster }: { roster: RosterEntry[] }) {
               {matches.slice(0, EXAMPLES).map((entry) => (
                 <li key={entry.id}>
                   <Link
-                    href={`/pokedex/${entry.id}`}
+                    href={
+                      entry.baseId ? `/pokedex/${entry.baseId}#${entry.id}` : `/pokedex/${entry.id}`
+                    }
                     title={entry.name}
                     className="block rounded-md hover:bg-sunken"
                   >
@@ -75,8 +68,6 @@ export function CoverageLab({ roster }: { roster: RosterEntry[] }) {
     { value: 0.5, label: "Barely scratches", types: TYPES.filter((type) => best([type]) === 0.5) },
     { value: 0, label: "Can't touch", types: TYPES.filter((type) => best([type]) === 0) },
   ].filter((group) => group.types.length > 0);
-
-  const walls = types.length > 0 ? roster.filter((entry) => best(entry.types) < 1) : [];
 
   return (
     <div className="grid gap-6 lg:grid-cols-[3fr_2fr]">
@@ -107,16 +98,13 @@ export function CoverageLab({ roster }: { roster: RosterEntry[] }) {
                 </div>
               ))}
             </dl>
-            <p className="mt-5">{describeWalls(walls.map((entry) => entry.name))}</p>
+            <p className="mt-5">{describeWalls(findWalls(roster, types))}</p>
+            <p className="mt-1 text-sm text-muted">
+              An ability counts only if the Pokémon always has it.
+            </p>
           </>
         )}
       </div>
     </div>
   );
-}
-
-function describeWalls(names: string[]): string {
-  if (names.length === 0) return "Nothing in the game resists all of them.";
-  if (names.length <= 4) return `Only ${names.join(", ")} can resist all of them.`;
-  return `${names.length} Pokémon resist all of them, for example ${names.slice(0, 4).join(", ")}.`;
 }

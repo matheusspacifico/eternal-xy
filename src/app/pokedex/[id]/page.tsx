@@ -24,6 +24,7 @@ import {
 import { getItem } from "@/lib/data/items";
 import { defensiveProfile } from "@/lib/game/matchup";
 import type { Species } from "@/lib/game/model";
+import { sureAbility } from "@/lib/game/type-tools";
 
 type Props = PageProps<"/pokedex/[id]">;
 
@@ -51,8 +52,6 @@ export default async function PokemonPage({ params }: Props) {
   const learnset = getLearnset(species.id);
   const formes = formesOf(species.id);
   const battles = battlesWith(species.id);
-  // A Pokémon with only one possible ability always defends with it.
-  const ability = species.abilities.length === 1 ? species.abilities[0] : null;
 
   return (
     <>
@@ -79,7 +78,9 @@ export default async function PokemonPage({ params }: Props) {
           <WhereToFind id={species.id} />
         </Section>
         <Section id="matchups" title="Weaknesses and resistances">
-          <MatchupList matchups={defensiveProfile({ types: species.types, ability })} />
+          <MatchupList
+            matchups={defensiveProfile({ types: species.types, ability: sureAbility(species) })}
+          />
         </Section>
         <Section id="abilities" title="Abilities">
           <Abilities species={species} />
@@ -162,7 +163,6 @@ function Section({
 }
 
 function FormeCard({ forme }: { forme: Species }) {
-  const ability = forme.abilities.length === 1 ? forme.abilities[0]! : null;
   const stone = forme.megaStone ? getItem(forme.megaStone) : null;
   return (
     <article id={forme.id} className="rounded-xl bg-panel p-4 sm:p-5">
@@ -188,7 +188,10 @@ function FormeCard({ forme }: { forme: Species }) {
       </header>
       <div className="mt-4 grid gap-4 sm:grid-cols-2">
         <StatBars stats={forme.stats} />
-        <MatchupList matchups={defensiveProfile({ types: forme.types, ability })} size="sm" />
+        <MatchupList
+          matchups={defensiveProfile({ types: forme.types, ability: sureAbility(forme) })}
+          size="sm"
+        />
       </div>
     </article>
   );

@@ -1,8 +1,9 @@
 import type { Metadata } from "next";
-import { CoverageLab, DefenceLab, type RosterEntry } from "@/components/types/type-lab";
+import { CoverageLab, DefenceLab } from "@/components/types/type-lab";
 import { TypeMatrix } from "@/components/types/type-matrix";
-import { baseSpecies } from "@/lib/data";
+import { species } from "@/lib/data";
 import { GEN6_RULES } from "@/lib/game/gen6-rules";
+import { sureAbility, type RosterEntry } from "@/lib/game/type-tools";
 
 export const metadata: Metadata = {
   title: "Type chart",
@@ -11,12 +12,16 @@ export const metadata: Metadata = {
 };
 
 export default function TypesPage() {
-  const roster: RosterEntry[] = baseSpecies.map(({ id, name, sprite, types }) => ({
-    id,
-    name,
-    sprite,
-    types,
-  }));
+  const roster: RosterEntry[] = species
+    .toSorted((a, b) => a.num - b.num)
+    .map((entry) => ({
+      id: entry.id,
+      baseId: entry.baseId,
+      name: entry.name,
+      sprite: entry.sprite,
+      types: entry.types,
+      ability: sureAbility(entry),
+    }));
 
   return (
     <>
