@@ -208,3 +208,16 @@ export interface Item {
   sources: ItemSource[];
   note: string | null;
 }
+
+export type SpecialKind = "starter" | "gift" | "trade" | "fossil" | "static" | "ambush";
+
+/** A way to get a Pokémon that isn't a normal wild encounter. */
+export interface SpecialEncounter {
+  species: string;
+  kind: SpecialKind;
+  place: string;
+  detail: string;
+  /** "15", or "10 to 12" when it varies. */
+  level: string | null;
+  chapter: number;
+}

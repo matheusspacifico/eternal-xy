@@ -142,11 +142,18 @@ export function familyRoot(id: string): string {
   return previous ? familyRoot(previous.from) : id;
 }
 
-/** Battles whose party includes the species or one of its formes. */
-export function battlesWith(id: string): Battle[] {
-  return battles.filter((battle) =>
-    battle.variants.some(({ party }) =>
-      party.some((member) => (getSpecies(member.species).baseId ?? member.species) === id),
-    ),
-  );
+export interface Appearance {
+  battle: Battle;
+  level: number;
+}
+
+/** Battles whose party includes the species or one of its formes, with the level it has there. */
+export function battlesWith(id: string): Appearance[] {
+  return battles.flatMap((battle) => {
+    const levels = battle.variants
+      .flatMap(({ party }) => party)
+      .filter((member) => (getSpecies(member.species).baseId ?? member.species) === id)
+      .map((member) => member.level);
+    return levels.length > 0 ? [{ battle, level: Math.max(...levels) }] : [];
+  });
 }
