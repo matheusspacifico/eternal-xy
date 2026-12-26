@@ -16,8 +16,11 @@ interface BattleRowProps {
 
 /** A battle in the list of all battles: who, where, with what, and what to bring. */
 export function BattleRow({ battle, variant, isKnown, href }: BattleRowProps) {
+  // The end of a role such as "Battle Chateau, second team" tells battles with one trainer apart.
+  const [, which] = battle.role.split(", ");
   const facts = [
     variant.levels,
+    which,
     battle.format !== "Single" && `${battle.format} Battle`,
     battle.optional && "optional",
   ];

@@ -38,7 +38,7 @@ export default function BattlesPage() {
       <BattleSection
         id="chateau"
         title="Battle Chateau"
-        intro="Gym Leaders, the Elite Four and the Champion turn up for rematches as your rank climbs. Each has a fixed team."
+        intro="Gym Leaders, the Elite Four and the Champion turn up for rematches as your rank climbs. Gym Leaders have two teams: a first one, and a stronger second one once you are Champion."
         battles={battles.filter(({ group }) => group === "chateau")}
       />
     </>
