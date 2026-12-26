@@ -2,7 +2,13 @@ import { Dex } from "@pkmn/dex";
 import { describe, expect, it } from "vitest";
 import { opponentsOf, warningsFor } from "../src/lib/battles/opponents";
 import { battles, getBattle } from "../src/lib/data";
-import { hitOn, listThreats, rateAttacks, typesToBring } from "../src/lib/game/battle-analysis";
+import {
+  describeWeather,
+  hitOn,
+  listThreats,
+  rateAttacks,
+  typesToBring,
+} from "../src/lib/game/battle-analysis";
 
 const dex = Dex.forGen(6);
 const teams = battles.flatMap((battle) =>
@@ -31,7 +37,11 @@ describe("what to watch for", () => {
     ["Puts you to sleep", (m) => m.status === "slp" || m.id === "yawn"],
     ["Has a one-hit knockout move", (m) => m.ohko],
     ["Gets stronger every turn", raisesItself],
-    ["Changes the weather or field", (m) => m.weather || m.terrain || m.pseudoWeather],
+    ["Changes the weather", (m) => m.weather],
+    ["Strengthens its Electric moves", (m) => m.terrain],
+    ["Reverses who goes first", (m) => m.pseudoWeather],
+    ["Punishes switching in", (m) => /spikes|rock|web/.test(m.sideCondition ?? "")],
+    ["Can double its Speed", (m) => m.sideCondition === "tailwind"],
     ["Halves your damage for a while", (m) => ["reflect", "lightscreen"].includes(m.id)],
     ["Throws your damage back", (m) => ["counter", "mirrorcoat", "metalburst"].includes(m.id)],
     ["Takes you down with it", (m) => m.id === "destinybond" || m.selfdestruct === "always"],
@@ -64,12 +74,12 @@ describe("what to watch for", () => {
     );
   });
 
-  it("only calls a Pokémon faster than it looks when something sets it off", () => {
-    expect(entries("siebold", "Faster than it looks")).toEqual([
+  it("only says an ability doubles Speed when something sets it off", () => {
+    expect(entries("siebold", "Can double its Speed")).toEqual([
       "Kingdra: Swift Swim",
       "Ludicolo: Swift Swim",
     ]);
-    expect(entries("korrina", "Faster than it looks")).toEqual(["Hawlucha: Unburden"]);
+    expect(entries("korrina", "Can double its Speed")).toEqual(["Hawlucha: Unburden"]);
   });
 });
 
@@ -90,6 +100,13 @@ describe("weather a team brings itself", () => {
       .filter(({ weather }) => weather)
       .map(({ species }) => species.name);
     expect(names).toEqual(["Tyranitar"]);
+  });
+
+  it("says so, but only when it changes the numbers", () => {
+    expect(describeWeather(team("malva"))).toMatch(/^their sun, which halves Water/);
+    expect(describeWeather(team("siebold"))).toMatch(/^their rain, which halves Fire/);
+    expect(describeWeather(team("diantha"))).toBeNull();
+    expect(describeWeather(team("viola"))).toBeNull();
   });
 
   it("knows Weather Ball turns to Fire on a team with Sunny Day", () => {

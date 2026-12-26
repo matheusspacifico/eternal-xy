@@ -74,6 +74,21 @@ export function hitOn(opponent: Opponent, type: TypeName): Matchup {
   };
 }
 
+const WEATHER_WORDS: Partial<Record<Weather, string>> = {
+  sun: "sun, which halves Water moves and makes Fire moves stronger",
+  rain: "rain, which halves Fire moves and makes Water moves stronger",
+};
+
+/** Names the weather already counted in the numbers; null when none of it changes them. */
+export function describeWeather(party: Opponent[]): string | null {
+  const weather = party.map((opponent) => opponent.weather).find((w) => w && WEATHER_WORDS[w]);
+  if (!weather) return null;
+  const everyone = party.every((opponent) => opponent.weather === weather);
+  const owner = party.find((opponent) => opponent.weather === weather)!;
+  const whose = everyone ? "their" : `${(owner.mega ?? owner.species).name}'s`;
+  return `${whose} ${WEATHER_WORDS[weather]}`;
+}
+
 export interface AttackRating {
   type: TypeName;
   /** One multiplier per opponent, in party order. */
@@ -318,9 +333,14 @@ const RULES: WarningRule[] = [
   },
   {
     label: "Faster than it looks",
-    advice:
-      "Choice Scarf adds half its Speed again but locks it into one move. The abilities double it, once the weather is right or the held item is used up.",
+    advice: "Choice Scarf adds half its Speed again but locks it into one move.",
     items: ["choice-scarf"],
+  },
+  {
+    label: "Can double its Speed",
+    advice:
+      "Swift Swim and Chlorophyll need the right weather and Unburden a used-up item. Tailwind lasts 4 turns.",
+    moves: ["tailwind"],
     when: (opponent, party, nameOf) => {
       const { ability, item } = battleForm(opponent);
       const weather = WEATHER_SPEED[ability ?? ""];
@@ -329,6 +349,11 @@ const RULES: WarningRule[] = [
         : ability === "unburden" && ONE_USE_ITEM.test(item ?? "");
       return ready ? [nameOf("ability", ability!)] : [];
     },
+  },
+  {
+    label: "Reverses who goes first",
+    advice: "In Trick Room the slowest Pokémon moves first, for 5 turns.",
+    moves: ["trick-room"],
   },
   {
     label: "Changes type when it attacks",
@@ -353,11 +378,16 @@ const RULES: WarningRule[] = [
     moves: ["reflect", "light-screen"],
   },
   {
-    label: "Changes the weather or field",
+    label: "Changes the weather",
     advice:
-      "Weather lasts 5 turns, or 8 with the matching rock. Sun strengthens Fire and halves Water, and rain does the opposite. In Trick Room the slowest goes first.",
+      "It lasts 5 turns, or 8 with the matching rock. Sun strengthens Fire and halves Water, and rain does the opposite.",
     abilities: ["drought", "drizzle", "snow-warning", "sand-stream"],
-    moves: ["sunny-day", "rain-dance", "hail", "trick-room", "tailwind", "electric-terrain"],
+    moves: ["sunny-day", "rain-dance", "hail"],
+  },
+  {
+    label: "Strengthens its Electric moves",
+    advice: "Electric Terrain adds 50% for 5 turns, for anyone touching the ground.",
+    moves: ["electric-terrain"],
   },
   {
     label: "Punishes switching in",
