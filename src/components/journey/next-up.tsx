@@ -5,6 +5,7 @@ import { BeatenToggle, toggleWin } from "@/components/beaten-toggle";
 import { BattleFace } from "@/components/journey/battle-face";
 import { describeLevels, pickVariant, useJourney } from "@/components/journey/use-journey";
 import { Sprite } from "@/components/pokemon-image";
+import { CopySaveLink } from "@/components/save-transfer";
 import { TypeChips, typeStyle, TypeIcon } from "@/components/type-chip";
 import { Select } from "@/components/ui/fields";
 import type { JourneyChapter } from "@/lib/journey/journey-data";
@@ -80,6 +81,10 @@ export function NextUp({ chapters }: { chapters: JourneyChapter[] }) {
             </optgroup>
           ))}
         </Select>
+      </div>
+
+      <div className="mt-5">
+        <CopySaveLink />
       </div>
     </aside>
   );
