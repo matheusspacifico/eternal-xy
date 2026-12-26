@@ -5,7 +5,7 @@ import { Sprite } from "@/components/pokemon-image";
 import { TypeChip, TypeChips } from "@/components/type-chip";
 import { Combobox } from "@/components/ui/combobox";
 import { moveTypeFor } from "@/lib/game/matchup";
-import type { Fighter } from "@/lib/game/team";
+import { isTypeUnknown, type Fighter, type TeamMove } from "@/lib/game/team";
 import type { TeamMember } from "@/lib/store/guide-store";
 import type { TeamData, TeamSpecies } from "@/lib/team/team-data";
 
@@ -85,9 +85,9 @@ export function TeamSlot({ member, species, fighter, data, onChange, onRemove }:
         {member.moves.map((id) => {
           const move = data.moves.get(id)!;
           return (
-            <li key={id} className="flex items-center gap-2 py-1.5">
+            <li key={id} className="flex flex-wrap items-center gap-x-2 py-1.5">
               <span className="w-24 shrink-0">
-                <TypeChip type={moveTypeFor(move, fighter.ability)} size="sm" />
+                <MoveType move={move} ability={fighter.ability} />
               </span>
               <span className="min-w-0 flex-1 truncate font-bold">{move.name}</span>
               <span className="tnum text-sm text-muted">
@@ -103,6 +103,11 @@ export function TeamSlot({ member, species, fighter, data, onChange, onRemove }:
               >
                 ×
               </button>
+              {isTypeUnknown(move) && (
+                <p className="w-full text-xs text-muted">
+                  Its type depends on IVs, so the matchups leave it out.
+                </p>
+              )}
             </li>
           );
         })}
@@ -116,7 +121,7 @@ export function TeamSlot({ member, species, fighter, data, onChange, onRemove }:
           render={(move) => (
             <span className="flex items-center gap-2">
               <span className="min-w-0 flex-1 truncate">{move.name}</span>
-              <TypeChip type={move.type} size="sm" />
+              <MoveType move={move} ability={fighter.ability} />
               <span className="tnum w-10 text-right text-xs text-muted">
                 {move.category === "Status" ? "–" : (move.power ?? "?")}
               </span>
@@ -127,4 +132,10 @@ export function TeamSlot({ member, species, fighter, data, onChange, onRemove }:
       )}
     </article>
   );
+}
+
+/** The type a move has when this Pokémon uses it. */
+function MoveType({ move, ability }: { move: TeamMove; ability: Fighter["ability"] }) {
+  if (isTypeUnknown(move)) return <span className="text-xs text-muted">Varies</span>;
+  return <TypeChip type={moveTypeFor(move, ability)} size="sm" />;
 }

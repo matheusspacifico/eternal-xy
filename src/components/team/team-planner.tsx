@@ -6,7 +6,7 @@ import { MatchupBoard } from "@/components/team/matchup-board";
 import { TeamSlot } from "@/components/team/team-slot";
 import { TypeChip, TypeChips } from "@/components/type-chip";
 import { Combobox } from "@/components/ui/combobox";
-import { coverageGaps, sharedWeaknesses, type Fighter } from "@/lib/game/team";
+import { attacksOf, coverageGaps, sharedWeaknesses, type Fighter } from "@/lib/game/team";
 import { TEAM_SIZE, updateGuide, useGuide, type TeamMember } from "@/lib/store/guide-store";
 import type { StoryBattle } from "@/lib/store/progress";
 import { knownMembers, megaOf, toFighter } from "@/lib/team/members";
@@ -67,7 +67,7 @@ function Planner({ saved, data, groups, order }: PlannerProps) {
   const team = knownMembers(saved, data);
   const fighters = team.map((member) => toFighter(member, data));
   const megas = team.filter((member) => megaOf(member, data)).length;
-  const armed = fighters.some((f) => f.moves.some((move) => move.category !== "Status"));
+  const armed = fighters.some((fighter) => attacksOf(fighter).length > 0);
 
   const setTeam = (change: (team: TeamMember[]) => TeamMember[]) =>
     updateGuide((guide) => ({ ...guide, team: change(knownMembers(guide.team, data)) }));

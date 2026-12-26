@@ -57,7 +57,9 @@ export function MatchupBoard({ team, groups, order, moves, armed }: MatchupBoard
       </div>
 
       {!armed ? (
-        <p className="mt-4">Give your Pokémon some moves to see how they do against this team.</p>
+        <p className="mt-4">
+          Give your Pokémon some attacking moves to see how they do against this team.
+        </p>
       ) : (
         <>
           {open.length > 0 && <OpenChoice battleId={battle.id} team={variant} open={open} />}
