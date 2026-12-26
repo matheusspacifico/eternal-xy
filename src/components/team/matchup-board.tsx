@@ -7,36 +7,37 @@ import { Sprite } from "@/components/pokemon-image";
 import { Select } from "@/components/ui/fields";
 import { chooseVariant } from "@/lib/battles/variant";
 import { cn } from "@/lib/cn";
-import type { Rival, Starter } from "@/lib/game/model";
-import { advantage, exchange, type Fighter } from "@/lib/game/team";
+import { advantage, exchange, type Fighter, type TeamMove } from "@/lib/game/team";
 import { useGuide } from "@/lib/store/guide-store";
 import { findPosition, type StoryBattle } from "@/lib/store/progress";
-
-export interface PlannedBattle {
-  id: string;
-  label: string;
-  variants: { id: string; rival: Rival | null; starter: Starter | null; party: Fighter[] }[];
-}
+import type { BattleGroup } from "@/lib/team/planned-battles";
 
 interface MatchupBoardProps {
   team: Fighter[];
-  battles: PlannedBattle[];
-  story: StoryBattle[];
+  groups: BattleGroup[];
+  order: StoryBattle[];
+  /** Every move by id, to look up what the opponents use. */
+  moves: Map<string, TeamMove>;
   /** False until someone on the team has a damaging move. */
   armed: boolean;
 }
 
 /** Your team down the side, theirs across the top: what you do to each other. */
-export function MatchupBoard({ team, battles, story, armed }: MatchupBoardProps) {
+export function MatchupBoard({ team, groups, order, moves, armed }: MatchupBoardProps) {
   const { state } = useGuide();
   const [chosen, setChosen] = useState<string | null>(null);
 
-  const next = findPosition(story, state.beaten).next;
-  const battle = battles.find((b) => b.id === (chosen ?? next)) ?? battles[0]!;
+  const battles = groups.flatMap((group) => group.battles);
+  const { next } = findPosition(order, state.beaten);
+  const battle = battles.find(({ id }) => id === (chosen ?? next)) ?? battles[0]!;
   const { variant } = chooseVariant(battle.variants, state);
+  const party: Fighter[] = variant.party.map((opponent) => ({
+    ...opponent,
+    moves: opponent.moves.map((id) => moves.get(id)!),
+  }));
 
-  const rows = team.map((mine) => variant.party.map((theirs) => exchange(mine, theirs)));
-  const answers = variant.party.map((_, column) => {
+  const rows = team.map((mine) => party.map((theirs) => exchange(mine, theirs)));
+  const answers = party.map((_, column) => {
     const ranked = team
       .map((mine, row) => ({
         mine,
@@ -52,11 +53,15 @@ export function MatchupBoard({ team, battles, story, armed }: MatchupBoardProps)
     <div className="mt-3">
       <div className="max-w-md">
         <Select label="Battle" value={battle.id} onChange={setChosen}>
-          {battles.map(({ id, label }) => (
-            <option key={id} value={id}>
-              {label}
-              {id === next ? " (next)" : ""}
-            </option>
+          {groups.map(({ label, battles }) => (
+            <optgroup key={label} label={label}>
+              {battles.map(({ id, label }) => (
+                <option key={id} value={id}>
+                  {label}
+                  {id === next ? " (next)" : ""}
+                </option>
+              ))}
+            </optgroup>
           ))}
         </Select>
       </div>
@@ -77,7 +82,7 @@ export function MatchupBoard({ team, battles, story, armed }: MatchupBoardProps)
               <thead>
                 <tr>
                   <td />
-                  {variant.party.map((theirs, i) => (
+                  {party.map((theirs, i) => (
                     <th key={i} scope="col" className="p-0 font-normal">
                       <Sprite id={theirs.sprite} alt={theirs.name} className="mx-auto size-14" />
                     </th>
@@ -116,7 +121,7 @@ export function MatchupBoard({ team, battles, story, armed }: MatchupBoardProps)
 
           <h3 className="mt-6 text-lg">Your best answer to each</h3>
           <ul className="mt-2 divide-y divide-line">
-            {variant.party.map((theirs, i) => {
+            {party.map((theirs, i) => {
               const answer = answers[i];
               return (
                 <li key={i} className="flex items-center gap-3 py-1.5">

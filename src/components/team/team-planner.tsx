@@ -2,21 +2,22 @@
 
 import { useEffect, useMemo, useState } from "react";
 import { Sprite } from "@/components/pokemon-image";
-import { MatchupBoard, type PlannedBattle } from "@/components/team/matchup-board";
+import { MatchupBoard } from "@/components/team/matchup-board";
 import { TeamSlot } from "@/components/team/team-slot";
 import { TypeChip, TypeChips } from "@/components/type-chip";
 import { Combobox } from "@/components/ui/combobox";
 import { coverageGaps, sharedWeaknesses, type Fighter } from "@/lib/game/team";
 import { TEAM_SIZE, updateGuide, useGuide, type TeamMember } from "@/lib/store/guide-store";
 import type { StoryBattle } from "@/lib/store/progress";
+import type { BattleGroup } from "@/lib/team/planned-battles";
 import { loadTeamData, type TeamData } from "@/lib/team/team-data";
 
 interface TeamPlannerProps {
-  battles: PlannedBattle[];
-  story: StoryBattle[];
+  groups: BattleGroup[];
+  order: StoryBattle[];
 }
 
-export function TeamPlanner({ battles, story }: TeamPlannerProps) {
+export function TeamPlanner({ groups, order }: TeamPlannerProps) {
   const { state, ready } = useGuide();
   const [data, setData] = useState<TeamData | null>(null);
   const [failed, setFailed] = useState(false);
@@ -52,7 +53,7 @@ export function TeamPlanner({ battles, story }: TeamPlannerProps) {
     );
   }
   if (!data || !ready) return <p role="status">Loading your team…</p>;
-  return <Planner team={state.team} data={data} battles={battles} story={story} />;
+  return <Planner team={state.team} data={data} groups={groups} order={order} />;
 }
 
 /** Applies the chosen ability, item and Mega Evolution. */
@@ -77,7 +78,7 @@ interface PlannerProps extends TeamPlannerProps {
   data: TeamData;
 }
 
-function Planner({ team, data, battles, story }: PlannerProps) {
+function Planner({ team, data, groups, order }: PlannerProps) {
   const roster = useMemo(() => [...data.species.values()], [data]);
   const slots = team.flatMap((member, index) => {
     const fighter = toFighter(member, data);
@@ -134,7 +135,13 @@ function Planner({ team, data, battles, story }: PlannerProps) {
             <h2 id="versus" className="border-t-4 border-ink pt-3 text-2xl">
               Against a boss
             </h2>
-            <MatchupBoard team={fighters} battles={battles} story={story} armed={armed} />
+            <MatchupBoard
+              team={fighters}
+              groups={groups}
+              order={order}
+              moves={data.moves}
+              armed={armed}
+            />
           </section>
           <div className="mt-14 grid gap-10 lg:grid-cols-2">
             <SharedWeaknesses team={fighters} />
