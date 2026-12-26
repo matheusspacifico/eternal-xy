@@ -21,12 +21,17 @@ import {
   getAbility,
   getLearnset,
 } from "@/lib/data";
+import { formesWithOwnMoves } from "@/lib/data/forme-moves";
 import { getItem } from "@/lib/data/items";
 import { defensiveProfile } from "@/lib/game/matchup";
 import type { Species } from "@/lib/game/model";
 import { sureAbility } from "@/lib/game/type-tools";
 
 type Props = PageProps<"/pokedex/[id]">;
+
+const and = new Intl.ListFormat("en-GB");
+const or = new Intl.ListFormat("en-GB", { type: "disjunction" });
+const nameOf = ({ name }: Species) => name;
 
 /** Every page is built ahead, so a link can wait for the real one instead of showing a placeholder. */
 export const instant = false;
@@ -51,6 +56,7 @@ export default async function PokemonPage({ params }: Props) {
   const next = baseSpecies[order + 1];
   const learnset = getLearnset(species.id);
   const formes = formesOf(species.id);
+  const ownMoves = formesWithOwnMoves(species.id);
   const battles = battlesWith(species.id);
 
   return (
@@ -105,6 +111,12 @@ export default async function PokemonPage({ params }: Props) {
       )}
 
       <Section id="moves" title="Moves" className="mt-12">
+        {ownMoves.length > 0 && (
+          <p className="mb-2">
+            These aren&apos;t the moves of {or.format(ownMoves.flat().map(nameOf))}, which are
+            listed below.
+          </p>
+        )}
         <p className="mb-5 text-muted">
           <span className="rounded-[0.3em] bg-marker px-1 text-xs font-bold text-[#101b28]">
             New
@@ -113,6 +125,17 @@ export default async function PokemonPage({ params }: Props) {
         </p>
         <LevelUpMoves learnset={learnset} />
       </Section>
+
+      {ownMoves.map((formes) => (
+        <Section
+          key={formes[0]!.id}
+          id={`moves-${formes[0]!.id}`}
+          title={`Moves of ${and.format(formes.map(nameOf))}`}
+          className="mt-12"
+        >
+          <LevelUpMoves learnset={getLearnset(formes[0]!.id)} />
+        </Section>
+      ))}
 
       <Section id="machines" title="TMs and HMs" className="mt-12">
         <MachineMoves learnset={learnset} />
