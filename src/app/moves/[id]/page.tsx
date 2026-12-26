@@ -1,9 +1,8 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { notFound } from "next/navigation";
-import { Suspense, type ReactNode } from "react";
+import type { ReactNode } from "react";
+import { MissingPage } from "@/components/missing-page";
 import { NewBadge } from "@/components/moves/new-badge";
-import { PageLoading } from "@/components/page-loading";
 import { Sprite } from "@/components/pokemon-image";
 import { TypeChip } from "@/components/type-chip";
 import { findMove, machineByMove, moves } from "@/lib/data";
@@ -15,6 +14,9 @@ type Props = PageProps<"/moves/[id]">;
 
 const hasNew = (learners: LevelLearner[]) => learners.some(({ added }) => added);
 
+/** Every page is built ahead, so a link can wait for the real one instead of showing a placeholder. */
+export const instant = false;
+
 export const generateStaticParams = () => moves.map(({ id }) => ({ id }));
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
@@ -22,17 +24,9 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   return move ? { title: move.name, description: move.effect } : {};
 }
 
-export default function MovePage({ params }: Props) {
-  return (
-    <Suspense fallback={<PageLoading />}>
-      <MoveById params={params} />
-    </Suspense>
-  );
-}
-
-async function MoveById({ params }: Pick<Props, "params">) {
+export default async function MovePage({ params }: Props) {
   const move = findMove((await params).id);
-  if (!move) notFound();
+  if (!move) return <MissingPage />;
   const machine = machineByMove.get(move.id);
   const machineItem = machine ? findItem(machine) : undefined;
   const { byLevel, byReminder, byMachine } = learnersOf(move.id);
