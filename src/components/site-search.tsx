@@ -39,6 +39,7 @@ export function SiteSearch() {
     () => (entries ? search(entries, deferredQuery) : []),
     [entries, deferredQuery],
   );
+  const nothingFound = !failed && entries !== null && deferredQuery.trim() && results.length === 0;
 
   const prepare = useCallback(() => {
     setFailed(false);
@@ -148,7 +149,7 @@ export function SiteSearch() {
                 .
               </p>
             )}
-            {!failed && !query && (
+            {!failed && !query.trim() && (
               <div className="p-3">
                 <p className="text-muted">Try one of these:</p>
                 <ul className="mt-2 flex flex-wrap gap-2">
@@ -169,12 +170,12 @@ export function SiteSearch() {
                 </ul>
               </div>
             )}
-            {!failed && deferredQuery && entries && results.length === 0 && (
-              <p className="p-3">
-                Nothing in the guide matches “{deferredQuery}”. You can search for Pokémon, places,
-                trainers, moves and items.
-              </p>
-            )}
+            <p role="status" className={nothingFound ? "p-3" : "sr-only"}>
+              {nothingFound &&
+                `Nothing in the guide matches “${deferredQuery}”. You can search for Pokémon, places, trainers, moves and items.`}
+              {results.length > 0 &&
+                `${results.length} ${results.length === 1 ? "result" : "results"}`}
+            </p>
             <ul id={listId} role="listbox" aria-label="Results">
               {results.map((entry, index) => (
                 <li
@@ -192,13 +193,15 @@ export function SiteSearch() {
                   <span className="grid size-10 shrink-0 place-items-center">
                     {entry.sprite && <Sprite id={entry.sprite} className="size-10" />}
                   </span>
-                  <span className="min-w-0 flex-1">
-                    <span className="block truncate font-bold">{entry.name}</span>
-                    {entry.detail && (
-                      <span className="block truncate text-xs text-muted">{entry.detail}</span>
-                    )}
+                  <span className="min-w-0 flex-1 sm:flex sm:items-center sm:gap-3">
+                    <span className="block min-w-0 flex-1">
+                      <span className="block font-bold">{entry.name}</span>
+                      {entry.detail && (
+                        <span className="block text-xs text-muted">{entry.detail}</span>
+                      )}
+                    </span>
+                    {entry.types && <TypeChips types={entry.types} size="sm" />}
                   </span>
-                  {entry.types && <TypeChips types={entry.types} size="sm" />}
                   <span className="w-16 shrink-0 text-right text-xs text-muted">{entry.kind}</span>
                 </li>
               ))}
