@@ -7,6 +7,7 @@ import { BeatenToggle } from "@/components/beaten-toggle";
 import { BattleFace } from "@/components/journey/battle-face";
 import { dropDoubleTap, noteMove } from "@/components/journey/double-tap";
 import { useJourney, useVariant } from "@/components/journey/use-journey";
+import { JumpLink } from "@/components/jump-link";
 import { Sprite } from "@/components/pokemon-image";
 import { CopySaveLink } from "@/components/save-transfer";
 import { TypeChips, typeStyle, TypeIcon } from "@/components/type-chip";
@@ -154,6 +155,9 @@ function NextBattle({
         </Link>
         <BeatenToggle battleId={battle.id} name={battle.name} implies={battle.implies} />
       </div>
+      <JumpLink to={battle.id} className="link mt-4 inline-block py-1 font-bold lg:hidden">
+        Go to your place on the road
+      </JumpLink>
     </>
   );
 }

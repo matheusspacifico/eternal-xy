@@ -12,6 +12,9 @@ import { explainChoices } from "@/lib/battles/variant";
 import { cn } from "@/lib/cn";
 import type { JourneyBattle, JourneyChapter, JourneyPlace } from "@/lib/journey/journey-data";
 
+/** Next.js runs the effect below again each time it brings the page back, long after you arrived. */
+let hasArrived = false;
+
 /** The whole story as one road, with a sign for every place and a face for every battle. */
 export function Road({ chapters }: { chapters: JourneyChapter[] }) {
   const { ready, beaten, next } = useJourney(chapters);
@@ -19,8 +22,10 @@ export function Road({ chapters }: { chapters: JourneyChapter[] }) {
   // Rows get shorter once your wins are read, so the stop in the address has moved by then.
   // After a reload the browser goes back to where you were instead.
   useEffect(() => {
+    if (!ready || hasArrived) return;
+    hasArrived = true;
     const [visit] = performance.getEntriesByType("navigation") as PerformanceNavigationTiming[];
-    if (ready && visit?.type === "navigate") document.querySelector(":target")?.scrollIntoView();
+    if (visit?.type === "navigate") document.querySelector(":target")?.scrollIntoView();
   }, [ready]);
 
   return (
