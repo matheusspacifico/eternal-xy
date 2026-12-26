@@ -12,6 +12,7 @@ import { WhereToFind } from "@/components/pokemon/where-to-find";
 import { StatBars } from "@/components/stat-bars";
 import { AddToTeam } from "@/components/team/add-to-team";
 import { TypeChips } from "@/components/type-chip";
+import { startersToMeet } from "@/lib/battles/starters";
 import {
   baseSpecies,
   battlesWith,
@@ -144,14 +145,20 @@ export default async function PokemonPage({ params }: Props) {
       {battles.length > 0 && (
         <Section id="battles" title="Who uses it against you" className="mt-12">
           <ul className="flex flex-wrap gap-x-6 gap-y-1">
-            {battles.map(({ battle, level }) => (
-              <li key={battle.id}>
-                <Link href={`/battles/${battle.id}`} className="link">
-                  {battle.name}, {battle.place}
-                </Link>{" "}
-                <span className="text-sm text-muted">(level {level})</span>
-              </li>
-            ))}
+            {battles.map(({ battle, level }) => {
+              const starters = startersToMeet(battle, species.id);
+              return (
+                <li key={battle.id}>
+                  <Link href={`/battles/${battle.id}`} className="link">
+                    {battle.name}, {battle.place}
+                  </Link>{" "}
+                  <span className="text-sm text-muted">
+                    (level {level}
+                    {starters.length > 0 && <>, if you started with {or.format(starters)}</>})
+                  </span>
+                </li>
+              );
+            })}
           </ul>
         </Section>
       )}
