@@ -62,7 +62,7 @@ export function Road({ chapters }: { chapters: JourneyChapter[] }) {
 function Place({ place }: { place: JourneyPlace }) {
   const sign = <PlaceSign kind={place.kind} name={place.name} subtitle={place.subtitle} />;
   return (
-    <li id={place.id ?? undefined} className="road-stop road-post scroll-mt-36">
+    <li id={place.id ?? undefined} className="road-stop road-post">
       {place.href ? (
         <Link href={place.href} className="inline-block max-w-full rounded-xl">
           {sign}
@@ -102,7 +102,7 @@ function Battle({ battle, won, isNext }: BattleProps) {
   const { variant, isKnown, href } = useVariant(battle);
 
   return (
-    <li id={battle.id} className="road-stop min-h-16 scroll-mt-36">
+    <li id={battle.id} className="road-stop min-h-16">
       <span className="absolute top-0 left-0 rounded-full bg-ground">
         <BattleFace
           art={battle.art}

@@ -1,4 +1,4 @@
-import { ItemLink } from "@/components/items/item-link";
+import { JumpLink } from "@/components/jump-link";
 import { getItem, shops } from "@/lib/data/items";
 import { chapterLabel } from "@/lib/game/chapters";
 
@@ -22,7 +22,9 @@ export function ShopList() {
                 {stock.map(({ item, price }) => (
                   <tr key={item} className="border-t border-line">
                     <th scope="row" className="py-1 text-left font-normal">
-                      <ItemLink id={item}>{getItem(item).name}</ItemLink>
+                      <JumpLink to={item} className="py-1 hover:underline">
+                        {getItem(item).name}
+                      </JumpLink>
                     </th>
                     <td className="tnum py-1 text-right">₽{price.toLocaleString("en")}</td>
                   </tr>

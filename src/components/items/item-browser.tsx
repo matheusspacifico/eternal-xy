@@ -2,7 +2,6 @@
 
 import Link from "next/link";
 import { useCallback, useDeferredValue, useEffect, useMemo, useRef } from "react";
-import { useAnchor } from "@/components/items/anchor";
 import { NewBadge } from "@/components/moves/new-badge";
 import {
   ResultCount,
@@ -11,6 +10,7 @@ import {
   UntilRestored,
   useTabState,
 } from "@/components/ui/fields";
+import { goToAnchor, useAnchor } from "@/lib/anchor";
 import { cn } from "@/lib/cn";
 import { CHAPTERS, chapterLabel } from "@/lib/game/chapters";
 import type { Item, ItemCategory } from "@/lib/game/model";
@@ -156,7 +156,7 @@ function useUncovered(target: string, hidden: boolean, clear: () => void) {
       clear();
     } else if (uncovering.current) {
       uncovering.current = false;
-      document.getElementById(target)?.scrollIntoView();
+      goToAnchor(target);
     }
   }, [target, hidden, clear]);
 }
@@ -167,7 +167,7 @@ function ItemRow({ item, marked }: { item: ItemEntry; marked: boolean }) {
       id={item.id}
       aria-current={marked ? "true" : undefined}
       className={cn(
-        "grid scroll-mt-32 gap-x-8 gap-y-2 py-4 md:grid-cols-[2fr_3fr]",
+        "grid gap-x-8 gap-y-2 py-4 md:grid-cols-[2fr_3fr]",
         marked && "-mx-3 rounded-lg bg-panel px-3",
       )}
     >

@@ -55,7 +55,7 @@ interface BattleSectionProps {
 function BattleSection({ id, title, intro, battles }: BattleSectionProps) {
   return (
     <section aria-labelledby={id} className="mt-10">
-      <h2 id={id} className="scroll-mt-32 border-t-4 border-ink pt-3 text-2xl">
+      <h2 id={id} className="border-t-4 border-ink pt-3 text-2xl">
         {title}
       </h2>
       {intro && <p className="mt-1 max-w-2xl text-muted">{intro}</p>}
