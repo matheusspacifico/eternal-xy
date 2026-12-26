@@ -17,6 +17,7 @@
     "typecheck": "next typegen && tsc --noEmit",
     "test": "vitest run",
     "data": "node scripts/data/build.ts && node scripts/data/picks.ts",
+    "data:check": "node scripts/data/build.ts && git diff --exit-code -- src/data",
     "data:docs": "node scripts/data/extract.ts",
     "data:game": "node scripts/game/decode.ts",
     "data:reference": "node scripts/data/reference.ts",
