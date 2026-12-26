@@ -55,6 +55,12 @@ export interface Learnset {
   machines: string[];
 }
 
+/**
+ * What the matchup maths has to know about a move: Bulletproof stops "ball" moves, Soundproof stops
+ * "sound" moves, and "fixed" damage ignores the type chart unless the target is immune.
+ */
+export type MoveTrait = "ball" | "sound" | "fixed";
+
 export interface Move {
   id: string;
   name: string;
@@ -65,6 +71,9 @@ export interface Move {
   accuracy: number | null;
   pp: number;
   priority: number;
+  /** Strikes per use, for the moves that hit more than once. */
+  hits?: [fewest: number, most: number];
+  traits?: MoveTrait[];
   effect: string;
   /** The long description, when it says more than the effect line. */
   detail: string | null;

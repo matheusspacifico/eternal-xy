@@ -1,4 +1,4 @@
-import type { Ability, Move } from "../../../src/lib/game/model.ts";
+import type { Ability, Move, MoveTrait } from "../../../src/lib/game/model.ts";
 import type { TypeName } from "../../../src/lib/game/type-chart.ts";
 import { dex, slugify } from "../lib/dex.ts";
 
@@ -16,6 +16,13 @@ const abilityById = new Map(
     .map((ability) => [slugify(ability.name), ability]),
 );
 
+/** The dex computes these in code, so its data can't say that they ignore the type chart. */
+const FIXED_DAMAGE = new Set([
+  ...["bide", "counter", "dragon-rage", "endeavor", "final-gambit", "metal-burst", "mirror-coat"],
+  ...["night-shade", "psywave", "seismic-toss", "sonic-boom", "super-fang"],
+  ...["fissure", "guillotine", "horn-drill", "sheer-cold"],
+]);
+
 /** The source data spells it without the accent. */
 export const accent = (text: string) => text.replace(/\bPokemon\b/g, "Pokémon");
 
@@ -25,6 +32,13 @@ export function buildMoves(ids: Iterable<string>): Move[] {
     .map((id) => {
       const move = moveById.get(id);
       if (!move) throw new Error(`Unknown move id: ${id}`);
+      const hits = [move.multihit ?? 1].flat();
+      const traits: MoveTrait[] = [];
+      if (move.category !== "Status") {
+        if (move.flags.bullet) traits.push("ball");
+        if (move.flags.sound) traits.push("sound");
+        if (FIXED_DAMAGE.has(id)) traits.push("fixed");
+      }
       return {
         id,
         name: move.name,
@@ -35,6 +49,8 @@ export function buildMoves(ids: Iterable<string>): Move[] {
         accuracy: move.accuracy === true ? null : move.accuracy,
         pp: move.pp,
         priority: move.priority,
+        ...(move.multihit && { hits: [hits[0]!, hits.at(-1)!] as [number, number] }),
+        ...(traits.length > 0 && { traits }),
         effect: accent(move.shortDesc || move.desc),
         detail: move.desc && move.desc !== move.shortDesc ? accent(move.desc) : null,
       };

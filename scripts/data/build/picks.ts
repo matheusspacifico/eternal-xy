@@ -14,6 +14,7 @@ import type {
   Species,
   StoryChapter,
 } from "../../../src/lib/game/model.ts";
+import { dependability } from "../../../src/lib/game/move-traits.ts";
 import { effectiveness, type TypeName } from "../../../src/lib/game/type-chart.ts";
 import { requireAbility, requireMove, requireSpecies } from "../lib/dex.ts";
 
@@ -27,49 +28,9 @@ const PICKS_SHOWN = 6;
 /** Move Reminder moves only count once you have been to Dendemille Town. */
 const MOVE_REMINDER_CHAPTER = 7;
 
-/** Moves that cost you the turn after, your own Pokémon, or that only work under some condition. */
-const UNRELIABLE = new Set([
-  "final-gambit",
-  "return",
-  "frustration",
-  "overheat",
-  "draco-meteor",
-  "leaf-storm",
-  "psycho-boost",
-  "eruption",
-  "water-spout",
-  "hyper-beam",
-  "giga-impact",
-  "blast-burn",
-  "frenzy-plant",
-  "hydro-cannon",
-  "rock-wrecker",
-  "roar-of-time",
-  "self-destruct",
-  "explosion",
-  "focus-punch",
-  "dream-eater",
-  "last-resort",
-  "belch",
-  "synchronoise",
-  "future-sight",
-  "doom-desire",
-  "solar-beam",
-  "sky-attack",
-  "skull-bash",
-  "razor-wind",
-  "fly",
-  "dig",
-  "dive",
-  "bounce",
-  "phantom-force",
-  "shadow-force",
-  "freeze-shock",
-  "ice-burn",
-  "fake-out",
-  "sucker-punch",
-  "snore",
-]);
+/** Their power depends on friendship, which nobody can plan for. */
+const FRIENDSHIP_MOVES = new Set(["return", "frustration"]);
+
 /** Nobody needs to be told that Arceus is strong, and hunting one down isn't advice. */
 const LEGENDARY = new Set([
   ...["articuno", "zapdos", "moltres", "mewtwo", "mew", "raikou", "entei", "suicune", "lugia"],
@@ -176,7 +137,8 @@ interface NamedMove {
 function toCalcMoves(ids: string[], moves: Map<string, Move>, strict: boolean): NamedMove[] {
   return ids.flatMap((id) => {
     const move = moves.get(id)!;
-    if (move.category === "Status" || (strict && UNRELIABLE.has(id))) return [];
+    if (move.category === "Status") return [];
+    if (strict && (dependability(id) < 1 || FRIENDSHIP_MOVES.has(id))) return [];
     const calc = new CalcMove(gen, requireMove(move.name).name);
     return [{ id, accuracy: (move.accuracy ?? 100) / 100, calc }];
   });
