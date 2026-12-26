@@ -24,7 +24,7 @@ export function TypePicker({ legend, selected, limit, onChange }: TypePickerProp
   return (
     <fieldset>
       <legend className="mb-2">{legend}</legend>
-      <div className="grid grid-cols-3 gap-1.5 sm:grid-cols-6">
+      <div className="grid grid-cols-3 gap-1.5 md:grid-cols-6 lg:grid-cols-3 xl:grid-cols-6">
         {TYPES.map((type) => {
           const active = selected.includes(type);
           return (
@@ -35,7 +35,7 @@ export function TypePicker({ legend, selected, limit, onChange }: TypePickerProp
               onClick={() => pick(type)}
               style={active ? typeStyle(type) : undefined}
               className={cn(
-                "flex min-h-11 items-center gap-1.5 rounded-md px-2.5 text-sm font-bold",
+                "flex min-h-11 items-center gap-1 rounded-md px-1.5 text-sm font-bold sm:gap-1.5 sm:px-2.5",
                 active ? "ring-3 ring-ink" : "bg-panel hover:ring-2 hover:ring-link",
               )}
             >
