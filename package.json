@@ -2,7 +2,7 @@
   "name": "eternal-xy",
   "version": "0.1.0",
   "private": true,
-  "description": "A fast, personal web guide for the Pok\u00e9mon Eternal X ROM hack (Legal version).",
+  "description": "A fast, personal web guide for the Pokémon Eternal X ROM hack (Legal version).",
   "license": "MIT",
   "type": "module",
   "engines": {
@@ -28,7 +28,6 @@
     "react-dom": "19.3.1"
   },
   "devDependencies": {
-    "@pkmn/data": "^0.11.3",
     "@pkmn/dex": "^0.11.3",
     "@smogon/calc": "0.12.0",
     "@tailwindcss/turbopack": "4.3.3",
