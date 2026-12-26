@@ -1,3 +1,4 @@
+import { JumpLink } from "@/components/battle/jump-link";
 import { MultiplierMark } from "@/components/matchup-list";
 import { Sprite } from "@/components/pokemon-image";
 import { TypeChip } from "@/components/type-chip";
@@ -42,13 +43,13 @@ function Rows({ party, ratings, caption }: RowsProps) {
             const { name, sprite } = mega ?? species;
             return (
               <th key={i} scope="col" className="p-0 align-bottom font-normal">
-                <a
-                  href={`#slot-${i + 1}`}
+                <JumpLink
+                  to={`slot-${i + 1}`}
                   title={name}
                   className="mx-auto block w-fit rounded-md hover:bg-sunken"
                 >
                   <Sprite id={sprite} alt={name} className="size-11 sm:size-14" />
-                </a>
+                </JumpLink>
               </th>
             );
           })}

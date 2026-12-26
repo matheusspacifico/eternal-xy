@@ -1,3 +1,4 @@
+import { JumpLink } from "@/components/battle/jump-link";
 import { Sprite } from "@/components/pokemon-image";
 import { TypeChip } from "@/components/type-chip";
 import type { Opponent, Threat } from "@/lib/game/battle-analysis";
@@ -23,14 +24,14 @@ export function ThreatList({ threats, party }: { threats: Threat[]; party: Oppon
                 const { species, mega } = party[i]!;
                 const { name, sprite } = mega ?? species;
                 return (
-                  <a
+                  <JumpLink
                     key={i}
-                    href={`#slot-${i + 1}`}
+                    to={`slot-${i + 1}`}
                     title={name}
                     className="rounded-md hover:bg-sunken"
                   >
                     <Sprite id={sprite} alt={name} className="size-9" />
-                  </a>
+                  </JumpLink>
                 );
               })}
             </span>

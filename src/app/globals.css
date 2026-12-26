@@ -102,6 +102,11 @@
     outline-offset: 2px;
   }
 
+  /* Only focusPlace() sets this: the focus marks where to read on, not something to press. */
+  [tabindex="-1"]:focus {
+    outline: none;
+  }
+
   button:not(:disabled),
   [role="button"]:not(:disabled),
   summary,

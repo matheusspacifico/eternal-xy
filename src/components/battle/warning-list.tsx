@@ -1,3 +1,4 @@
+import { JumpLink } from "@/components/battle/jump-link";
 import type { Opponent, Warning } from "@/lib/game/battle-analysis";
 
 /** The tricks on this team that lose games when they come as a surprise. */
@@ -20,9 +21,9 @@ export function WarningList({ warnings, party }: { warnings: Warning[]; party: O
                 return (
                   <span key={opponent}>
                     {i > 0 && "; "}
-                    <a href={`#slot-${opponent + 1}`} className="link">
+                    <JumpLink to={`slot-${opponent + 1}`} className="link">
                       {species.name}
-                    </a>{" "}
+                    </JumpLink>{" "}
                     ({because})
                   </span>
                 );
