@@ -1,8 +1,10 @@
 import type { Metadata, Viewport } from "next";
 import localFont from "next/font/local";
+import { PageFocus } from "@/components/page-focus";
 import { SaveLinkPrompt } from "@/components/save-transfer";
 import { SiteFooter } from "@/components/site-footer";
 import { SiteHeader } from "@/components/site-header";
+import { SkipLink } from "@/components/skip-link";
 import { themeScript } from "@/components/theme-toggle";
 import "./globals.css";
 
@@ -60,18 +62,14 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         <script dangerouslySetInnerHTML={{ __html: themeScript }} />
       </head>
       <body>
-        <a
-          href="#main"
-          className="sr-only z-50 rounded-md bg-ink px-4 py-2 text-ground focus:not-sr-only focus:fixed focus:top-3 focus:left-3"
-        >
-          Skip to content
-        </a>
+        <SkipLink />
         <SiteHeader />
         <main id="main" className="mx-auto max-w-6xl px-4 pt-6 pb-24 sm:px-6 sm:pt-10">
           {children}
         </main>
         <SiteFooter />
         <SaveLinkPrompt />
+        <PageFocus />
       </body>
     </html>
   );
