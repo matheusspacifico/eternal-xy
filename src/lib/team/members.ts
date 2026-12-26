@@ -28,7 +28,7 @@ export function toFighter(member: TeamMember, data: TeamData): Fighter {
   const species = data.species.get(member.species)!;
   const moves = species.moves.filter(({ id }) => member.moves.includes(id));
   const mega = megaOf(member, data);
-  if (mega) return { ...mega, moves };
+  if (mega) return { ...mega, item: member.item, moves };
   return {
     name: species.name,
     sprite: species.sprite,

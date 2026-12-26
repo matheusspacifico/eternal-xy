@@ -34,6 +34,7 @@ const talonflame = fighter(
   "Talonflame",
   ["Fire", "Flying"],
   [move("Acrobatics", "Flying", 55), move("Flare Blitz", "Fire", 120), move("Roost", "Flying", 0)],
+  { item: "leftovers" },
 );
 const breloom = fighter(
   "Breloom",

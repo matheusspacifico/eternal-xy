@@ -1,6 +1,7 @@
 "use client";
 
-import { useEffect, useMemo, useRef, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
+import { isDoubleTap, noteMove } from "@/components/journey/double-tap";
 import { Sprite } from "@/components/pokemon-image";
 import { MatchupBoard } from "@/components/team/matchup-board";
 import { TeamSlot } from "@/components/team/team-slot";
@@ -57,8 +58,6 @@ export function TeamPlanner({ groups, order }: TeamPlannerProps) {
   return <Planner saved={state.team} data={data} groups={groups} order={order} />;
 }
 
-const DOUBLE_PRESS_MS = 400;
-
 interface PlannerProps extends TeamPlannerProps {
   saved: TeamMember[];
   data: TeamData;
@@ -71,20 +70,16 @@ function Planner({ saved, data, groups, order }: PlannerProps) {
   const armed = fighters.some((fighter) => attacksOf(fighter).length > 0);
   const megas = team.filter((member) => megaOf(member, data)).length;
 
-  const setTeam = (change: (team: TeamMember[]) => TeamMember[]) =>
+  const setTeam = (change: (team: TeamMember[]) => TeamMember[]) => {
     updateGuide((guide) => ({ ...guide, team: change(knownMembers(guide.team, data)) }));
+    noteMove();
+  };
 
   // Other pages count the saved team, so members this page can't show have to leave the save too.
   const unknown = saved.length - team.length;
   useEffect(() => {
     if (unknown > 0) updateGuide((guide) => ({ ...guide, team: knownMembers(guide.team, data) }));
   }, [unknown, data]);
-
-  // The second half of a double press lands on whatever moved under it, which has to stay.
-  const changedAt = useRef(0);
-  useEffect(() => {
-    changedAt.current = performance.now();
-  }, [saved]);
 
   return (
     <>
@@ -99,8 +94,7 @@ function Planner({ saved, data, groups, order }: PlannerProps) {
             data={data}
             onChange={(next) => setTeam((all) => all.map((old, i) => (i === index ? next : old)))}
             onRemove={(event) => {
-              if (event.timeStamp - changedAt.current < DOUBLE_PRESS_MS) return;
-              setTeam((all) => all.filter((_, i) => i !== index));
+              if (!isDoubleTap(event)) setTeam((all) => all.filter((_, i) => i !== index));
             }}
           />
         ))}

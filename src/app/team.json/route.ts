@@ -35,7 +35,7 @@ const KEEPS_BASE_MOVES = new Set([
 const abilitiesOf = ({ abilities, hiddenAbility }: Species) =>
   hiddenAbility ? [...abilities, hiddenAbility] : abilities;
 
-/** Everything a Pokémon can know. Evolving keeps the moves its earlier stages learned. */
+/** What it can learn by level or machine, now or as an earlier stage. Egg and tutor moves are missing. */
 function movesOf({ id, baseId }: Species): string[] {
   const { levelUp, machines } = getLearnset(id);
   const previous = evolutionInto(baseId ?? id);

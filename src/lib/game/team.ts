@@ -1,3 +1,4 @@
+import { WEATHER_ABILITY } from "./battle-analysis.ts";
 import { defend, moveMatchup, type Defender, type Matchup } from "./matchup.ts";
 import type { Move } from "./model.ts";
 import { dependability, expectedHits } from "./move-traits.ts";
@@ -18,6 +19,8 @@ export interface Fighter extends Defender {
 export interface BestHit {
   move: TeamMove;
   matchup: Matchup;
+  /** Power with everything counted in, to tell equal multipliers apart. */
+  strength: number;
 }
 
 /** Hidden Power's type depends on IVs the guide doesn't know, so nothing counts it. */
@@ -34,6 +37,12 @@ const isDependable = ({ id }: TeamMove) => dependability(id) >= 0.5;
 /** Moves with computed power still need a place in the ranking; most land around here. */
 const TYPICAL_POWER = 60;
 
+/** Acrobatics hits twice as hard from empty hands, and a Flying Gem is used up first. */
+function powerOf({ id, power }: TeamMove, { item }: Fighter): number {
+  if (id === "acrobatics" && (!item || item === "flying-gem")) return 110;
+  return power ?? TYPICAL_POWER;
+}
+
 /** The attacker's strongest option, weighing everything the guide knows except stats. */
 export function bestHit(
   attacker: Fighter,
@@ -44,13 +53,15 @@ export function bestHit(
     const matchup = moveMatchup(move, defender, attacker.ability);
     const fixed = move.traits?.includes("fixed");
     const sameType = !fixed && attacker.types.includes(matchup.type) ? 1.5 : 1;
-    const power = (move.power ?? TYPICAL_POWER) * expectedHits(move, attacker.ability);
-    const strength = power * reliability(move.id) * sameType * matchup.multiplier;
+    const power = powerOf(move, attacker) * expectedHits(move, attacker.ability);
+    // Aerilate and its kin strengthen the Normal moves they change. Normalize doesn't.
+    const boost = matchup.type !== move.type && attacker.ability !== "normalize" ? 1.3 : 1;
+    const strength = power * boost * reliability(move.id) * sameType * matchup.multiplier;
     return { move, matchup, strength };
   });
   const usable = hits.filter(({ move, strength }) => strength > 0 && isDependable(move));
   const [best] = (usable.length > 0 ? usable : hits).sort((a, b) => b.strength - a.strength);
-  return best ? { move: best.move, matchup: best.matchup } : null;
+  return best ?? null;
 }
 
 export interface Exchange {
@@ -58,11 +69,19 @@ export interface Exchange {
   takes: BestHit | null;
 }
 
+/** Weather does nothing while one of these is out. No opponent has them. */
+const CANCELS_WEATHER = ["cloud-nine", "air-lock"];
+
 export function exchange(mine: Fighter, theirs: Fighter): Exchange {
+  const ability = mine.ability ?? "";
+  // The weather falls on both of you: theirs if their team brings any, or else yours.
+  const weather = CANCELS_WEATHER.includes(ability)
+    ? null
+    : (theirs.weather ?? WEATHER_ABILITY[ability] ?? null);
   return {
-    deals: bestHit(mine, theirs),
-    // Their weather falls on you too. What a move costs its user doesn't make its hit any softer.
-    takes: bestHit(theirs, { ...mine, weather: theirs.weather }, () => 1),
+    deals: bestHit(mine, { ...theirs, weather }),
+    // What a move costs its user doesn't make its hit any softer.
+    takes: bestHit(theirs, { ...mine, weather }, () => 1),
   };
 }
 
@@ -80,10 +99,17 @@ export function bestAnswer(exchanges: Exchange[]): number | undefined {
   const [best] = exchanges
     .flatMap(({ deals, takes }, index) =>
       deals && deals.matchup.multiplier > 0
-        ? [{ index, sure: isDependable(deals.move), score: advantage({ deals, takes }) }]
+        ? [
+            {
+              index,
+              sure: isDependable(deals.move),
+              score: advantage({ deals, takes }),
+              edge: deals.strength - (takes?.strength ?? 0),
+            },
+          ]
         : [],
     )
-    .sort((a, b) => Number(b.sure) - Number(a.sure) || b.score - a.score);
+    .sort((a, b) => Number(b.sure) - Number(a.sure) || b.score - a.score || b.edge - a.edge);
   return best?.index;
 }
 
