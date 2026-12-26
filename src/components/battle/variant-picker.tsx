@@ -128,6 +128,7 @@ function Choice<T extends string>({ label, options, selected, pathFor, onPick }:
                 <Link
                   href={pathFor(option.id)}
                   prefetch
+                  replace
                   scroll={false}
                   onClick={() => onPick(option.id)}
                   aria-current={isSelected ? "true" : undefined}
