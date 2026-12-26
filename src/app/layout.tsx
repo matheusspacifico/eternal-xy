@@ -1,6 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import localFont from "next/font/local";
 import { SaveLinkPrompt } from "@/components/save-transfer";
+import { SiteFooter } from "@/components/site-footer";
 import { SiteHeader } from "@/components/site-header";
 import { themeScript } from "@/components/theme-toggle";
 import "./globals.css";
@@ -29,7 +30,10 @@ const numerals = localFont({
   preload: false,
 });
 
+const host = process.env.VERCEL_PROJECT_PRODUCTION_URL;
+
 export const metadata: Metadata = {
+  metadataBase: new URL(host ? `https://${host}` : "http://localhost:3000"),
   title: { default: "Eternal X Guide", template: "%s | Eternal X Guide" },
   description:
     "A field guide to Pokémon Eternal X (Legal version): every wild encounter, boss team, weakness, item and evolution change, in the order you reach them.",
@@ -66,6 +70,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         <main id="main" className="mx-auto max-w-6xl px-4 pt-6 pb-24 sm:px-6 sm:pt-10">
           {children}
         </main>
+        <SiteFooter />
         <SaveLinkPrompt />
       </body>
     </html>
