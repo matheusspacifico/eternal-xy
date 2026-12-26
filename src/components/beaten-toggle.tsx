@@ -1,16 +1,25 @@
 "use client";
 
 import { cn } from "@/lib/cn";
-import { toggle, updateGuide, useGuide } from "@/lib/store/guide-store";
+import { updateGuide, useGuide } from "@/lib/store/guide-store";
 
 interface BeatenToggleProps {
   battleId: string;
   name: string;
+  /** Battles you must have won to get here. Ticking this one off ticks those off too. */
+  implies: string[];
   className?: string;
 }
 
+/** Adds a win and everything it implies, or takes back just that win. */
+export function toggleWin(beaten: string[], id: string, implies: string[]): string[] {
+  return beaten.includes(id)
+    ? beaten.filter((other) => other !== id)
+    : [...new Set([...beaten, ...implies, id])];
+}
+
 /** Marks a battle as won, which is what moves you along the journey. */
-export function BeatenToggle({ battleId, name, className }: BeatenToggleProps) {
+export function BeatenToggle({ battleId, name, implies, className }: BeatenToggleProps) {
   const { state, ready } = useGuide();
   const beaten = state.beaten.includes(battleId);
 
@@ -20,7 +29,7 @@ export function BeatenToggle({ battleId, name, className }: BeatenToggleProps) {
       aria-pressed={beaten}
       disabled={!ready}
       onClick={() =>
-        updateGuide((guide) => ({ ...guide, beaten: toggle(guide.beaten, battleId) }))
+        updateGuide((guide) => ({ ...guide, beaten: toggleWin(guide.beaten, battleId, implies) }))
       }
       className={cn(
         "inline-flex min-h-10 items-center gap-2 rounded-md px-3 font-bold ring-2 ring-inset",

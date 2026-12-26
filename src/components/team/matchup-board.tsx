@@ -88,7 +88,7 @@ export function MatchupBoard({ team, battles, story, armed }: MatchupBoardProps)
                 {team.map((mine, row) => (
                   <tr key={row}>
                     <th scope="row" className="p-0 pr-1 font-normal">
-                      <Sprite id={mine.sprite} alt={mine.name} className="size-14" />
+                      <Sprite id={mine.sprite} alt={mine.name} className="size-12 min-w-12 sm:size-14" />
                     </th>
                     {rows[row]!.map(({ deals, takes }, column) => (
                       <td

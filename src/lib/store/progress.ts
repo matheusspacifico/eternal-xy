@@ -20,9 +20,3 @@ export function findPosition(battles: StoryBattle[], beaten: string[]): Position
     ? { next: next.id, chapter: next.chapter }
     : { next: null, chapter: Math.max(...battles.map((battle) => battle.chapter)) };
 }
-
-/** Marks everything before a battle as won, for when you start using the guide mid-game. */
-export function beatenBefore(battles: StoryBattle[], id: string): string[] {
-  const index = battles.findIndex((battle) => battle.id === id);
-  return battles.slice(0, Math.max(0, index)).map((battle) => battle.id);
-}

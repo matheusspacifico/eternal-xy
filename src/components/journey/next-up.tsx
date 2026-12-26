@@ -1,0 +1,137 @@
+"use client";
+
+import Link from "next/link";
+import { BeatenToggle, toggleWin } from "@/components/beaten-toggle";
+import { BattleFace } from "@/components/journey/battle-face";
+import { describeLevels, pickVariant, useJourney } from "@/components/journey/use-journey";
+import { Sprite } from "@/components/pokemon-image";
+import { TypeChips, typeStyle, TypeIcon } from "@/components/type-chip";
+import { Select } from "@/components/ui/fields";
+import type { JourneyChapter } from "@/lib/journey/journey-data";
+import { updateGuide } from "@/lib/store/guide-store";
+
+/** Where you are, what comes next, and what to bring. */
+export function NextUp({ chapters }: { chapters: JourneyChapter[] }) {
+  const { state, ready, battles, beaten, next } = useJourney(chapters);
+  const lastWon = battles.findLast(({ battle }) => beaten.has(battle.id))?.battle.id ?? "";
+  const gyms = battles.filter(({ battle }) => battle.isGym);
+
+  const jumpTo = (id: string) =>
+    updateGuide((guide) => {
+      const target = battles.find(({ battle }) => battle.id === id)?.battle;
+      return { ...guide, beaten: target ? toggleWin([], id, target.implies) : [] };
+    });
+
+  return (
+    <aside
+      aria-label="Your progress"
+      className="rounded-xl bg-panel p-5 lg:sticky lg:top-32"
+      // The server can't know your progress, so the panel fades in once it is read.
+      style={{ opacity: ready ? 1 : 0, transition: "opacity 120ms" }}
+    >
+      {next ? (
+        <NextBattle next={next} state={state} />
+      ) : (
+        <>
+          <h2 className="text-2xl">You made it</h2>
+          <p className="mt-2">
+            Every story battle is behind you. The{" "}
+            <Link href="/battles#after-the-credits" className="link">
+              post-game battles
+            </Link>{" "}
+            are still waiting.
+          </p>
+        </>
+      )}
+
+      <h3 className="mt-6 font-sans text-sm font-normal text-muted">Badges</h3>
+      <ul className="mt-1.5 flex gap-1.5">
+        {gyms.map(({ battle }) => {
+          const won = beaten.has(battle.id);
+          return (
+            <li
+              key={battle.id}
+              title={battle.badge!}
+              style={won ? typeStyle(battle.specialty!) : undefined}
+              className="grid size-8 place-items-center rounded-full bg-sunken text-muted"
+            >
+              <TypeIcon type={battle.specialty!} className={won ? "size-5" : "size-5 opacity-35"} />
+              <span className="sr-only">
+                {battle.badge}, {won ? "won" : "not won yet"}
+              </span>
+            </li>
+          );
+        })}
+      </ul>
+
+      <div className="mt-6">
+        <Select label="Last battle you won" value={lastWon} onChange={jumpTo}>
+          <option value="">None yet</option>
+          {chapters.map((chapter) => (
+            <optgroup key={chapter.number} label={`Chapter ${chapter.number}, ${chapter.title}`}>
+              {chapter.stops.map(
+                (stop) =>
+                  stop.type === "battle" && (
+                    <option key={stop.id} value={stop.id}>
+                      {stop.name}, {stop.place}
+                    </option>
+                  ),
+              )}
+            </optgroup>
+          ))}
+        </Select>
+      </div>
+    </aside>
+  );
+}
+
+type Journey = ReturnType<typeof useJourney>;
+
+function NextBattle({ next, state }: { next: NonNullable<Journey["next"]>; state: Journey["state"] }) {
+  const { battle, chapter } = next;
+  const variant = pickVariant(battle, state);
+  const href =
+    battle.variants.length > 1 ? `/battles/${battle.id}/${variant.id}` : `/battles/${battle.id}`;
+
+  return (
+    <>
+      <p className="text-sm text-muted">Chapter {chapter} of 9. Your next battle:</p>
+      <div className="mt-2 flex items-center gap-3">
+        <BattleFace art={battle.art} ace={variant.party.at(-1)!.sprite} className="size-16" />
+        <div className="min-w-0">
+          <h2 className="text-2xl">{battle.name}</h2>
+          <p className="text-sm">
+            {battle.place}
+            <br />
+            {describeLevels(variant.levels)}
+          </p>
+        </div>
+      </div>
+      <ul className="mt-3 flex flex-wrap gap-0.5">
+        {variant.party.map(({ name, sprite }, i) => (
+          <li key={i}>
+            <Sprite id={sprite} alt={name} className="size-12" />
+          </li>
+        ))}
+      </ul>
+      {battle.lent ? (
+        <p className="mt-3">You fight with the Pokémon you are lent, so there is nothing to bring.</p>
+      ) : (
+        <>
+          <p className="mt-3 mb-1.5 text-sm text-muted">Best types to bring</p>
+          <TypeChips types={variant.bring} />
+        </>
+      )}
+      <div className="mt-5 flex flex-wrap gap-2">
+        <Link
+          href={href}
+          prefetch
+          className="inline-flex min-h-10 items-center rounded-md bg-ink px-4 font-bold text-ground hover:opacity-90"
+        >
+          See the full plan
+        </Link>
+        <BeatenToggle battleId={battle.id} name={battle.name} implies={battle.implies} />
+      </div>
+    </>
+  );
+}

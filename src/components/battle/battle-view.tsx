@@ -8,6 +8,7 @@ import { BeatenToggle } from "@/components/beaten-toggle";
 import { TrainerArt } from "@/components/trainer-portrait";
 import { battles, getBattle, getSpecies } from "@/lib/data";
 import { levelRange, opponentsOf, warningsFor } from "@/lib/battles/opponents";
+import { impliedWins } from "@/lib/data/story-battles";
 import { listThreats, rateAttacks } from "@/lib/game/battle-analysis";
 import type { Battle, BattleVariant } from "@/lib/game/model";
 import { Artwork } from "@/components/pokemon-image";
@@ -51,7 +52,11 @@ export function BattleView({ battle, variant }: { battle: Battle; variant: Battl
           )}
           {battle.tip && <p className="mt-2 max-w-2xl">{battle.tip}</p>}
           <div className="mt-5">
-            <BeatenToggle battleId={battle.id} name={battle.name} />
+            <BeatenToggle
+              battleId={battle.id}
+              name={battle.name}
+              implies={impliedWins(battle.id)}
+            />
           </div>
         </div>
         <Portrait battle={battle} variant={variant} />
@@ -59,15 +64,17 @@ export function BattleView({ battle, variant }: { battle: Battle; variant: Battl
 
       {battle.variants.length > 1 && <VariantPicker battleId={battle.id} current={variant} />}
 
-      <section aria-labelledby="bring" className="border-t-4 border-ink pt-5">
-        <h2 id="bring" className="text-2xl">
-          What to bring
-        </h2>
-        <p className="mt-1 mb-3 text-muted">
-          Damage each attacking type does, counting abilities, held items and Mega Evolutions.
-        </p>
-        <AttackTable party={party} ratings={rateAttacks(party)} />
-      </section>
+      {!battle.lent && (
+        <section aria-labelledby="bring" className="border-t-4 border-ink pt-5">
+          <h2 id="bring" className="text-2xl">
+            What to bring
+          </h2>
+          <p className="mt-1 mb-3 text-muted">
+            Damage each attacking type does, counting abilities, held items and Mega Evolutions.
+          </p>
+          <AttackTable party={party} ratings={rateAttacks(party)} />
+        </section>
+      )}
 
       <div className="mt-10 grid gap-10 lg:grid-cols-2">
         <WarningList warnings={warningsFor(party)} party={party} />
