@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
-import { notFound } from "next/navigation";
 import { BattleView } from "@/components/battle/battle-view";
+import { MissingPage } from "@/components/missing-page";
 import { battles, findBattle } from "@/lib/data";
 
 type Props = PageProps<"/battles/[id]/[variant]">;
@@ -24,6 +24,6 @@ export default async function BattleVariantPage({ params }: Props) {
   const { id, variant: variantId } = await params;
   const battle = findBattle(id);
   const variant = battle?.variants.find((v) => v.id === variantId);
-  if (!battle || !variant) notFound();
+  if (!battle || !variant) return <MissingPage />;
   return <BattleView battle={battle} variant={variant} />;
 }

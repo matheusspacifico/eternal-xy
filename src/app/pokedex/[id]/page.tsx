@@ -1,9 +1,9 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { notFound } from "next/navigation";
 import type { ReactNode } from "react";
 import { CaughtToggle } from "@/components/caught-toggle";
 import { MatchupList } from "@/components/matchup-list";
+import { MissingPage } from "@/components/missing-page";
 import { Artwork, Sprite } from "@/components/pokemon-image";
 import { EvolutionLine } from "@/components/pokemon/evolution-line";
 import { Abilities, RaisingFacts } from "@/components/pokemon/facts";
@@ -50,7 +50,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 
 export default async function PokemonPage({ params }: Props) {
   const species = findSpecies((await params).id);
-  if (!species || species.baseId) notFound();
+  if (!species || species.baseId) return <MissingPage />;
 
   const order = species.num - 1;
   const previous = baseSpecies[order - 1];

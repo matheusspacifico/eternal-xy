@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { notFound } from "next/navigation";
 import { describeLevels, EncounterTableView } from "@/components/area/encounter-table";
+import { MissingPage } from "@/components/missing-page";
 import { PlaceSign } from "@/components/place-sign";
 import { areas, battles, findArea, getSpecies } from "@/lib/data";
 import { itemsIn } from "@/lib/data/items";
@@ -28,7 +28,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 
 export default async function AreaPage({ params }: Props) {
   const area = findArea((await params).id);
-  if (!area) notFound();
+  if (!area) return <MissingPage />;
 
   const here = battles.filter(
     (battle) => battle.group !== "chateau" && battle.place.split(", ").includes(area.name),
