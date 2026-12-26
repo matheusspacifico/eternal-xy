@@ -1,4 +1,4 @@
-import { JumpLink } from "@/components/battle/jump-link";
+import { JumpLink } from "@/components/jump-link";
 import { Sprite } from "@/components/pokemon-image";
 import { TypeChip } from "@/components/type-chip";
 import type { Opponent, Threat } from "@/lib/game/battle-analysis";

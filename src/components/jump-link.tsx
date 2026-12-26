@@ -5,7 +5,7 @@ import type { ReactNode } from "react";
 import { focusPlace } from "@/lib/focus";
 
 interface JumpLinkProps {
-  /** Id of a card further down the same page. */
+  /** Id of something else on the same page. */
   to: string;
   title?: string;
   className?: string;

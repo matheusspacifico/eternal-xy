@@ -1,4 +1,4 @@
-import { JumpLink } from "@/components/battle/jump-link";
+import { JumpLink } from "@/components/jump-link";
 import type { Opponent, Warning } from "@/lib/game/battle-analysis";
 
 /** The tricks on this team that lose games when they come as a surprise. */
