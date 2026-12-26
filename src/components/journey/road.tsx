@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import { useEffect } from "react";
 import { BeatenToggle, CheckIcon } from "@/components/beaten-toggle";
 import { BattleFace } from "@/components/journey/battle-face";
 import { dropDoubleTap } from "@/components/journey/double-tap";
@@ -13,12 +14,17 @@ import type { JourneyBattle, JourneyChapter, JourneyPlace } from "@/lib/journey/
 
 /** The whole story as one road, with a sign for every place and a face for every battle. */
 export function Road({ chapters }: { chapters: JourneyChapter[] }) {
-  const { beaten, next } = useJourney(chapters);
+  const { ready, beaten, next } = useJourney(chapters);
+
+  // Rows get shorter once your wins are read, so the stop in the address has moved by then.
+  // After a reload the browser goes back to where you were instead.
+  useEffect(() => {
+    const [visit] = performance.getEntriesByType("navigation") as PerformanceNavigationTiming[];
+    if (ready && visit?.type === "navigate") document.querySelector(":target")?.scrollIntoView();
+  }, [ready]);
+
   return (
-    <ol
-      onClickCapture={dropDoubleTap}
-      className="road pb-6 before:[overflow-anchor:none] after:[overflow-anchor:none]"
-    >
+    <ol onClickCapture={dropDoubleTap} className="road pb-6">
       {chapters.map((chapter) => (
         <li key={chapter.number} className="pt-10 first:pt-0">
           <header className="road-stop flex min-h-15 items-center">

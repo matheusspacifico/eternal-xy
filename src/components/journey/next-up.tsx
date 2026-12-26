@@ -161,10 +161,10 @@ function NextBattle({
 function Team({ variant, lent }: { variant: JourneyVariant; lent: boolean }) {
   return (
     <>
-      <ul className="mt-3 flex flex-wrap gap-0.5">
+      <ul className="mt-3 flex gap-0.5">
         {variant.party.map(({ name, sprite }, i) => (
-          <li key={i}>
-            <Sprite id={sprite} alt={name} className="size-12" />
+          <li key={i} className="w-12">
+            <Sprite id={sprite} alt={name} className="aspect-square w-full" />
           </li>
         ))}
       </ul>

@@ -26,7 +26,7 @@ export function BattleRow({ battle, variant, isKnown, href }: BattleRowProps) {
   ];
 
   return (
-    <div className="grid items-center gap-x-5 gap-y-2 py-4 md:grid-cols-[minmax(0,17rem)_minmax(17rem,1fr)_auto]">
+    <div className="grid items-center gap-x-4 gap-y-2 py-4 md:grid-cols-[minmax(0,17rem)_minmax(17rem,1fr)_auto]">
       <Link href={href} className="group flex items-center gap-3">
         <BattleFace
           art={battle.art}
