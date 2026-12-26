@@ -14,6 +14,7 @@
   --ink: light-dark(#13202f, #e9eff6);
   --muted: light-dark(#4a5b6e, #a3b4c6);
   --line: light-dark(#c9d4df, #2a3b4f);
+  --field: light-dark(#708294, #6a8199);
   --link: light-dark(#0b4da2, #8dbbff);
 
   --sign-route: light-dark(#0b4da2, #1a5dbe);
@@ -54,6 +55,7 @@
   --color-ink: var(--ink);
   --color-muted: var(--muted);
   --color-line: var(--line);
+  --color-field: var(--field);
   --color-link: var(--link);
   --color-marker: var(--marker);
   --color-route: var(--sign-route);

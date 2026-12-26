@@ -2,7 +2,8 @@
 
 import { useEffect, useRef, type ReactNode } from "react";
 
-const CONTROL = "h-11 w-full rounded-md bg-ground ring-1 ring-line";
+/** The look of every box you type in or choose from. */
+export const CONTROL = "h-11 w-full rounded-md bg-ground ring-1 ring-field";
 
 interface SelectProps {
   label: string;

@@ -1,6 +1,7 @@
 "use client";
 
 import { useId, useMemo, useState } from "react";
+import { CONTROL } from "@/components/ui/fields";
 import { cn } from "@/lib/cn";
 import { normalize, score } from "@/lib/search/search";
 
@@ -90,7 +91,7 @@ export function Combobox<T extends Option>({
           setOpen(true);
         }}
         onKeyDown={onKeyDown}
-        className="h-11 w-full rounded-md bg-ground px-3 ring-1 ring-line placeholder:text-muted"
+        className={cn(CONTROL, "px-3 placeholder:text-muted")}
       />
       {open && (
         <ul
