@@ -44,7 +44,7 @@ The creator's files are not redistributed here. To rebuild from scratch:
 
 ## Development
 
-You need Node 22.18 or newer and [pnpm](https://pnpm.io).
+You need Node 24 and [pnpm](https://pnpm.io).
 
 ```bash
 pnpm install

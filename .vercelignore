@@ -1,0 +1,3 @@
+# The CLI doesn't read .gitignore, so the creator's documents have to be kept back here too.
+/sources/
+*.tsbuildinfo
