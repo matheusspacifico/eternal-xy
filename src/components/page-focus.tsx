@@ -15,6 +15,7 @@ export function PageFocus() {
   const pathname = usePathname();
   const shown = useRef(pathname);
   const returningTo = useRef<string>(null);
+  // Per address, and weak so that a page Next.js has thrown away can be freed.
   const lastFocused = useRef(new Map<string, WeakRef<HTMLElement>>());
 
   useEffect(() => {
